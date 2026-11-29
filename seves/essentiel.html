@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Fiches de révision · l'essentiel pour le QCM · SEVES</title>
+<meta name="description" content="Sciences et enjeux environnementaux (Unistra) : tout ce qu'il faut savoir pour réussir les QCM des blocs 1 et 2.">
+<style>
+:root{--bg:#f3f5f6;--surface:#fff;--deep:#14314c;--ink:#243c50;--muted:#647587;--teal:#117b83;--line:#dfe6e9;--gold:#ecb85e;--good:#167558;--bad:#ad4b38;--shade:#f8fafb;--shadow:0 5px 24px rgba(12,36,55,.06);font-family:Inter,'Segoe UI',system-ui,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15.5px}
+a{color:var(--teal)}
+.top{position:sticky;top:0;z-index:20;background:#ffffffef;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topIn{max-width:1000px;margin:0 auto;padding:10px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.back{font-size:.8rem;font-weight:700;color:var(--muted);text-decoration:none;margin-right:auto}
+.tab{border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:999px;padding:7px 14px;font:inherit;font-weight:750;font-size:.86rem;cursor:pointer}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tool{border:1px solid var(--line);background:var(--shade);color:var(--deep);border-radius:10px;padding:7px 11px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.tool.on{background:#fdf2d9;border-color:#efdbb6;color:#8c6218}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 18px 90px}
+.hero{background:linear-gradient(115deg,#17354f 0%,#1d5660 100%);border-radius:20px;color:#fff;padding:26px 28px;box-shadow:var(--shadow)}
+.hero .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;font-weight:850;color:#bfe5df}
+.hero h1{margin:6px 0 8px;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15;letter-spacing:-.03em}
+.hero p{margin:0;opacity:.92;max-width:720px;font-size:.93rem}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 6px}
+.toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:700;text-decoration:none;color:var(--deep)}
+.toc a:hover{border-color:#8dbab8}
+.part{margin:30px 0 10px;color:var(--teal);font-size:.74rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:12px 0;box-shadow:var(--shadow);scroll-margin-top:70px}
+.card h2{margin:0 0 4px;color:var(--deep);font-size:1.12rem;letter-spacing:-.01em;line-height:1.35}
+.card h2 .n{color:var(--teal);font-size:.78rem;font-weight:850;letter-spacing:.06em;margin-right:6px}
+.card h3{margin:16px 0 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.key{background:#ecf5f4;border-left:4px solid var(--teal);border-radius:10px;padding:10px 14px;margin:10px 0 4px;font-size:.93rem}
+ul{margin:4px 0;padding-left:20px}li{margin:3px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:4px 0}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--shade);color:var(--deep);font-weight:750}
+.f{font-family:ui-monospace,'Cascadia Code',Menlo,monospace;background:#f1f5f7;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em;white-space:nowrap}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.nums span{background:#fdf6e6;border:1px solid #f0e0bb;border-radius:8px;padding:3px 9px;font-size:.84rem}
+.traps{background:#fff6f3;border:1px solid #f1d6cd;border-radius:10px;padding:8px 14px;margin-top:10px}
+.traps h3{color:var(--bad);margin-top:6px}
+.traps li::marker{content:"✗ ";color:var(--bad)}
+.ok li::marker{content:"✓ ";color:var(--good)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0;font-size:.86rem}
+.chain span{background:#fff;border:1px solid #cde3df;border-radius:8px;padding:3px 8px}
+.chain i{font-style:normal;color:var(--teal);font-weight:900}
+.method{background:#fff6e7;border:1px solid #efdbb6;border-left:4px solid #c18d3d;border-radius:12px;padding:12px 16px;margin:16px 0;font-size:.9rem}
+.bloc{display:none}.bloc.on{display:block}
+body.quiz b,body.quiz strong{background:#d9e3e8;color:transparent;border-radius:4px;cursor:pointer;transition:.15s}
+body.quiz b.show,body.quiz strong.show{background:#fff2c6;color:var(--ink)}
+.tip{font-size:.78rem;color:var(--muted);margin:10px 0 0}
+@media (max-width:720px){.long,.noMob{display:none}.back{width:100%}.topIn{gap:7px;padding:8px 12px}.card{scroll-margin-top:110px}.grid2{grid-template-columns:1fr}.card{padding:16px}.hero{padding:20px}body{font-size:15px}}
+@media print{.top,.toc,.tip{display:none}.bloc{display:block!important}.card{box-shadow:none;break-inside:avoid}body{background:#fff}.hero{background:#fff;color:#000;border:1px solid #ccc}.hero .eyebrow{color:#117b83}}
+</style>
+</head>
+<body>
+<div class="top"><div class="topIn">
+  <a class="back" id="backLink" href="./">← Retour au site SEVES</a>
+  <button class="tab" data-b="bloc1">Bloc 1<span class="long"> · énergie, climat, eau, sols</span></button>
+  <button class="tab" data-b="bloc2">Bloc 2<span class="long"> · pollutions, métaux, Anthropocène</span></button>
+  <button class="tool" id="quizBtn" title="Masque les mots-clés : clique dessus pour les révéler">🙈 Mode auto-test</button>
+  <button class="tool noMob" onclick="window.print()">⎙ Imprimer</button>
+</div></div>
+
+<div class="wrap">
+
+<!-- ===================================================== BLOC 1 -->
+<section class="bloc" id="bloc1">
+<div class="hero">
+  <div class="eyebrow">Sciences et enjeux environnementaux · Bloc 1</div>
+  <h1>Fiches de révision : tout ce qu'il faut savoir</h1>
+  <p>L'essentiel des cours d'O. Dorvaux (énergie, électricité, climat), d'A.-D. Schmitt (eau, biodiversité, sols) et de M. Millet (pollutions), réduit à ce qui sert vraiment au QCM : définitions, formules, chiffres repères et pièges.</p>
+</div>
+
+<div class="method"><b>Méthode QCM.</b> Une question peut avoir <b>une ou plusieurs</b> bonnes réponses et il peut y avoir des <b>points négatifs</b>. Juge chaque proposition comme un <b>vrai/faux indépendant</b>, méfie-toi des mots absolus (« toujours », « uniquement », « jamais ») et vérifie toujours l'<b>unité</b>. Code bien la version du sujet sur la feuille-réponse (B = blanc, J = jaune).</div>
+
+<nav class="toc">
+  <a href="#b1-energie">1. Énergie</a><a href="#b1-unites">2. Unités</a><a href="#b1-ressources">3. Ressources</a><a href="#b1-thermique">4. Centrales & hydro</a><a href="#b1-renouv">5. Éolien, solaire…</a><a href="#b1-climat">6. Météo/climat</a><a href="#b1-circu">7. Circulation</a><a href="#b1-ocean">8. Océan</a><a href="#b1-serre">9. Effet de serre</a><a href="#b1-eau">10. Cycle de l'eau</a><a href="#b1-biodiv">11. Biodiversité</a><a href="#b1-sols">12. Sols</a><a href="#b1-risques">13. Risques sols</a><a href="#b1-air">14. Air</a><a href="#b1-pop">15. POP</a><a href="#b1-pfas">16. PFAS & mesure</a><a href="#b1-synth">★ Synthèse</a>
+</nav>
+
+<div class="part">Partie A · Énergie</div>
+
+<article class="card" id="b1-energie">
+  <h2><span class="n">01</span>Démographie, développement et énergie</h2>
+  <div class="key">Population totale, consommation totale et consommation <b>par habitant</b> sont trois indicateurs différents : beaucoup d'habitants ≠ forte consommation par personne.</div>
+  <ul>
+    <li><b>8,09 milliards</b> d'humains en 2023 ; population <b>× 8 environ depuis 1800</b>.</li>
+    <li>Une population peut <b>augmenter</b> alors que son <b>taux de croissance diminue</b> (elle croît de moins en moins vite).</li>
+    <li><b>Énergie primaire</b> (ressource brute) → <b>finale</b> (livrée à l'usager) → <b>utile</b> (service réellement obtenu) : il y a des <b>pertes</b> à chaque étape.</li>
+    <li>Esprit critique : vérifier source, période, périmètre, unité, échelle, « par habitant » ou total (Gapminder).</li>
+  </ul>
+</article>
+
+<article class="card" id="b1-unites">
+  <h2><span class="n">02</span>Physique de l'énergie : définitions, formules, unités</h2>
+  <div class="key">L'énergie est une « <b>unité de compte des transformations</b> » : elle ne se crée pas, elle se <b>transforme</b> et se <b>transfère</b>. « Produire de l'énergie » est un raccourci.</div>
+  <div class="grid2">
+    <div>
+      <h3>Formules à connaître</h3>
+      <table>
+        <tr><th>Grandeur</th><th>Formule</th></tr>
+        <tr><td>Travail d'une force</td><td><span class="f">W = F·d·cos α</span> (J)</td></tr>
+        <tr><td>Énergie cinétique</td><td><span class="f">Ec = ½ m v²</span></td></tr>
+        <tr><td>Énergie potentielle</td><td><span class="f">Ep = m g h</span></td></tr>
+        <tr><td>Énergie mécanique</td><td><span class="f">Em = Ec + Ep</span> (conservée sans frottements)</td></tr>
+        <tr><td>Chaleur</td><td><span class="f">Q = m c ΔT</span></td></tr>
+        <tr><td>Puissance</td><td><span class="f">P = E / Δt</span> ⇔ <span class="f">E = P × Δt</span></td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Conversions</h3>
+      <table>
+        <tr><td><b>1 W = 1 J/s</b></td></tr>
+        <tr><td><b>1 Wh = 3 600 J</b></td></tr>
+        <tr><td><b>1 kWh = 3,6 MJ</b> = 3,6 × 10⁶ J</td></tr>
+        <tr><td>1 cal ≈ 4,18 J ; 1 kcal ≈ 4 185 J</td></tr>
+        <tr><td>kW × heures = kWh</td></tr>
+      </table>
+      <h3>Exemples types</h3>
+      <ul>
+        <li>2 kW pendant 3 h = <b>6 kWh</b> = 21,6 MJ</li>
+        <li>1,5 kW pendant 40 min = <b>1 kWh</b></li>
+        <li>12 kWh en 4 h ⇒ puissance moyenne <b>3 kW</b></li>
+        <li>2 000 kcal/jour ≈ 8,4 MJ/j ≈ <b>97 W</b> en continu</li>
+      </ul>
+    </div>
+  </div>
+  <p>Quatre interactions fondamentales : gravitation, électromagnétisme, interaction forte, interaction faible. Théorème de l'énergie cinétique : somme des travaux = variation de Ec.</p>
+  <div class="traps"><h3>Pièges</h3><ul>
+    <li>« Le watt est une unité d'énergie » : non, le <b>W</b> est une <b>puissance</b> ; le <b>Wh</b> (kWh, TWh) est une <b>énergie</b>.</li>
+    <li>« Ec = ½ m c² » : coquille du diaporama. La bonne formule est <b>½ m v²</b> (v = vitesse de l'objet).</li>
+    <li>Comparer des TWh/an et des GW : impossible sans durée.</li>
+  </ul></div>
+</article>
+
+<article class="card" id="b1-ressources">
+  <h2><span class="n">03</span>Ressources énergétiques et choix d'un mix</h2>
+  <table>
+    <tr><th>Famille</th><th>Exemples</th><th>À retenir</th></tr>
+    <tr><td><b>Fossiles</b></td><td>charbon, pétrole, gaz</td><td>stocks limités, émettent du <b>CO₂</b> (et SO₂, NOx → pluies acides) ; faciles à transporter</td></tr>
+    <tr><td><b>Uranium</b></td><td>fission nucléaire</td><td><b>non renouvelable mais PAS fossile</b> ; pas de combustion ; pilotable, peu de GES au fonctionnement ; sûreté + déchets</td></tr>
+    <tr><td><b>Renouvelables</b></td><td>solaire, éolien, hydraulique, biomasse, géothermie</td><td>flux qui se renouvelle ≠ impact nul ; variabilité, sites, matériaux</td></tr>
+  </table>
+  <ul>
+    <li>Une <b>pile à combustible</b> est un <b>convertisseur</b>, pas une source d'énergie.</li>
+    <li>Juger une filière sur plusieurs critères : disponibilité, production réelle, <b>pilotabilité</b>/stockage, coût, sécurité, géopolitique, environnement → logique de <b>mix</b>.</li>
+    <li>Comparer l'<b>énergie produite</b> sur une période (et le <b>facteur de charge</b>), pas seulement la puissance installée.</li>
+    <li>Ne pas confondre <b>stock</b> (réserves), <b>flux</b> (production annuelle) et consommation.</li>
+  </ul>
+  <div class="traps"><h3>Pièges</h3><ul>
+    <li>« Le nucléaire est une énergie fossile » / « on brûle l'uranium ».</li>
+    <li>« Renouvelable = sans impact » ; « deux installations de 10 MW produisent la même énergie par an ».</li>
+  </ul></div>
+</article>
+
+<div class="part">Partie B · Production d'électricité</div>
+
+<article class="card" id="b1-thermique">
+  <h2><span class="n">04</span>Centrales thermiques, nucléaire et hydroélectricité</h2>
+  <h3>Chaîne d'une centrale thermique (fossile ou nucléaire)</h3>
+  <div class="chain"><span>Source chaude (chaudière ou <b>réacteur</b>)</span><i>→</i><span>vapeur</span><i>→</i><span><b>turbine</b> (rotation)</span><i>→</i><span><b>alternateur</b> (électricité)</span><i>→</i><span><b>condenseur</b> (refroidit la vapeur)</span></div>
+  <p>Le réacteur ne produit que de la <b>chaleur</b> (fission = réaction en chaîne contrôlée) ; c'est l'alternateur qui fait l'électricité.</p>
+  <h3>Hydroélectricité</h3>
+  <ul>
+    <li>Énergie <b>potentielle</b> de l'eau → mécanique (turbine) → électrique. Types : <b>fil de l'eau</b>, barrage-réservoir, <b>STEP</b> (pompage-turbinage).</li>
+    <li><span class="f">P = ρ g Q h</span> ; puissance utile <span class="f">≈ η ρ g Q h</span> ; ρ = 1 000 kg/m³, g = 9,81, Q en m³/s, h en m. Rendement η ≈ <b>80 à 90 %</b>. P est <b>proportionnelle</b> à Q et à h.</li>
+    <li>Une <b>STEP</b> stocke : elle restitue <b>moins</b> d'énergie qu'elle n'en consomme pour pomper (pertes).</li>
+  </ul>
+  <div class="nums"><span>Kembs (Rhin) : h = 14,3 m, Q = 123 m³/s → ≈ 17 MW théoriques/turbine</span><span>Rhône : 19 centrales, ≈ 15 TWh/an</span><span>Rhin : 12 centrales, ≈ 8 TWh/an</span><span>Trois-Gorges ≈ 22 GW</span><span>Grand'Maison ≈ 1,8 GW (STEP)</span><span>La Rance : marémotrice, 240 MW</span></div>
+  <p>Limites : relief, débit/sécheresse, populations déplacées, continuité écologique, sédiments.</p>
+  <div class="traps"><h3>Pièges</h3><ul><li>« Une STEP crée de l'énergie » ; « MW par an » (unité incohérente : MW = puissance, MWh/an = production).</li></ul></div>
+</article>
+
+<article class="card" id="b1-renouv">
+  <h2><span class="n">05</span>Éolien, solaire, géothermie, biomasse</h2>
+  <table>
+    <tr><th>Filière</th><th>Principe</th><th>Clés QCM</th></tr>
+    <tr><td><b>Éolien</b></td><td>vent → pales → alternateur</td><td>Puissance ∝ <b>v³</b> (vitesse du vent au cube), ∝ surface balayée et densité de l'air. <b>Limite de Betz : 16/27 ≈ 59 %</b> max récupérable. Variable : 3 MW ≠ 3 MWh chaque heure.</td></tr>
+    <tr><td><b>Solaire thermique</b></td><td>chauffe un fluide</td><td>eau chaude, chauffage</td></tr>
+    <tr><td><b>Photovoltaïque</b></td><td>rayonnement → <b>électricité</b> directement</td><td>dépend de l'ensoleillement, orientation, rendement, surface. <b>MWc</b> = puissance-crête (conditions de référence). Cestas : 300 MWc sur 250 ha.</td></tr>
+    <tr><td><b>Géothermie</b></td><td>chaleur du sous-sol</td><td>basse T° : <b>pompes à chaleur</b> ; 130-150 °C : chaleur ; <b>&gt; 150 °C : chaleur + électricité</b>. Soultz-sous-Forêts : 50 MW th, 1,5 MW élec, &gt; 8 000 h/an.</td></tr>
+    <tr><td><b>Biomasse</b></td><td>combustion, thermochimie, <b>méthanisation (biogaz)</b></td><td>renouvelable seulement si la ressource se renouvelle au rythme de l'usage</td></tr>
+  </table>
+  <div class="traps"><h3>Pièges</h3><ul><li>« Un panneau photovoltaïque produit de l'eau chaude » ; « doubler le vent double la puissance » (elle est × 8).</li></ul></div>
+</article>
+
+<div class="part">Partie C · Climat</div>
+
+<article class="card" id="b1-climat">
+  <h2><span class="n">06</span>Météo, climat et variations passées</h2>
+  <div class="key"><b>Météo</b> = temps qu'il fait, court terme, prévision. <b>Climat</b> = statistiques du temps sur le <b>long terme</b> (≈ 30 ans). Un épisode de neige ne réfute pas le réchauffement.</div>
+  <ul>
+    <li>Système climatique = atmosphère + océan (hydrosphère) + <b>cryosphère</b> (glaces) + biosphère + surfaces continentales.</li>
+    <li>Reconstitutions T° / CO₂ sur <b>450 000 ans</b> : alternance glaciaire / interglaciaire.</li>
+    <li><b>Forçages naturels</b> : Soleil, <b>cycles de Milankovitch</b> (orbite), volcans. <b>Forçages</b> liés à la composition de l'air (GES, aérosols) et à l'albédo.</li>
+    <li><b>Forçage</b> = perturbation initiale du bilan ; <b>rétroaction</b> = réponse qui amplifie (positive) ou atténue (négative).</li>
+    <li>Un <b>scénario</b> (RCP, GIEC) est une trajectoire possible selon les émissions, pas une prévision.</li>
+  </ul>
+</article>
+
+<article class="card" id="b1-circu">
+  <h2><span class="n">07</span>Circulation atmosphérique et force de Coriolis</h2>
+  <ul>
+    <li>Le Soleil chauffe <b>inégalement</b> la Terre → air chaud moins dense → il <b>monte</b> (poussée d'Archimède) → convection, différences de <b>pression</b> → vents.</li>
+    <li>Terre et mer se réchauffent différemment (l'eau varie plus lentement) → <b>brises</b> de mer (le jour) et de terre (la nuit).</li>
+    <li>Trois cellules par hémisphère : <b>Hadley</b> (tropiques), <b>Ferrel</b> (latitudes moyennes), <b>polaire</b>.</li>
+    <li><b>Coriolis</b> (rotation ouest → est) : déviation apparente vers la <b>droite dans l'hémisphère Nord</b>, vers la <b>gauche au Sud</b> ; <b>nulle à l'équateur</b>, maximale aux pôles.</li>
+  </ul>
+  <div class="traps"><h3>Pièges</h3><ul><li>Une seule boucle équateur-pôle ; Coriolis qui dicterait le sens de vidange d'un lavabo.</li></ul></div>
+</article>
+
+<article class="card" id="b1-ocean">
+  <h2><span class="n">08</span>Océan-atmosphère, circulation thermohaline, El Niño</h2>
+  <ul>
+    <li>Océan et atmosphère échangent <b>chaleur, eau et mouvement</b>. Les <b>vents</b> entraînent les courants de <b>surface</b> (rapides).</li>
+    <li>Densité de l'eau de mer : augmente avec la <b>salinité</b>, diminue quand la <b>température augmente</b>. Eau <b>froide et salée</b> → plonge → <b>circulation thermohaline</b> (profonde, très lente, énormes masses).</li>
+    <li>Un apport d'<b>eau douce</b> (fonte des glaces) diminue la salinité, donc peut freiner la plongée des eaux denses.</li>
+    <li><b>El Niño</b> = variabilité du couplage océan-atmosphère dans le Pacifique tropical (redistribution des eaux chaudes). Ce n'est pas l'effet de serre.</li>
+  </ul>
+  <div class="traps"><h3>Pièges</h3><ul><li>« Plus froid = toujours plus dense » sans tenir compte du sel ; « les vents expliquent seuls les courants profonds ».</li></ul></div>
+</article>
+
+<article class="card" id="b1-serre">
+  <h2><span class="n">09</span>Effet de serre, albédo et CO₂</h2>
+  <div class="chain"><span>Rayonnement solaire</span><i>→</i><span>une partie <b>réfléchie</b> (albédo), une partie <b>absorbée</b></span><i>→</i><span>la surface émet des <b>infrarouges</b></span><i>→</i><span>les GES absorbent et réémettent</span><i>→</i><span>surface plus chaude</span></div>
+  <ul>
+    <li>Effet de serre <b>naturel</b> = indispensable (T° moyenne ≈ <b>15 °C</b> au lieu d'environ −18 °C). Le problème est son <b>renforcement</b> par l'homme.</li>
+    <li>GES : <b>vapeur d'eau</b> (premier contributeur naturel, joue en rétroaction), <b>CO₂, CH₄, N₂O</b>, ozone, gaz fluorés.</li>
+    <li><b>Albédo</b> = fraction réfléchie. Neige <b>75-95 %</b> ; cultures 15-25 % ; sol 5-15 % ; eau <b>2-7 %</b> ; Terre ≈ <b>30 %</b>.</li>
+    <li>Rétroaction <b>positive</b> : réchauffement → fonte neige/glace → albédo ↓ → plus d'absorption → encore plus chaud.</li>
+    <li>CO₂ : <b>278 ppm vers 1750</b> → <b>400 ppm vers 2015</b> (repères du cours).</li>
+    <li><b>Flux</b> (émissions, Gt/an) ≠ <b>concentration</b> (stock dans l'air, ppm). Arrêter d'émettre un an n'efface pas le stock accumulé.</li>
+  </ul>
+  <div class="traps"><h3>Pièges</h3><ul><li>« L'eau réfléchit plus que la neige » ; « ppm et Gt/an mesurent la même chose » ; « l'effet de serre est entièrement d'origine humaine ».</li></ul></div>
+</article>
+
+<div class="part">Partie D · Eau, biodiversité, sols</div>
+
+<article class="card" id="b1-eau">
+  <h2><span class="n">10</span>Cycle de l'eau, évapotranspiration, extrêmes</h2>
+  <ul>
+    <li>Flux : évaporation, <b>transpiration</b> des plantes, condensation, précipitations, interception, <b>infiltration</b>, <b>ruissellement</b>, recharge des nappes, écoulement vers la mer.</li>
+    <li>Sur les <b>continents</b> : précipitations &gt; évapotranspiration (l'excédent rejoint l'océan) ; l'inverse sur l'<b>océan</b>. On raisonne en <b>bilan</b>.</li>
+    <li><b>Évapotranspiration (ET)</b> = évaporation + transpiration. <b>ET potentielle</b> = demande de l'air ; ET réelle limitée par l'eau disponible. France : <b>+17 % depuis 1970</b>, record <b>2022 : +31 %</b> (réf. 1971-1980).</li>
+    <li>Plus chaud ⇒ l'air demande et contient plus d'eau ⇒ <b>sécheresses</b> ET <b>pluies extrêmes</b> à la fois : pas contradictoire.</li>
+    <li><b>1 mm de pluie = 1 litre par m²</b>. Tempête <b>Alex</b> (Saint-Martin-Vésubie, oct. 2020).</li>
+    <li>Adaptation : limiter l'imperméabilisation, matière organique dans les sols, infiltration, haies, zones humides.</li>
+    <li>Feux : départs surtout <b>humains</b> ; chaleur et sécheresse <b>aggravent</b> (Canada 2023).</li>
+    <li>Camargue : août 34 °C, 8 mm/mois, ET 6 mm/j ; novembre 14 °C, 120 mm/mois, ET 1 mm/j. Ne pas comparer mm/mois et mm/jour directement.</li>
+  </ul>
+</article>
+
+<article class="card" id="b1-biodiv">
+  <h2><span class="n">11</span>Biodiversité, phénologie, migrations</h2>
+  <div class="key">Biodiversité (Convention de 1992) = diversité <b>au sein des espèces</b> (génétique), <b>entre espèces</b> et <b>entre écosystèmes</b>. Pas seulement un nombre d'espèces.</div>
+  <ul>
+    <li>Pressions (IPBES) : <b>changement d'usage des terres et de la mer</b>, exploitation, pollutions, <b>espèces invasives</b>, changement climatique.</li>
+    <li>Réponses possibles : <b>déplacer son aire</b> de répartition, changer son <b>calendrier</b>, s'adapter… ou déclin / extinction locale.</li>
+    <li><b>Phénologie</b> = calendrier des événements biologiques. Végétation active <b>15-30 jours plus tôt</b> depuis 1950, repos <b>8-15 jours plus tard</b>. Tussilage : floraison ≈ 19 j plus tôt.</li>
+    <li>Conséquences : <b>gel tardif</b> sur jeunes pousses, <b>désynchronisation</b> proies/prédateurs, eau consommée plus longtemps.</li>
+    <li><b>Tortues marines</b> : la température fixe le sexe → déséquilibre du sex-ratio. <b>Melomys rubicola</b> : rongeur insulaire disparu avec la montée des eaux.</li>
+    <li>Haies supprimées (remembrement) → <b>fragmentation</b> des habitats, continuités écologiques rompues.</li>
+  </ul>
+</article>
+
+<article class="card" id="b1-sols">
+  <h2><span class="n">12</span>Sols : formation, fonctions, carbone</h2>
+  <ul>
+    <li>Sol = formation superficielle à l'interface roche / air / eau / vivant : minéraux + matière organique + eau + air + organismes. Dépend de la <b>roche mère</b>, du climat, des êtres vivants, du relief et du temps.</li>
+    <li><b>Pédogenèse</b> : altération de la roche, apports organiques, migrations → <b>horizons</b>. Très lent : <b>0,02 à 0,1 mm/an</b>. Plus de <b>320 types</b> de sols en France.</li>
+    <li>Fonctions : support des plantes, habitat, <b>filtre et réservoir d'eau</b>, recyclage des nutriments, <b>stock de carbone</b>.</li>
+    <li>≈ <b>2 500 milliards de t de carbone</b> dans les sols, soit <b>2 à 3 fois l'atmosphère</b>. Stock ≠ flux annuel.</li>
+    <li>Sol tassé ou imperméabilisé → infiltration ↓, ruissellement ↑.</li>
+  </ul>
+</article>
+
+<article class="card" id="b1-risques">
+  <h2><span class="n">13</span>Risques pour les sols</h2>
+  <ul>
+    <li><b>Salinisation</b> : montée de la mer, intrusion saline dans les nappes, submersions, <b>irrigation</b> → moins de fertilité et de biodiversité. ≈ <b>1 milliard d'ha</b> touchés (FAO).</li>
+    <li><b>Tourbières</b> : en milieu saturé d'eau, la matière organique se décompose mal → <b>puits de carbone</b>. Drainées ou asséchées → elles s'oxydent et deviennent une <b>source de GES</b>.</li>
+    <li><b>Retrait-gonflement des argiles</b> : gonflent à l'humidité, se <b>rétractent en sécheresse</b> → fissures des maisons. Prédisposition (nature du sol) + facteurs déclenchants (sécheresse, arbres, pompages, fondations).</li>
+    <li>Montagne : effondrements de versants (géologie + climat, jamais un seul facteur).</li>
+    <li>Chaîne Camargue : climat → eau douce / sel → sol → végétation et faune.</li>
+  </ul>
+</article>
+
+<div class="part">Partie E · Pollutions (introduites au bloc 1, détaillées au bloc 2)</div>
+
+<article class="card" id="b1-air">
+  <h2><span class="n">14</span>Pollution de l'air</h2>
+  <ul>
+    <li><b>Primaire</b> = émis directement (NO, SO₂, NH₃, suies). <b>Secondaire</b> = formé dans l'air (<b>ozone troposphérique</b>, sulfates, nitrates). NO₂ : les deux.</li>
+    <li>Étapes : <b>émission → transport → transformation → immission</b>.</li>
+    <li><b>Ozone</b> : NO₂ + lumière → O ; O + O₂ → O₃. Avec <b>COV</b>, l'ozone s'accumule (smog photochimique). Ozone du sol = polluant ; ozone <b>stratosphérique</b> = protège des UV.</li>
+    <li><b>Smog de Londres 1952</b> : charbon + <b>inversion thermique</b> + brouillard → ≈ <b>4 000 morts</b>.</li>
+    <li><b>Pluies acides</b> : SO₂/NOx → acides sulfurique et nitrique ; pH jusqu'à <b>3-4</b>.</li>
+    <li>Sources naturelles aussi : volcans, poussières désertiques, sels marins, feux.</li>
+    <li><b>HAP</b> = hydrocarbures aromatiques polycycliques (combustions). <b>Valeur cible</b> = à atteindre « dans la mesure du possible ».</li>
+  </ul>
+</article>
+
+<article class="card" id="b1-pop">
+  <h2><span class="n">15</span>Polluants organiques persistants (POP)</h2>
+  <ul>
+    <li>4 critères : <b>toxicité, persistance, bioaccumulation, transport à longue distance</b>.</li>
+    <li><b>Bioaccumulation</b> = dans un organisme ; <b>biomagnification</b> = le long de la chaîne alimentaire.</li>
+    <li><b>Aarhus 1998</b> (air) ; <b>Stockholm</b> signée <b>2001</b>, en vigueur <b>2004</b>.</li>
+    <li><b>PCB</b> = famille de <b>209 congénères</b>, isolants (transformateurs, condensateurs). Rhône, Hudson.</li>
+    <li><b>Seveso</b> (Italie, <b>10 juillet 1976</b>) : nuage de <b>dioxine</b> (2,3,7,8-TCDD).</li>
+  </ul>
+</article>
+
+<article class="card" id="b1-pfas">
+  <h2><span class="n">16</span>PFAS, microplastiques, mesure des polluants</h2>
+  <ul>
+    <li><b>PFAS</b> : substances per- et polyfluoroalkylées, de synthèse, persistantes grâce à la <b>liaison C–F</b>. Famille hétérogène.</li>
+    <li><b>Microplastiques</b> &lt; <b>5 mm</b> ; plastique = polymère + <b>additifs</b> ; transportent d'autres polluants.</li>
+    <li><b>Échantillonnage actif</b> : une pompe aspire un volume connu ; C = masse / volume.</li>
+    <li><b>Passif</b> : diffusion sans pompe ; <span class="f">C = m / (R × t)</span> en régime linéaire (avant équilibre) ; on <b>calibre</b> R avec un actif. Ex. : 12 µg, R = 0,4 m³/j, 10 j → <b>3 µg/m³</b>.</li>
+    <li>Analyses : HPLC-fluorescence (HAP), GC capture d'électrons (PCB, organochlorés), GC-MS/MS (pesticides).</li>
+  </ul>
+</article>
+
+<article class="card" id="b1-synth">
+  <h2><span class="n">★</span>Synthèse : les paires qui piègent et les chaînes causales</h2>
+  <h3>Paires à ne jamais confondre</h3>
+  <table>
+    <tr><td><b>W</b> (puissance)</td><td><b>Wh</b> (énergie)</td></tr>
+    <tr><td>MW installés</td><td>MWh produits</td></tr>
+    <tr><td>Fossile</td><td>Non renouvelable (uranium = non renouvelable, pas fossile)</td></tr>
+    <tr><td>Renouvelable</td><td>Décarboné</td></tr>
+    <tr><td>Météo</td><td>Climat</td></tr>
+    <tr><td>Flux de CO₂ (Gt/an)</td><td>Concentration (ppm)</td></tr>
+    <tr><td>Forçage</td><td>Rétroaction</td></tr>
+    <tr><td>Ozone troposphérique (polluant)</td><td>Ozone stratosphérique (filtre UV)</td></tr>
+    <tr><td>Polluant primaire</td><td>Polluant secondaire</td></tr>
+    <tr><td>Bioaccumulation (organisme)</td><td>Biomagnification (chaîne trophique)</td></tr>
+    <tr><td><b>Atténuation</b> (agir sur les causes : réduire les émissions)</td><td><b>Adaptation</b> (réduire la vulnérabilité : zones humides, haies…)</td></tr>
+  </table>
+  <h3>Chaînes à savoir dérouler</h3>
+  <div class="chain"><span>+ GES</span><i>→</i><span>bilan radiatif modifié</span><i>→</i><span>réchauffement</span><i>→</i><span>cryosphère, cycle de l'eau</span></div>
+  <div class="chain"><span>Réchauffement</span><i>→</i><span>moins de neige</span><i>→</i><span>albédo ↓</span><i>→</i><span>absorption ↑</span><i>→</i><span>amplification</span></div>
+  <div class="chain"><span>Chaleur + peu de pluie</span><i>→</i><span>ET ↑</span><i>→</i><span>sols secs</span><i>→</i><span>stress végétal, feux</span></div>
+  <div class="chain"><span>Mer qui monte</span><i>→</i><span>intrusion saline</span><i>→</i><span>sols salés</span><i>→</i><span>végétation et faune touchées</span></div>
+  <div class="chain"><span>NOx + COV + soleil</span><i>→</i><span>ozone au sol</span></div>
+  <h3>Devant un graphique</h3>
+  <p>Quelle année ? quel indicateur ? quelle unité ? total ou par habitant ? moyenne ou maximum ? Les chiffres du cours sont des <b>repères historiques</b>, pas des valeurs 2026.</p>
+</article>
+<p class="tip">Astuce : active le « Mode auto-test » en haut pour masquer les mots-clés en gras, puis clique dessus pour vérifier ta réponse.</p>
+</section>
+
+<!-- ===================================================== BLOC 2 -->
+<section class="bloc" id="bloc2">
+<div class="hero">
+  <div class="eyebrow">Sciences et enjeux environnementaux · Bloc 2</div>
+  <h1>Fiches de révision : tout ce qu'il faut savoir</h1>
+  <p>Partie II du cours (pollutions de l'air, organiques, de l'eau, des sols, métaux critiques) et Anthropocène. M. Millet a annoncé des questions de <b>compréhension générale</b> et de connaissances, sans définitions trop techniques : sache surtout raconter les enchaînements et éviter les confusions.</p>
+</div>
+
+<div class="method"><b>Méthode QCM.</b> Chaque proposition est un <b>vrai/faux indépendant</b> ; les mots absolus (« totalement », « toujours », « uniquement ») signalent souvent une proposition fausse ; ne coche pas tout s'il y a des points négatifs. Intervenants : <b>M. Millet</b> (air, POP), <b>A.-D. Schmitt</b> (PFAS, eau, sols, métaux), <b>Léo Corbel</b> (Anthropocène).</div>
+
+<nav class="toc">
+  <a href="#b2-air1">1. Air : sources, ozone</a><a href="#b2-air2">2. Pesticides, HAP, particules</a><a href="#b2-pop">3. POP</a><a href="#b2-pfas">4. PFAS & plastiques</a><a href="#b2-eau">5. Eau</a><a href="#b2-sols">6. Sols</a><a href="#b2-metaux">7. Métaux</a><a href="#b2-anthropo">8. Anthropocène</a><a href="#b2-synth">★ Synthèse</a>
+</nav>
+
+<div class="part">II.A · Pollution de l'air</div>
+
+<article class="card" id="b2-air1">
+  <h2><span class="n">01</span>Sources, primaire / secondaire, ozone, pluies acides</h2>
+  <div class="key"><b>Primaire</b> = émis tel quel. <b>Secondaire</b> = fabriqué dans l'air par réaction chimique. L'<b>ozone</b> et les <b>pluies acides</b> sont secondaires. Secondaire ne veut pas dire moins toxique.</div>
+  <div class="grid2">
+    <div>
+      <h3>Sources</h3>
+      <ul>
+        <li><b>Naturelles</b> : volcans (SO₂, H₂S, CO₂, particules), feux (80 % des particules &lt; 1 µm), poussières désertiques, sels marins.</li>
+        <li><b>Humaines fixes</b> : industrie (SO₂, NOx, métaux), <b>agriculture (NH₃, N₂O, CH₄, pesticides)</b>, chauffage (SO₂, COV, HAP, particules).</li>
+        <li><b>Mobiles</b> : transports (NOx, CO, particules, HAP), + <b>évaporation</b> des carburants + <b>abrasion</b> freins/pneus/route.</li>
+        <li>Eyjafjöll (2010) : 0,15-0,3 Mt CO₂/jour ; <b>Chine : 21 Mt/jour</b> → 70 à 140 fois plus.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Classement</h3>
+      <table>
+        <tr><th>Primaires</th><th>Secondaires</th></tr>
+        <tr><td>NH₃, NO, SO₂, CO, HAP, suies, sels de mer, poussières</td><td><b>O₃</b> (jamais émis), grande partie du <b>NO₂</b>, sulfate d'ammonium, acides des pluies</td></tr>
+      </table>
+      <p><b>NO₂</b> est les deux : un peu émis, surtout formé à partir de NO.</p>
+    </div>
+  </div>
+  <h3>Trajet d'un polluant</h3>
+  <div class="chain"><span><b>Émission</b></span><i>→</i><span><b>Transport</b> (vent)</span><i>→</i><span><b>Transformation</b> (soleil, humidité)</span><i>→</i><span><b>Immission</b> = ce qui est reçu (dépôts secs et humides)</span></div>
+  <h3>Ozone troposphérique</h3>
+  <ul>
+    <li>Air propre : NO₂ + lumière → O ; O + O₂ → O₃ ; puis O₃ + NO → NO₂ + O₂ : le cycle se referme, <b>pas d'accumulation</b>.</li>
+    <li>Air pollué : les <b>COV</b> transforment NO en NO₂ <b>sans détruire l'ozone</b> → il s'accumule. <b>NOx + COV + soleil → O₃</b> : pics par <b>temps chaud et ensoleillé</b>.</li>
+    <li><b>COV</b> = carbone + hydrogène à l'état de gaz/vapeur, <b>méthane exclu</b> (déf. française 1993). Seuil UE : pression de vapeur &gt; <b>10 Pa</b> à 20 °C (0,13 Pa aux USA). Précurseurs d'ozone (alcanes, alcènes, aromatiques) ou toxiques (<b>benzène</b>).</li>
+  </ul>
+  <h3>Smog et pluies acides</h3>
+  <ul>
+    <li><b>Londres, décembre 1952</b> : chauffage au <b>charbon</b> + <b>inversion thermique</b> + brouillard → SO₂ et particules stagnent → acide sulfurique dans les gouttelettes → ≈ <b>4 000 morts</b>. Smog <b>acide d'hiver</b> ≠ smog <b>photochimique d'été</b> (ozone).</li>
+    <li>SO₂ / NO₂ → <b>acides sulfurique et nitrique</b>. Pluie naturelle pH ≈ <b>6</b> ; pluie acide <b>3-4</b>. Effets : faune aquatique, <b>pH du sol</b> modifié → biodisponibilité changée, micro-organismes tués. Remèdes : désulfuration, pots catalytiques.</li>
+  </ul>
+  <div class="traps"><h3>Pièges</h3><ul>
+    <li>« L'ozone des villes sort des pots d'échappement ».</li>
+    <li>« Le méthane est un COV ».</li>
+    <li>« Un volcan émet plus de CO₂ que la Chine ».</li>
+    <li>« Le smog de Londres était un smog d'ozone ».</li>
+  </ul></div>
+</article>
+
+<article class="card" id="b2-air2">
+  <h2><span class="n">02</span>Pesticides, HAP, particules fines et mesure</h2>
+  <h3>Pesticides dans l'air</h3>
+  <ul>
+    <li>Après épandage : <b>dérive</b>, <b>volatilisation</b>, transport par le vent, dépôt sec ou <b>lessivage par la pluie</b>.</li>
+    <li>Concentrations qui <b>suivent les traitements</b> (iprodione : 0 → <b>890 ng/m³</b> pendant l'épandage) et augmentent avec la <b>chaleur</b>.</li>
+    <li><b>INRA Rennes (juin 2000)</b> : maïs ≈ 10 ha, atrazine + alachlore, 5 jours, prélèvements de 4 h à <b>4 hauteurs</b>.</li>
+    <li><b>Alsace 2003</b> : plus faible à <b>Strasbourg</b>, plus fort à <b>Geispolsheim</b> (près des champs).</li>
+  </ul>
+  <h3>HAP</h3>
+  <ul>
+    <li>Plusieurs cycles aromatiques accolés (<b>benzo[a]pyrène</b>, phénanthrène), issus de <b>combustions incomplètes</b>. Sources industrielles, <b>domestiques</b> (bois, tabac, barbecue), mobiles.</li>
+    <li>En ville : maximum <b>le matin (6 h-10 h)</b>, <b>phénanthrène</b> très majoritaire.</li>
+    <li><b>Valeur cible</b> B[a]P : <b>1 ng/m³</b> (moyenne annuelle, fraction PM10), à atteindre <b>dans la mesure du possible</b> (pas une obligation stricte).</li>
+  </ul>
+  <h3>Particules</h3>
+  <table>
+    <tr><th>Mode</th><th>Taille</th><th>Comportement</th></tr>
+    <tr><td>Nucléation</td><td>&lt; 0,1 µm</td><td>vie de quelques minutes (coagulent)</td></tr>
+    <tr><td><b>Accumulation</b></td><td>0,1-1 µm</td><td>restent le plus longtemps, <b>voyagent le plus</b></td></tr>
+    <tr><td>Grossier</td><td>&gt; 1 µm</td><td>poussières, pollens, sels : retombent vite</td></tr>
+  </table>
+  <ul>
+    <li><b>PM10</b> &lt; 10 µm, <b>PM2,5</b> &lt; 2,5 µm (une PM2,5 est aussi une PM10). Cheveu : 50-70 µm.</li>
+    <li><b>Plus c'est fin, plus ça pénètre profond</b> (alvéoles, sang). Particules fines : chauffage 41 %, industrie 32 %, route 14 %.</li>
+  </ul>
+  <div class="nums"><span>PM2,5 : OMS 10 µg/m³ vs UE 25 µg/m³ → OMS plus protectrice</span><span>PM10 UE : 40 µg/m³/an ; 50 µg/m³/24 h, max 35 j/an</span><span>Seuil d'<b>information</b> 50 µg/m³ (personnes sensibles)</span><span>Seuil d'<b>alerte</b> 80 µg/m³ (toute la population, mesures d'urgence)</span></div>
+  <h3>Mesurer</h3>
+  <table>
+    <tr><th></th><th>Échantillonnage <b>actif</b></th><th>Échantillonnage <b>passif</b></th></tr>
+    <tr><td>Principe</td><td><b>pompe</b> : filtre (particules) + adsorbant (gaz)</td><td><b>pas de pompe</b> : diffusion vers un disque de mousse (PUF) entre <b>deux dômes en inox</b></td></tr>
+    <tr><td>Débit</td><td>1 à 10 m³/<b>heure</b></td><td>quelques m³/<b>jour</b> → <b>15 jours à 1 mois</b></td></tr>
+    <tr><td>Calcul</td><td>C = masse / volume pompé</td><td><span class="f">C = m / (DE × t)</span>, tant que le capteur n'est <b>pas saturé</b></td></tr>
+    <tr><td>Bilan</td><td>précis, cher, besoin d'électricité</td><td>silencieux, peu cher, sans énergie, <b>calibré</b> par un actif → réseau mondial pour <b>Stockholm</b></td></tr>
+  </table>
+  <p>Labo : extraction <b>ASE</b> → concentration → chromatographie (<b>HPLC-fluorescence = HAP</b> ; <b>GC capture d'électrons = PCB, organochlorés</b> ; <b>GC-MS/MS = pesticides</b>). Résultats : dizaines de pg/m³, pics au <b>printemps-été</b>. Exemple : 12 µg, DE = 0,4 m³/j, 10 j → <b>3 µg/m³</b>.</p>
+  <div class="traps"><h3>Pièges</h3><ul>
+    <li>« Plus une particule est grosse, plus elle va loin dans les poumons ».</li>
+    <li>« Un capteur passif a une pompe / donne un résultat en minutes ».</li>
+    <li>« Les normes européennes sont plus strictes que l'OMS ».</li>
+    <li>« Une valeur cible est une obligation stricte ».</li>
+  </ul></div>
+</article>
+
+<div class="part">II.B · Pollution organique</div>
+
+<article class="card" id="b2-pop">
+  <h2><span class="n">03</span>POP : critères, réglementation, PCB, dioxines</h2>
+  <div class="key">Un <b>POP</b> est <b>toxique</b>, <b>persistant</b>, <b>bioaccumulable</b> et <b>transporté à longue distance</b> (les 4 critères sont nécessaires, Stockholm). Molécules de synthèse, sauf les dioxines (involontaires).</div>
+  <div class="grid2">
+    <div>
+      <h3>Critères chiffrés</h3>
+      <ul>
+        <li>Demi-vie &gt; <b>2 mois dans l'eau</b>, &gt; <b>6 mois dans le sol</b>, &gt; 2 jours dans l'air.</li>
+        <li>Bioaccumulable : <b>log Kow &gt; 5</b> ou facteur de bioconcentration &gt; 5 000.</li>
+      </ul>
+      <h3>Devenir</h3>
+      <ul>
+        <li><b>Lipophiles</b> → stockés dans foie, cerveau, <b>graisses</b> ; transmis par le <b>lait et les œufs</b>.</li>
+        <li><b>Bioaccumulation</b> = dans un organisme ; <b>bioamplification</b> = concentration qui monte à chaque maillon (biomasse qui baisse) → super-prédateurs.</li>
+        <li>S'évaporent au chaud, retombent au <b>froid</b> (Arctique, Alpes) : DDT dans les <b>phoques polaires</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Clear Lake (Californie, années 1950)</h3>
+      <p>Traitement au <b>DDD</b> contre des insectes → bioamplification → <b>grèbes</b> : <b>coquilles d'œufs amincies</b>, <b>reproduction ratée</b> (pas de morts directes). Idem faucon pèlerin.</p>
+      <h3>Effets santé</h3>
+      <p>Cancers, <b>perturbation endocrinienne</b>, troubles de l'attention, diabète de type II, baisse de fertilité, souvent des années après.</p>
+    </div>
+  </div>
+  <h3>Réglementation</h3>
+  <table>
+    <tr><th>Texte</th><th>À retenir</th></tr>
+    <tr><td><b>Protocole d'Aarhus (1998)</b></td><td>rattaché à la Convention de Genève (pollution atmosphérique transfrontière) ; <b>émissions dans l'air</b> de 16 substances dont dioxines, furanes, HCB et <b>HAP</b> ; révisé en 2009</td></tr>
+    <tr><td><b>Convention de Stockholm</b></td><td>signée <b>22 mai 2001</b>, en vigueur <b>17 mai 2004</b> ; air + déchets, sols, produits, eaux. <b>« 12 vilains »</b> : 8 insecticides (aldrine, dieldrine…), hexachlorobenzène, <b>PCB</b>, <b>DDT</b>, <b>dioxines et furanes</b></td></tr>
+    <tr><td><b>Ajouts 2009</b></td><td><b>lindane</b> (anti-poux), <b>chlordécone</b> (bananeraies des Antilles), <b>PBDE</b> (retardateurs de flamme), <b>PFOS</b></td></tr>
+  </table>
+  <ul>
+    <li><b>DDT pas totalement interdit</b> : toléré contre les moustiques du <b>paludisme</b> (bénéfice/risque).</li>
+    <li><b>HAP absents de Stockholm</b> : les interdire = interdire toute combustion.</li>
+  </ul>
+  <h3>PCB et dioxines</h3>
+  <table>
+    <tr><th>PCB</th><th>Dioxines</th></tr>
+    <tr><td><b>Fabriqués volontairement</b> ; <b>209 congénères</b> (biphényle + 1 à 10 Cl) ; insolubles, stables jusqu'à ≈ 1 000 °C ; <b>isolants électriques</b> (transformateurs, condensateurs) des années 1930 à 1970, <b>pas des insecticides</b> ; <b>interdits en France en 1987</b>. Toxicité selon nombre et position des Cl ; 12 « dioxin-like » ; PCB 126 cancérogène certain. <b>Alimentation = 90 %</b> de l'exposition (produits animaux gras) ; lait maternel.</td>
+        <td><b>Jamais fabriquées volontairement</b> : formées lors de <b>combustions à haute température de produits chlorés</b> ; 210 congénères dont 17 très toxiques ; la plus toxique : <b>2,3,7,8-TCDD</b> (« dioxine de Seveso »). On ne peut que réduire leurs émissions.</td></tr>
+  </table>
+  <h3>Trois affaires</h3>
+  <ul>
+    <li><b>Rhône</b> : PCB sur <b>plus de 300 km</b> (usine Trédi, Saint-Vulbas, Ain) ; consommation de poisson <b>interdite en 2007</b> ; État critiqué pour sa lenteur.</li>
+    <li><b>Hudson</b> (New York) : PCB de <b>General Electric</b> ; pêche interdite en <b>1976</b>.</li>
+    <li><b>Seveso</b> (Italie, <b>1976</b>, usine Icmesa) : emballement d'un réacteur → nuage de <b>dioxine</b>, chloracné, troupeaux abattus → <b>directive Seveso</b> sur les sites à risque.</li>
+  </ul>
+  <div class="traps"><h3>Pièges</h3><ul>
+    <li>« Le DDT est totalement interdit ».</li>
+    <li>« Les HAP font partie des POP de Stockholm » (ils sont dans Aarhus).</li>
+    <li>« L'usine de Seveso fabriquait de la dioxine ».</li>
+    <li>« Les PCB étaient des insecticides » ; « le lindane faisait partie des 12 initiaux ».</li>
+  </ul></div>
+</article>
+
+<article class="card" id="b2-pfas">
+  <h2><span class="n">04</span>PFAS et plastiques</h2>
+  <div class="grid2">
+    <div>
+      <h3>PFAS, « polluants éternels »</h3>
+      <ul>
+        <li>Substances per- et polyfluoroalkylées : <b>plusieurs milliers</b>, <b>toutes de synthèse</b> (aucune naturelle). Ex. PFOA, PFOS, Téflon.</li>
+        <li><b>Liaison carbone-fluor</b> ultra-stable → quasi indestructibles.</li>
+        <li>Usages : <b>antiadhésifs, imperméabilisants, résistants à la chaleur</b> : poêles, emballages, <b>mousses anti-incendie</b>, vêtements, <b>fart de ski</b>, cosmétiques.</li>
+        <li>Entrée principale : <b>alimentation et eau</b> (+ inhalation, peau, mère-enfant).</li>
+        <li>Pas métabolisés par le foie, <b>réabsorbés par l'intestin</b> → restent longtemps. Effets : thyroïde, immunité, foie, cancers, fertilité, faible poids de naissance.</li>
+        <li><b>Nappe d'Alsace : 80 %</b> des points contaminés ; Strasbourg : <b>microfluidique</b> pour trouver des bactéries qui les dégradent.</li>
+        <li>Réglementation <b>ciblée</b> : PFOS restreint en <b>2009</b>, <b>PFOA interdit dans l'UE en 2020</b>, loi française du 27 février 2025 : interdits dans <b>cosmétiques, farts, textiles</b> depuis le 1er janvier 2026.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Plastiques</h3>
+      <table>
+        <tr><td>Macroplastiques</td><td>&gt; 2,5 cm</td></tr>
+        <tr><td>Mésoplastiques</td><td>5 mm - 2,5 cm</td></tr>
+        <tr><td><b>Microplastiques</b></td><td><b>1 µm - 5 mm</b></td></tr>
+        <tr><td>Nanoplastiques</td><td>&lt; 1 µm</td></tr>
+      </table>
+      <ul>
+        <li>Origine : fragmentation des déchets, fibres textiles, granulés industriels. Partout, du plancton aux baleines.</li>
+        <li>Plastique = <b>polymère + additifs</b>. Les <b>phtalates</b> sont des <b>additifs</b> (plastifiants), <b>perturbateurs endocriniens</b>, pas du plastique.</li>
+        <li>Nuisent même sans toxicité propre : <b>transportent d'autres polluants</b>, portent des bactéries, <b>bouchent les branchies</b>, affaiblissent la <b>pompe biologique</b> (phytoplancton, zooplancton, export de carbone).</li>
+        <li><b>Seine</b> : plastique dans <b>46 %</b> des traits de chalut, microplastiques chez <b>toutes</b> les espèces étudiées, <b>58 zones</b> d'accumulation ; 70-130 t/an ramassées mais 100-200 t/an partent en mer ; flux ↑ avec les crues. Production mondiale ≈ +8,5 %/an.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="traps"><h3>Pièges</h3><ul>
+    <li>« Il existe des PFAS naturels » ; « les PFAS sont totalement interdits ».</li>
+    <li>« Un phtalate est un plastique ».</li>
+    <li>« La principale voie d'exposition aux PFAS est l'inhalation ».</li>
+  </ul></div>
+</article>
+
+<div class="part">II.C · Eau et sols</div>
+
+<article class="card" id="b2-eau">
+  <h2><span class="n">05</span>Pollution de l'eau</h2>
+  <div class="key">Pollution de l'eau = <b>altération de sa qualité</b> rendant son usage <b>dangereux</b> et/ou <b>perturbant l'écosystème</b> (eaux de surface et/ou souterraines). Origines : industrie, agriculture, décharges.</div>
+  <div class="nums"><span>97 % d'eau salée, 3 % douce</span><span>eau douce : 77 % glaciers, 22 % sous-sol</span><span>eau utilisée : 73 % eaux de surface</span><span>dessalement : 0,3 %</span><span>eau douce facilement disponible ≈ 1 %</span></div>
+  <h3>Politique de l'eau</h3>
+  <ul>
+    <li>France : <b>loi de 1964</b> (gestion <b>par bassin</b>), lois de 1992 et 2006.</li>
+    <li>UE : <b>directive-cadre sur l'eau (DCE), 23 octobre 2000</b>, inspirée de la loi de 1964, toute l'UE, <b>obligation de résultat</b>.</li>
+    <li><b>Bon état eaux de surface</b> = <b>chimique + écologique</b> (biologique, physico-chimique, hydromorphologique). <b>Bon état eaux souterraines</b> = <b>chimique + quantitatif</b>.</li>
+    <li><b>SDAGE</b> : objectifs <b>par grand bassin</b>, cycle de 6 ans (état des lieux, programme de mesures).</li>
+  </ul>
+  <h3>Types de pollution et indicateurs</h3>
+  <ul>
+    <li>Chimique (métaux, solvants, pesticides, <b>engrais</b>), biologique (microbes, matière organique), physique, <b>thermique</b> (centrales), radioactive, hydrocarbures, <b>médicaments</b> (lac Léman : 66 recherchés, <b>metformine</b> la plus concentrée).</li>
+    <li><b>DBO</b> = oxygène consommé par les <b>bactéries</b> pour dégrader la matière organique. <b>DBO élevée = beaucoup de matière organique</b> = eau polluée.</li>
+    <li><b>Turbidité</b> = particules en suspension (eau trouble), parfois liée à une contamination microbienne.</li>
+  </ul>
+  <h3>Eutrophisation</h3>
+  <div class="chain"><span>Engrais (<b>N, P</b>)</span><i>→</i><span>prolifération d'algues</span><i>→</i><span>eau moins transparente</span><i>→</i><span>algues mortes décomposées par des bactéries</span><i>→</i><span><b>manque d'O₂ au fond</b></span><i>→</i><span>mortalités, biodiversité modifiée</span></div>
+  <h3>Chiffres et Seine</h3>
+  <ul>
+    <li>2000-2019 : <b>nitrates stables</b>, <b>phosphates −37 %</b> (engrais phosphatés ÷ 4 depuis 1972, détergents). Effet cocktail fort pour ≈ la moitié des stations (pesticides).</li>
+    <li>Seine : bonne avant 1950 → très polluée 1950-1970 → tournant fin des années 1970 (épuration, SPPPI) → reconquête depuis 1980 → depuis 2000 retour des <b>saumons, anguilles, faucon pèlerin, phoques</b>. Restent polluants émergents, plastiques, sédiments.</li>
+  </ul>
+  <div class="traps"><h3>Pièges</h3><ul>
+    <li>« Les nitrates ont baissé de 37 % » (ce sont les phosphates).</li>
+    <li>« Une DBO élevée = eau propre ».</li>
+    <li>« Le bon état quantitatif concerne les rivières » (non : les nappes).</li>
+    <li>« La DCE impose une obligation de moyens ».</li>
+  </ul></div>
+</article>
+
+<article class="card" id="b2-sols">
+  <h2><span class="n">06</span>Dégradation des sols : artificialisation et érosion</h2>
+  <div class="key">1 à 1,5 m de sol se forme en <b>10 000 à 100 000 ans</b> : ressource <b>non renouvelable</b> à notre échelle. Un sol est dégradé quand il <b>perd une partie de ses fonctions</b> (nourrir, filtrer, abriter la vie, stocker le carbone).</div>
+  <div class="grid2">
+    <div>
+      <h3>Le sol</h3>
+      <ul>
+        <li>Composition : <b>45 % minéraux</b>, 25 % eau, 25 % air, <b>5 % matière organique</b>.</li>
+        <li>Abrite ≈ <b>25 % de la biodiversité</b> ; <b>1/3 des sols</b> du monde dégradés.</li>
+        <li>Changement d'usage des terres = <b>1ʳᵉ cause</b> d'érosion de la biodiversité terrestre (IPBES 2019).</li>
+        <li>Dégradation <b>physique</b> (tassement, <b>érosion</b>), <b>chimique</b> (salinisation, acidification, pollution), <b>biologique</b> (perte de MO et de biodiversité) ; stade ultime : désertification.</li>
+        <li><b>Stratégie UE sols 2030</b> (17 nov. 2021, Pacte vert) : sols sains en 2050 ; <b>stratégie, pas une loi</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Artificialisation</h3>
+      <ul>
+        <li>Loi <b>Climat et résilience (2021)</b> : <b>altération durable des fonctions écologiques</b> (biologiques, hydriques, climatiques) et du potentiel agronomique.</li>
+        <li><b>ZAN en 2050</b>. ≈ <b>60 000 ha/an</b> en France (276 000 ha 2009-2019) ; ralentit mais continue, surtout sur terres agricoles ; <b>habitat</b> = 1er consommateur.</li>
+        <li>Effets : fragmentation, îlots de chaleur, espèces <b>généralistes et invasives</b> favorisées ; <b>plomb et zinc</b> : forêts &lt; jardins &lt; sols artificialisés.</li>
+        <li>Sol imperméable : ruissellement <b>10 → 55 %</b>, infiltration profonde 25 → 5 %, ET 40 → 30 % → inondations, nappes moins rechargées.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Érosion</h3>
+  <ul>
+    <li><b>Éolienne</b> : suspension (les plus fines), saltation (rebonds), reptation (les plus grosses).</li>
+    <li><b>Hydrique</b> : « splash » des gouttes → ruissellement → <b>rigoles</b> puis <b>ravines</b> → coulées de boue.</li>
+    <li><b>Ruissellement hortonien</b> : intensité de la pluie <b>&gt;</b> vitesse d'infiltration.</li>
+    <li><b>Battance</b> : croûte sur sol nu ; infiltration de 30-60 mm/h à <b>&lt; 1 mm/h</b>.</li>
+    <li><b>Diffuse</b> (gouttes, toute la surface) ≠ <b>linéaire</b> (eau qui coule au-delà d'une vitesse seuil, talwegs, ravines). Croît très vite avec la pente.</li>
+    <li><b>Couvert végétal &gt; 40-50 %</b> → ruissellement fortement réduit.</li>
+    <li>Bassin versant, 3 axes : <b>favoriser l'infiltration</b>, <b>ralentir et ré-infiltrer</b> le ruissellement (haies, bandes enherbées, mares), <b>écrêter les crues</b> (bassins). Ex. : la Lézarde (Normandie).</li>
+  </ul>
+  <div class="traps"><h3>Pièges</h3><ul>
+    <li>« Le sol est surtout de la matière organique » (5 %).</li>
+    <li>« L'érosion est une dégradation chimique » ; « le couvert végétal augmente le ruissellement ».</li>
+    <li>Lixiviation (eau qui traverse le sol vers le bas) ≠ ruissellement (en surface).</li>
+  </ul></div>
+</article>
+
+<div class="part">II.D · Métaux</div>
+
+<article class="card" id="b2-metaux">
+  <h2><span class="n">07</span>Métaux rares et critiques</h2>
+  <div class="key">Un métal est <b>critique</b> s'il est <b>économiquement important</b> ET que son <b>approvisionnement est risqué</b> (matrice à 2 axes). Il n'a <b>pas besoin d'être rare</b> géologiquement. Le cours traite les métaux comme <b>ressource</b>.</div>
+  <div class="grid2">
+    <div>
+      <h3>Smartphone (≈ 3 milliards en service)</h3>
+      <table>
+        <tr><td>Écran tactile</td><td><b>indium</b> (oxyde d'indium-étain) : transparent + conducteur</td></tr>
+        <tr><td>Haut-parleur, micro, vibreur</td><td>nickel + <b>terres rares</b> (Nd, Pr, Dy, Tb, Gd)</td></tr>
+        <tr><td>Circuits</td><td>gallium, tantale, or, argent</td></tr>
+        <tr><td>Batterie</td><td><b>lithium, cobalt, nickel</b></td></tr>
+      </table>
+      <h3>4 familles critiques</h3>
+      <p><b>Terres rares</b> ; <b>batteries</b> (Li, Co, Ni, graphite) ; <b>groupe du platine</b> (pots catalytiques, hydrogène) ; <b>aérospatial</b> (rhénium, tantale).</p>
+    </div>
+    <div>
+      <h3>Risques et transition</h3>
+      <ul>
+        <li>Risques : gisements mal répartis, géopolitique, spéculation, <b>goulots d'étranglement</b> (savoir extraire et purifier).</li>
+        <li>Recyclage possible mais <b>peu rentable</b> (démontage manuel, matériaux imbriqués) : souvent <b>&lt; 20 %</b>.</li>
+        <li>Voiture électrique : <b>≈ 6 fois plus de métaux</b>, ≈ 9 kg de lithium, 0,5 kg de terres rares, beaucoup de cuivre. Parc éolien : ≈ 9 fois plus qu'une centrale à gaz.</li>
+        <li>AIE : demande de minéraux <b>× 4 d'ici 2040</b> pour l'accord de Paris ; <b>lithium ≈ +500 %</b> d'ici 2050 (prévisions).</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Terres rares</h3>
+  <ul>
+    <li><b>17 éléments</b> : 15 lanthanides + scandium + yttrium. <b>Pas rares</b> (<b>cérium aussi abondant que le cuivre</b>) mais dispersées et <b>difficiles à séparer</b> (propriétés chimiques très proches).</li>
+    <li><b>Chine ≈ 90 %</b> des terres rares raffinées, &gt; 95 % des lourdes, 88 % des aimants NdFeB ; <b>Europe &lt; 1 %</b> des aimants.</li>
+    <li>Aimants (NdFeB, SmCo) : <b>35 % du volume, 91 % de la valeur</b>.</li>
+    <li>Mines : produits chimiques, déchets, pollution des eaux et sols, paysages (<b>Bayan Obo</b>, coltan), travail des enfants. Réponses : diversifier, stocks stratégiques, recyclage, substituts.</li>
+  </ul>
+  <div class="traps"><h3>Pièges</h3><ul>
+    <li>« Les terres rares sont rares ».</li>
+    <li>« Une voiture électrique contient moins de métaux ».</li>
+    <li>« Critique = rare dans la croûte terrestre ».</li>
+  </ul></div>
+</article>
+
+<div class="part">III.A · Contexte historique</div>
+
+<article class="card" id="b2-anthropo">
+  <h2><span class="n">08</span>L'Anthropocène</h2>
+  <div class="key">Anthropocène = époque où l'humanité devient une <b>force géologique</b>. <b>Rejeté</b> comme époque officielle en <b>mars 2024</b>. Message du cours : <b>choisir une date, c'est choisir un récit</b>, et la crise résulte de <b>choix politiques</b> d'une petite partie de l'humanité. (Partie III : vérifie sur Moodle s'il tombe au QCM 2 ou 3.)</div>
+  <h3>Le mot et la controverse</h3>
+  <ul>
+    <li><i>anthrôpos</i> (humain) + <i>kainos</i> (récent). Employé par Stoermer dès les années 1980, popularisé par <b>Paul Crutzen</b> et Stoermer en <b>2000</b> ; Crutzen = chimiste, <b>Nobel de chimie 1995 (couche d'ozone)</b>.</li>
+    <li>Nouvelle époque après l'<b>Holocène</b> (11 700 ans). Repère proposé : <b>pic de plutonium de 1952</b> (essais nucléaires), carotte du <b>lac Crawford</b> (Canada).</li>
+    <li>Mars 2024 : <b>4 pour, 12 contre, 3 abstentions</b>. Contre : trop court (≈ 70 ans), plutôt un « <b>événement</b> » étalé. Pour : milieu du XXᵉ s. = bascule visible partout.</li>
+  </ul>
+  <table>
+    <tr><th>Date de début</th><th>Récit</th></tr>
+    <tr><td>Néolithique</td><td>l'espèce humaine</td></tr>
+    <tr><td>1610</td><td>colonisation de l'Amérique</td></tr>
+    <tr><td><b>1784</b></td><td>machine à vapeur de <b>Watt</b>, industrie (choix de Crutzen)</td></tr>
+    <tr><td><b>1950</b></td><td><b>Grande Accélération</b>, essais nucléaires</td></tr>
+  </table>
+  <p><b>Limites planétaires</b> : <b>7 sur 9 dépassées en 2025</b> ; non dépassées : ozone stratosphérique et aérosols.</p>
+  <h3>Critiques du récit dominant</h3>
+  <ul>
+    <li>Récit de Crutzen : l'<b>humanité-espèce</b> responsable ; solution = science et ingénierie (jusqu'à la <b>géo-ingénierie</b>).</li>
+    <li>« Récit de l'<b>éveil</b> » (« ils ne savaient pas ») : <b>faux</b> (forte conscience dès 1770-1830) et il <b>dépolitise</b>.</li>
+    <li>« Quel anthrôpos ? » : <b>90 entreprises</b> = 63 % des émissions depuis 1850 ; en 1900, <b>Royaume-Uni + États-Unis = 60 %</b> des émissions cumulées → <b>Oliganthropocène, Anglocène, Capitalocène</b>.</li>
+  </ul>
+  <h3>Thermocène : histoire politique de l'énergie</h3>
+  <ul>
+    <li>« <b>Il n'y a jamais eu de transition énergétique</b> » : les énergies <b>s'additionnent</b>. La <b>part</b> du charbon baisse, sa <b>consommation absolue</b> augmente. Symbiose (le bois étayait les mines de charbon).</li>
+    <li><b>Effet rebond / paradoxe de Jevons (1865)</b> : machine plus efficace → plus utilisée → <b>consommation totale en hausse</b>.</li>
+    <li>Énergie <b>primaire</b> ↑ bien plus que l'énergie <b>utile</b> : les fossiles n'ont pas gagné par leur rendement.</li>
+    <li>Choix politiques : <b>Lancashire</b> (1830) la vapeur bat l'hydraulique, pourtant moins chère, car <b>individuelle et flexible</b> ; <b>General Motors, Standard Oil, Firestone</b> rachètent les tramways US (amende dérisoire en 1949) ; le <b>pétrole</b> remplace le charbon en partie pour <b>affaiblir les mineurs</b>.</li>
+  </ul>
+  <div class="traps"><h3>Pièges</h3><ul>
+    <li>« L'Anthropocène a été officiellement adopté en 2024 ».</li>
+    <li>« Watt a inventé le mot Anthropocène ».</li>
+    <li>« Plus d'efficacité = moins de consommation ».</li>
+    <li>Confondre part relative (↓) et consommation absolue (↑).</li>
+  </ul></div>
+</article>
+
+<article class="card" id="b2-synth">
+  <h2><span class="n">★</span>Synthèse du bloc 2</h2>
+  <h3>Six chaînes à savoir raconter</h3>
+  <div class="chain"><span><b>Smog</b> : charbon + inversion + brouillard</span><i>→</i><span>SO₂ et particules stagnent</span><i>→</i><span>acide sulfurique</span><i>→</i><span>morts (Londres 1952)</span></div>
+  <div class="chain"><span><b>Ozone</b> : NOx + COV + soleil</span><i>→</i><span>NO ne détruit plus O₃</span><i>→</i><span>pic d'ozone</span></div>
+  <div class="chain"><span><b>POP</b> : stable + lipophile</span><i>→</i><span>persiste, voyage</span><i>→</i><span>bioaccumulation</span><i>→</i><span>bioamplification</span><i>→</i><span>prédateurs touchés</span></div>
+  <div class="chain"><span><b>Eutrophisation</b> : N, P</span><i>→</i><span>algues</span><i>→</i><span>décomposition</span><i>→</i><span>manque d'O₂</span><i>→</i><span>mortalités</span></div>
+  <div class="chain"><span><b>Érosion</b> : sol nu + forte pluie</span><i>→</i><span>battance</span><i>→</i><span>ruissellement</span><i>→</i><span>diffuse puis linéaire</span><i>→</i><span>coulées de boue</span></div>
+  <div class="chain"><span><b>Métaux</b> : transition</span><i>→</i><span>demande ↑</span><i>→</i><span>Chine + purification difficile</span><i>→</i><span>criticité, mines, recyclage</span></div>
+  <h3>Mots qui se confondent</h3>
+  <table>
+    <tr><td>Primaire / secondaire</td><td>Émission / immission</td></tr>
+    <tr><td>Valeur limite / <b>valeur cible</b> (si possible) / valeur guide (OMS)</td><td>Seuil d'information (50, sensibles) / d'alerte (80, tous)</td></tr>
+    <tr><td>Bioaccumulation / bioamplification</td><td>PCB (fabriqués) / dioxines (involontaires)</td></tr>
+    <tr><td>Aarhus (air, HAP) / Stockholm (tout, sans HAP)</td><td>Polymère / additif (phtalate)</td></tr>
+    <tr><td>Capteur actif (pompe, heures) / passif (diffusion, semaines)</td><td>Bon état chimique / écologique / quantitatif</td></tr>
+    <tr><td>Érosion diffuse / linéaire</td><td>Lixiviation / ruissellement</td></tr>
+    <tr><td>Métal rare / métal critique</td><td>Part relative / consommation absolue</td></tr>
+  </table>
+  <h3>Repères chiffrés</h3>
+  <div class="nums"><span>Londres 1952 ≈ 4 000 morts</span><span>Aarhus 1998</span><span>Stockholm 2001 / 2004</span><span>ajouts 2009</span><span>209 PCB, interdits 1987</span><span>Seveso 1976</span><span>Hudson 1976</span><span>Rhône 2007, 300 km</span><span>PFOA UE 2020</span><span>PFAS cosmétiques/farts/textiles 2026</span><span>Alsace : 80 % des points PFAS</span><span>DCE 2000</span><span>loi de l'eau 1964</span><span>phosphates −37 %</span><span>sol : 10 000-100 000 ans</span><span>45/25/25/5 %</span><span>60 000 ha/an</span><span>ZAN 2050</span><span>couvert &gt; 40-50 %</span><span>3 milliards de smartphones</span><span>voiture électrique × 6 métaux</span><span>Chine ≈ 90 % terres rares</span><span>aimants 35 % / 91 %</span><span>17 terres rares</span><span>Anthropocène rejeté mars 2024 (4/12/3)</span><span>Crutzen Nobel 1995</span><span>7 limites sur 9</span><span>Jevons 1865</span></div>
+</article>
+<p class="tip">Astuce : active le « Mode auto-test » en haut pour masquer les mots-clés en gras, puis clique dessus pour vérifier ta réponse.</p>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab'), blocs=document.querySelectorAll('.bloc'), back=document.getElementById('backLink');
+  function show(id){
+    if(id!=='bloc1'&&id!=='bloc2')id='bloc1';
+    blocs.forEach(function(b){b.classList.toggle('on',b.id===id)});
+    tabs.forEach(function(t){t.classList.toggle('on',t.dataset.b===id)});
+    back.href=id==='bloc2'?'bloc2/':'./';
+    back.textContent=id==='bloc2'?'← Retour au site du bloc 2':'← Retour au site du bloc 1';
+  }
+  function fromHash(){
+    var h=location.hash.slice(1);
+    if(h==='bloc1'||h==='bloc2'){show(h);window.scrollTo(0,0);return}
+    var el=h&&document.getElementById(h);
+    if(el){var b=el.closest('.bloc');if(b){show(b.id);setTimeout(function(){el.scrollIntoView()},0);return}}
+    show('bloc1');
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.b);show(t.dataset.b);window.scrollTo(0,0)})});
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+  var qb=document.getElementById('quizBtn');
+  qb.addEventListener('click',function(){
+    var on=document.body.classList.toggle('quiz');qb.classList.toggle('on',on);
+    qb.textContent=on?'👁 Tout afficher':'🙈 Mode auto-test';
+    document.querySelectorAll('b.show,strong.show').forEach(function(x){x.classList.remove('show')});
+  });
+  document.addEventListener('click',function(e){
+    if(!document.body.classList.contains('quiz'))return;
+    var t=e.target.closest('b,strong');
+    if(t&&!t.closest('.top'))t.classList.toggle('show');
+  });
+})();
+</script>
+</body>
+</html>
