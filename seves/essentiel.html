@@ -54,8 +54,27 @@ body.quiz b,body.quiz strong{background:#d9e3e8;color:transparent;border-radius:
 body.quiz b.show,body.quiz strong.show{background:#fff2c6;color:var(--ink)}
 .tip{font-size:.78rem;color:var(--muted);margin:10px 0 0}
 @media (max-width:720px){.long,.noMob{display:none}.back{width:100%}.topIn{gap:7px;padding:8px 12px}.card{scroll-margin-top:110px}.grid2{grid-template-columns:1fr}.card{padding:16px}.hero{padding:20px}body{font-size:15px}}
-@media print{.top,.toc,.tip{display:none}.bloc{display:block!important}.card{box-shadow:none;break-inside:avoid}body{background:#fff}.hero{background:#fff;color:#000;border:1px solid #ccc}.hero .eyebrow{color:#117b83}}
-</style>
+@media print{
+@page{size:A4;margin:14mm 12mm 16mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff;font-size:10.2pt;line-height:1.45}
+.top,.toc,.tip,.dl{display:none}
+body:not(.pdfmode) .bloc{display:block!important}
+.wrap{padding:0;max-width:none}
+.hero{border-radius:12px;padding:18px 22px;box-shadow:none}
+.hero h1{font-size:20pt}.hero p{font-size:9.5pt}
+.method{padding:9px 13px;margin:10px 0;font-size:9.3pt}
+.part{margin:14px 0 4px;font-size:8pt;break-after:avoid}
+.card{box-shadow:none;padding:12px 15px;margin:8px 0;border-radius:10px;break-inside:auto}
+.card h2{font-size:12.5pt;break-after:avoid}
+.card h3{margin:9px 0 3px;font-size:7.6pt;break-after:avoid}
+.key{padding:7px 11px;font-size:9.8pt}
+table,.chain,.traps,.nums span,li,.key{break-inside:avoid}
+th,td{padding:4px 7px}table{font-size:9pt}
+.traps{padding:5px 11px}
+.nums span,.chain{font-size:8.6pt}
+.grid2{grid-template-columns:1fr 1fr;gap:10px}
+}</style>
 </head>
 <body>
 <div class="top"><div class="topIn">
@@ -63,7 +82,7 @@ body.quiz b.show,body.quiz strong.show{background:#fff2c6;color:var(--ink)}
   <button class="tab" data-b="bloc1">Bloc 1<span class="long"> · énergie, climat, eau, sols</span></button>
   <button class="tab" data-b="bloc2">Bloc 2<span class="long"> · pollutions, métaux, Anthropocène</span></button>
   <button class="tool" id="quizBtn" title="Masque les mots-clés : clique dessus pour les révéler">🙈 Mode auto-test</button>
-  <button class="tool noMob" onclick="window.print()">⎙ Imprimer</button>
+  <a class="tool" id="pdfLink" href="docs/fiches-revision-bloc1.pdf" download style="text-decoration:none">⇩ PDF</a>
 </div></div>
 
 <div class="wrap">
@@ -76,6 +95,7 @@ body.quiz b.show,body.quiz strong.show{background:#fff2c6;color:var(--ink)}
   <p>L'essentiel des cours d'O. Dorvaux (énergie, électricité, climat), d'A.-D. Schmitt (eau, biodiversité, sols) et de M. Millet (pollutions), réduit à ce qui sert vraiment au QCM : définitions, formules, chiffres repères et pièges.</p>
 </div>
 
+<p class="dl"><a class="tool" href="docs/fiches-revision-bloc1.pdf" download style="text-decoration:none;display:inline-block;margin-top:12px">⇩ Télécharger la fiche du bloc 1 en PDF</a></p>
 <div class="method"><b>Méthode QCM.</b> Une question peut avoir <b>une ou plusieurs</b> bonnes réponses et il peut y avoir des <b>points négatifs</b>. Juge chaque proposition comme un <b>vrai/faux indépendant</b>, méfie-toi des mots absolus (« toujours », « uniquement », « jamais ») et vérifie toujours l'<b>unité</b>. Code bien la version du sujet sur la feuille-réponse (B = blanc, J = jaune).</div>
 
 <nav class="toc">
@@ -362,6 +382,7 @@ body.quiz b.show,body.quiz strong.show{background:#fff2c6;color:var(--ink)}
   <p>Partie II du cours (pollutions de l'air, organiques, de l'eau, des sols, métaux critiques) et Anthropocène. M. Millet a annoncé des questions de <b>compréhension générale</b> et de connaissances, sans définitions trop techniques : sache surtout raconter les enchaînements et éviter les confusions.</p>
 </div>
 
+<p class="dl"><a class="tool" href="docs/fiches-revision-bloc2.pdf" download style="text-decoration:none;display:inline-block;margin-top:12px">⇩ Télécharger la fiche du bloc 2 en PDF</a></p>
 <div class="method"><b>Méthode QCM.</b> Chaque proposition est un <b>vrai/faux indépendant</b> ; les mots absolus (« totalement », « toujours », « uniquement ») signalent souvent une proposition fausse ; ne coche pas tout s'il y a des points négatifs. Intervenants : <b>M. Millet</b> (air, POP), <b>A.-D. Schmitt</b> (PFAS, eau, sols, métaux), <b>Léo Corbel</b> (Anthropocène).</div>
 
 <nav class="toc">
@@ -743,6 +764,7 @@ body.quiz b.show,body.quiz strong.show{background:#fff2c6;color:var(--ink)}
     blocs.forEach(function(b){b.classList.toggle('on',b.id===id)});
     tabs.forEach(function(t){t.classList.toggle('on',t.dataset.b===id)});
     back.href=id==='bloc2'?'bloc2/':'./';
+    document.getElementById('pdfLink').href='docs/fiches-revision-'+id+'.pdf';
     back.textContent=id==='bloc2'?'← Retour au site du bloc 2':'← Retour au site du bloc 1';
   }
   function fromHash(){
@@ -755,6 +777,8 @@ body.quiz b.show,body.quiz strong.show{background:#fff2c6;color:var(--ink)}
   tabs.forEach(function(t){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.b);show(t.dataset.b);window.scrollTo(0,0)})});
   window.addEventListener('hashchange',fromHash);
   fromHash();
+  var pm=new URLSearchParams(location.search).get('pdf');
+  if(pm){document.body.classList.add('pdfmode');show(pm);}
   var qb=document.getElementById('quizBtn');
   qb.addEventListener('click',function(){
     var on=document.body.classList.toggle('quiz');qb.classList.toggle('on',on);
