@@ -8,12 +8,16 @@ Le site est accessible via GitHub Pages : https://xseorkly.github.io/ysra-revisi
 
 ## Organisation
 
-- `index.html` : page d'accueil unique avec les blocs **Sciences et enjeux environnementaux** (dossier `seves/`), **Géosciences 1 – Structure de la Terre** (site séparé : https://xseorkly.github.io/G-osciences1-Structure-de-la-Terre/), **Python pas à pas** (dossier `python/`), **Maths · Chapitre 5** (dossier `maths/`), **SQL pas à pas** (site séparé : https://xseorkly.github.io/sql1/), **Devoirs de chimie** (dossier `chimie/`) et **TP Chimie expérimentale 1** (dossier `tp-chimie-experimentale/`).
+- `index.html` : page d'accueil unique avec les blocs **Sciences et enjeux environnementaux** (dossier `seves/`), **Géosciences 1 – Structure de la Terre** (site séparé : https://xseorkly.github.io/G-osciences1-Structure-de-la-Terre/), **Python pas à pas** (dossier `python/`), **Maths · Chapitre 5** (dossier `maths/`) et **Chapitre 7** (dossier `maths/chapitre-7/`), **SQL pas à pas** (site séparé : https://xseorkly.github.io/sql1/), **Devoirs de chimie** (dossier `chimie/`) et **TP Chimie expérimentale 1** (dossier `tp-chimie-experimentale/`).
 - `maths/` : **Applications et fonctions usuelles** (CPES L1, chapitre 5), le poly repris notion par notion.
   - `maths/index.html` : sommaire et lexique des symboles ; `applications.html` (partie A), `fonctions-reelles.html` (partie B), `fonctions-usuelles.html` (partie C) ; `essentiel.html` (fiche résumé imprimable) ; `qcm.html` (25 questions tirées dans une banque de 60) ; `devoir.html` (devoir type de 7 exercices de prépa, sources citées, corrigé détaillé).
   - Les exercices de la feuille du prof (05.1 à 05.11) sont corrigés dans les fiches B et C (blocs `.profex`, ancres `#ex05-…`), avec un tableau récapitulatif dans `maths/index.html#exos-prof`.
   - `maths/app.js` : QCM, graphes et activités interactives ; formules affichées avec KaTeX (jsDelivr) ; `maths/suivi.js` : même suivi Apps Script que les autres pages (site « Maths chap 5 »).
   - Format des questions dans les pages : `<div data-a="2" data-part="A4">énoncé<ul><li>choix…</li></ul><p class="e">explication</p></div>` (`data-a` = numéro(s) des bonnes réponses, à partir de 1).
+- `maths/chapitre-7/` : **Bijections et continuité** (CPES L1, chapitre 7), même modèle que le chapitre 5.
+  - `bijections.html` (partie A, fiches A1-A5), `continuite.html` (partie B, B1-B4), `theoreme-bijection.html` (partie C, C1-C2), `essentiel.html`, `qcm.html` (25 questions tirées dans une banque de 60), `devoir.html` (7 exercices sourcés).
+  - Exercices du prof 07.1 à 07.11 dans les fiches (ancres `#ex07-…`), récapitulatif dans `index.html#exos-prof`.
+  - Réutilise `maths/style.css`, `maths/app.js` et `maths/suivi.js` ; `app7.js`, chargé avant eux, contient les activités propres au chapitre et les réglages (`YSRA_MATHS` : site de suivi « Maths chap 7 », progression).
 - `chimie/` : **Devoirs de chimie** (CPES L1), sujets et corrigés détaillés en PDF, téléchargeables depuis `chimie/index.html`.
   - `chimie/docs/` : chapitre 3 (corrigé du DM « Autour du limonène », devoir 2 h, devoir complet 3 h) chapitre 4 (devoir complet 3 h) et chapitre 5 (cours expliqué, contrôle commun et contrôle commun bis tiré de sujets de concours), chaque devoir en sujet seul et en corrigé ; `devoirs-chimie.zip` regroupe tous les PDF.
 - `seves/index.html` : le site de révision SEVES. Les anciens liens avec un `#` sont redirigés automatiquement.

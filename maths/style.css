@@ -148,3 +148,7 @@ button.acquis.on{border-style:solid;background:var(--ok);border-color:var(--ok);
 .prog{display:flex;align-items:center;gap:10px;margin:6px 0}
 .prog b{min-width:72px;color:var(--deep)}
 .prog progress{flex:1;height:12px;accent-color:var(--ok)}
+/* téléphone : menu sur une seule ligne qui défile, listes déroulantes jamais plus larges que l'écran */
+.ctrl label{max-width:100%}
+.ctrl select{min-width:0;max-width:100%}
+@media (max-width:560px){nav.site{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}nav.site a{white-space:nowrap;flex:none}}

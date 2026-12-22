@@ -1,17 +1,18 @@
 // Suivi des révisions (même Apps Script que la page SEVES) :
-// - une ligne « ouverture » par visite du site Maths chap 5 (une seule par onglet, pas une par page) ;
+// - une ligne « ouverture » par visite d'un chapitre de maths (une seule par onglet, pas une par page) ;
 // - une ligne « note » quand un QCM est terminé ou abandonné en cours de route (voir build() dans les pages).
 (() => {
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzFxgvSm59K1zOjh4MxUhZjhcE3X_VYW030iU1o6WIB7XBtDqTjbseNtYJjpNkPBslmfw/exec';
-  const SITE = 'Maths chap 5';
+  const CFG = window.YSRA_MATHS || {}; // défini par les autres chapitres (voir chapitre-7/app7.js)
+  const SITE = CFG.site || 'Maths chap 5', PRE = CFG.key || 'ysra.maths5';
   const rnd = () => Math.random().toString(36).slice(2, 10);
   const keep = (store, key, make) => {
     try { let v = store.getItem(key); if (!v) { v = make(); store.setItem(key, v); } return v; }
     catch (e) { return make(); }
   };
   const dev = keep(localStorage, 'ysra.device', rnd);
-  const sid = keep(sessionStorage, 'ysra.maths5.session', rnd);
-  const open = keep(sessionStorage, 'ysra.maths5.ouverture', () => new Date().toISOString());
+  const sid = keep(sessionStorage, PRE + '.session', rnd);
+  const open = keep(sessionStorage, PRE + '.ouverture', () => new Date().toISOString());
   let leaving = false;
   function send(type, extra) {
     if (!ENDPOINT) return;
@@ -26,7 +27,7 @@
   }
   window.ysraTrack = send;
   let first = true;
-  try { first = !sessionStorage.getItem('ysra.maths5.vu'); sessionStorage.setItem('ysra.maths5.vu', '1'); } catch (e) {}
+  try { first = !sessionStorage.getItem(PRE + '.vu'); sessionStorage.setItem(PRE + '.vu', '1'); } catch (e) {}
   if (first) send('ouverture');
   // QCM laissé en cours : on envoie l'état au moment où la page est quittée ou masquée.
   const flush = () => { leaving = true; document.querySelectorAll('.quiz').forEach(b => b._flush && b._flush()); leaving = false; };

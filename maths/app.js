@@ -1,4 +1,5 @@
-/* Maths · Chapitre 5 — moteur des QCM, des graphes et des activités */
+/* Maths — moteur des QCM, des graphes et des activités (chapitres 5 et 7).
+   Un autre chapitre peut définir avant ce fichier window.YSRA_MATHS = {key, parts} et window.YSRA_ACTS = {nom: (el, outils) => …}. */
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
@@ -389,8 +390,9 @@ function actAlpha(el){
 }
 
 /* ---------- Progression : « notion acquise » (mémorisée dans ce navigateur) ---------- */
-const KEY = 'ysra.maths5.acquis';
-const PARTS = {A:['a1','a2','a3','a4','a5','a6'], B:['b1','b2','b3','b4','b5','b6'], C:['c1','c2','c3','c4','c5','c6','c7']};
+const CFG = window.YSRA_MATHS || {};
+const KEY = (CFG.key || 'ysra.maths5') + '.acquis';
+const PARTS = CFG.parts || {A:['a1','a2','a3','a4','a5','a6'], B:['b1','b2','b3','b4','b5','b6'], C:['c1','c2','c3','c4','c5','c6','c7']};
 function getDone(){ try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { return new Set(); } }
 function setDone(d){ try { localStorage.setItem(KEY, JSON.stringify([...d])); } catch (e) {} }
 function initProgress(){
@@ -408,11 +410,12 @@ function initProgress(){
     '<p class="poly" style="margin:6px 0 0">Coche « notion acquise » en bas de chaque fiche. Ces coches sont gardées dans ce navigateur seulement.</p>';
 }
 
-const ACTS = {diag: actDiag, image: actImage, compo: actCompo, recip: actRecip, parite: actParite, periode: actPeriode, mono: actMono, borne: actBorne, ent: actEnt, explore: actExplore, course: actCourse, sym: actSym, alpha: actAlpha};
+const ACTS = {diag: actDiag, image: actImage, compo: actCompo, recip: actRecip, parite: actParite, periode: actPeriode, mono: actMono, borne: actBorne, ent: actEnt, explore: actExplore, course: actCourse, sym: actSym, alpha: actAlpha, ...(window.YSRA_ACTS || {})};
+const TOOLS = {$, $$, tex, fmt, fmtTxt, shuffle, Plot, diagSVG, TEAL, GOLD, BLUE, RED, VIO, Ent};
 function init(){
   $$('.quiz').forEach(buildQuiz);
   render(document.body);
-  $$('[data-widget]').forEach(el => { const f = ACTS[el.dataset.widget]; if (f) try { f(el); } catch (e) { console.error(e); } });
+  $$('[data-widget]').forEach(el => { const f = ACTS[el.dataset.widget]; if (f) try { f(el, TOOLS); } catch (e) { console.error(e); } });
   $$('canvas.plot').forEach(cv => { const h = cv.closest('.act'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Graphique interactif : ' + (h && $('h3', h) ? $('h3', h).textContent.replace(/^\W+/, '') : 'courbe')); });
   initProgress();
 }
