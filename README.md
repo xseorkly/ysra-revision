@@ -17,6 +17,7 @@ Le site est accessible via GitHub Pages : https://xseorkly.github.io/ysra-revisi
 - `chimie/` : **Devoirs de chimie** (CPES L1), sujets et corrigés détaillés en PDF, téléchargeables depuis `chimie/index.html`.
   - `chimie/docs/` : chapitre 3 (corrigé du DM « Autour du limonène », devoir 2 h, devoir complet 3 h) chapitre 4 (devoir complet 3 h) et chapitre 5 (cours expliqué, contrôle commun et contrôle commun bis tiré de sujets de concours), chaque devoir en sujet seul et en corrigé ; `devoirs-chimie.zip` regroupe tous les PDF.
 - `seves/index.html` : le site de révision SEVES. Les anciens liens avec un `#` sont redirigés automatiquement.
+- `seves/bloc3/index.html` : bloc 3 (énergies, économie circulaire, Anthropocène) : 8 fiches, une synthèse, 85 QCM, 3 examens blancs. Suivi sous le nom de site `SEVES-B3`. Fiche complète : `seves/docs/fiches-revision-bloc3.pdf`.
 - `python/` : **Python pas à pas** (CPES L1), cours pour grands débutants et corrigé du CC2 du 19/12/2023. 8 chapitres, 10 exercices avec aides progressives, 20 entraînements, Python exécuté dans le navigateur (Pyodide, chargé depuis jsDelivr).
   - `python/index.html` : les chapitres ; `python/app.js` : navigation et activités ; `python/style.css` : mise en forme.
   - Page « Examen blanc » (`#/blanc`) : sujet inédit de 10 fonctions (`python/_source/blanc_data.py`), chrono, mode papier, note sur 20 et correction.
