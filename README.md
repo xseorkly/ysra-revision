@@ -20,6 +20,9 @@ Le site est accessible via GitHub Pages : https://xseorkly.github.io/ysra-revisi
   - Réutilise `maths/style.css`, `maths/app.js` et `maths/suivi.js` ; `app7.js`, chargé avant eux, contient les activités propres au chapitre et les réglages (`YSRA_MATHS` : site de suivi « Maths chap 7 », progression).
 - `chimie/` : **Devoirs de chimie** (CPES L1), sujets et corrigés détaillés en PDF, téléchargeables depuis `chimie/index.html`.
   - `chimie/docs/` : chapitre 3 (corrigé du DM « Autour du limonène », devoir 2 h, devoir complet 3 h) chapitre 4 (devoir complet 3 h) et chapitre 5 (cours expliqué, contrôle commun et contrôle commun bis tiré de sujets de concours), chaque devoir en sujet seul et en corrigé ; `devoirs-chimie.zip` regroupe tous les PDF.
+- `anglais/` : **Réussir l’essai** (évaluation d'anglais, 4 thèmes) : `methode.html`, une page par thème, `fiches.html` (5 fiches imprimables, PDF dans `anglais/docs/`).
+  - Pages **générées** : modifier `anglais/_source/themes.py` (thèmes) ou `build.py` (méthode, accueil), puis lancer `python3 anglais/_source/build.py`. Le PDF s'obtient en imprimant `fiches.html`.
+  - Réutilise `maths/style.css` et `maths/suivi.js` (site de suivi « Anglais essai »).
 - `seves/index.html` : le site de révision SEVES. Les anciens liens avec un `#` sont redirigés automatiquement.
 - `seves/bloc3/index.html` : bloc 3 (énergies, économie circulaire, Anthropocène) : 8 fiches, une synthèse, 85 QCM, 3 examens blancs. Suivi sous le nom de site `SEVES-B3`. Fiche complète : `seves/docs/fiches-revision-bloc3.pdf`.
 - `python/` : **Python pas à pas** (CPES L1), cours pour grands débutants et corrigé du CC2 du 19/12/2023. 8 chapitres, 10 exercices avec aides progressives, 20 entraînements, Python exécuté dans le navigateur (Pyodide, chargé depuis jsDelivr).
