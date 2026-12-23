@@ -15,9 +15,10 @@ Le site est accessible via GitHub Pages : https://xseorkly.github.io/ysra-revisi
   - `maths/app.js` : QCM, graphes et activités interactives ; formules affichées avec KaTeX (jsDelivr) ; `maths/suivi.js` : même suivi Apps Script que les autres pages (site « Maths chap 5 »).
   - Format des questions dans les pages : `<div data-a="2" data-part="A4">énoncé<ul><li>choix…</li></ul><p class="e">explication</p></div>` (`data-a` = numéro(s) des bonnes réponses, à partir de 1).
 - `maths/chapitre-7/` : **Bijections et continuité** (CPES L1, chapitre 7), même modèle que le chapitre 5.
-  - `bijections.html` (partie A, fiches A1-A5), `continuite.html` (partie B, B1-B4), `theoreme-bijection.html` (partie C, C1-C2), `essentiel.html`, `qcm.html` (25 questions tirées dans une banque de 60), `devoir.html` (7 exercices sourcés).
+  - `bijections.html` (partie A, fiches A1-A5), `continuite.html` (partie B, B1-B4), `theoreme-bijection.html` (partie C, C1-C2), `essentiel.html`, `qcm.html` (25 questions tirées dans une banque de 63), `devoir.html` (7 exercices sourcés).
   - Exercices du prof 07.1 à 07.11 dans les fiches (ancres `#ex07-…`), récapitulatif dans `index.html#exos-prof`.
   - Réutilise `maths/style.css`, `maths/app.js` et `maths/suivi.js` ; `app7.js`, chargé avant eux, contient les activités propres au chapitre et les réglages (`YSRA_MATHS` : site de suivi « Maths chap 7 », progression).
+- `maths/annales/` : sujets de CC2 (2023-2024 et rattrapage 2025-2026) corrigés ; les exercices de bijection sont aussi dans la fiche C1 du chapitre 7.
 - `chimie/` : **Devoirs de chimie** (CPES L1), sujets et corrigés détaillés en PDF, téléchargeables depuis `chimie/index.html`.
   - `chimie/docs/` : chapitre 3 (corrigé du DM « Autour du limonène », devoir 2 h, devoir complet 3 h) chapitre 4 (devoir complet 3 h) et chapitre 5 (cours expliqué, contrôle commun et contrôle commun bis tiré de sujets de concours), chaque devoir en sujet seul et en corrigé ; `devoirs-chimie.zip` regroupe tous les PDF.
 - `anglais/` : **Réussir l’essai** (évaluation d'anglais, 4 thèmes) : `methode.html`, une page par thème, `fiches.html` (5 fiches imprimables, PDF dans `anglais/docs/`).
