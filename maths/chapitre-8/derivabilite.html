@@ -1,0 +1,84 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partie A · Dérivabilité — Maths chap. 8</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app8.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<style>:root{--c:var(--cA)}</style>
+</head><body>
+<header class="top"><div class="k">Maths · Chapitre 8 · Partie A</div><h1>Dérivabilité en un point</h1><p>Ce que veut vraiment dire « dérivable », comment le vérifier en un point, et comment obtenir la tangente.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="derivabilite.html" aria-current="page">A · Dérivabilité</a><a href="calculs.html">B · Calculs</a><a href="trigonometrie.html">C · sin, cos, tan</a><a href="reciproques.html">D · Arcsin, Arccos, Arctan</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="toc"><h2>Dans cette partie (poly : § 8.1, pages 1 à 3)</h2><ol><li><a href="#a1">Nombre dérivé et tangente</a></li><li><a href="#a2">Dérivable, continue, à gauche, à droite</a></li></ol></div>
+
+<!-- ===================== A1 ===================== -->
+<section class="notion" id="a1"><h2><span class="num">A1</span> Nombre dérivé et tangente</h2><p class="poly">Poly : définition 1, remarques, théorème 2, pages 1 et 2</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Le nombre dérivé \(f'(x_0)\) est <b>la pente de la courbe</b> au point d’abscisse \(x_0\).</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>En voiture, tu fais 100 km en 2 h : ta vitesse <b>moyenne</b> est 50 km/h. Mais le compteur, lui, donne la vitesse <b>à l’instant même</b>. Pour l’obtenir, on calcule la vitesse moyenne sur une durée de plus en plus courte : 1 minute, 1 seconde, 0,1 seconde…</p><p>La dérivée fait la même chose : la pente moyenne entre deux points, puis on rapproche les deux points.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox">\[ f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}h \]</div><div class="trad"><div>\(\frac{f(x)-f(x_0)}{x-x_0}\)</div><div>« de combien je monte » divisé par « de combien j’avance » : la pente de la droite qui joint les deux points</div><div>\(\lim_{x\to x_0}\)</div><div>on rapproche les deux points : la droite devient la tangente</div><div>limite <b>finie</b></div><div>alors f est <b>dérivable</b> en \(x_0\)</div><div>limite \(\pm\infty\)</div><div>f n’est <b>pas</b> dérivable, mais la courbe a une (demi-)tangente <b>verticale</b></div></div><div class="defbox"><b>Tangente en \(x_0\) :</b> \[ y=f'(x_0)(x-x_0)+f(x_0) \]</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>\(f(x)=x^2\) : calculer \(f'(3)\) avec la définition, puis la tangente en 3.</p><ol class="steps"><li>\(\frac{f(3+h)-f(3)}h=\frac{(3+h)^2-9}h=\frac{9+6h+h^2-9}h=\frac{6h+h^2}h=6+h\).</li>
+<li>Quand \(h\to0\), \(6+h\to6\). La limite est finie : f est dérivable en 3 et \(f'(3)=6\).</li>
+<li>Tangente : \(y=6(x-3)+9=6x-9\).</li>
+<li>Contrôle : pour \(x=3\), \(6\times3-9=9=f(3)\) ✔.</li></ol></div>
+<div class="act" data-widget="secante"><h3>🎯 Activité : de la sécante à la tangente</h3><p class="consigne">Fais glisser h vers 0. La droite jaune (AM) tourne et vient se poser sur la tangente rouge.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Le taux \(\frac{f(x)-f(x_0)}{x-x_0}\) est toujours de la forme 0/0 quand \(x\to x_0\) : il faut <b>simplifier avant</b> de passer à la limite.</li><li>Dans l’équation de la tangente, \(f'(x_0)\) est un <b>nombre</b>. Écrire \(y=f'(x)(x-x_0)+f(x_0)\) n’a pas de sens.</li><li>Une limite infinie n’est pas une dérivée : f n’est pas dérivable en ce point.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Donne la tangente à la courbe de \(f(x)=x^3\) au point d’abscisse 1.
+<details class="hint"><summary>💡 Un indice</summary><div>\(f'(x)=3x^2\).</div></details><details><summary>Corrigé</summary><div>\(f(1)=1\), \(f'(1)=3\) : \(y=3(x-1)+1=3x-2\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Donne les tangentes à la courbe de ln en 1, et à la courbe de exp en 0.
+<details class="hint"><summary>💡 Un indice</summary><div>\(\ln1=0\), \(e^0=1\).</div></details><details><summary>Corrigé</summary><div>ln : \(\ln'(1)=1\), \(\ln1=0\), donc \(y=x-1\).<br>exp : \(\exp'(0)=1\), \(e^0=1\), donc \(y=x+1\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> \(f(x)=\sqrt x\) est-elle dérivable en 0 ? Que se passe-t-il sur la courbe ?
+<details class="hint"><summary>💡 Un indice</summary><div>Calcule \(\frac{\sqrt h-0}h\) pour \(h>0\).</div></details><details><summary>Corrigé</summary><div>\(\frac{\sqrt h}h=\frac1{\sqrt h}\to+\infty\) quand \(h\to0^+\). La limite n’est pas finie : f n’est <b>pas dérivable en 0</b>. La courbe a une demi-tangente <b>verticale</b> à l’origine.</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\(f'(x_0)\) = pente de la tangente = limite du taux d’accroissement.</li><li>Tangente : \(y=f'(x_0)(x-x_0)+f(x_0)\).</li><li>Limite infinie : pas dérivable, tangente verticale.</li></ul></div>
+<div class="quiz" id="qa1" data-label="Maths 8 · A1 Nombre dérivé"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="A1 définition">\(f'(x_0)\) est la limite, quand \(h\to0\), de :<ul><li>\(\frac{f(x_0+h)+f(x_0)}h\)</li><li>\(\frac{f(x_0+h)-f(x_0)}h\)</li><li>\(f(x_0+h)-f(x_0)\)</li><li>\(\frac{h}{f(x_0+h)-f(x_0)}\)</li></ul><p class="e">Variation de f divisée par variation de x.</p></div>
+<div data-a="1" data-part="A1 tangente">\(f(2)=5\) et \(f'(2)=-3\). La tangente en 2 est :<ul><li>\(y=-3x+11\)</li><li>\(y=-3x+5\)</li><li>\(y=5x-3\)</li><li>\(y=-3x-1\)</li></ul><p class="e">\(y=-3(x-2)+5=-3x+11\).</p></div>
+<div data-a="4" data-part="A1 limite infinie">Le taux d’accroissement de f en \(x_0\) tend vers \(+\infty\). Alors :<ul><li>\(f'(x_0)=+\infty\) et f est dérivable</li><li>f n’est pas définie en ce point</li><li>la tangente est horizontale</li><li>f n’est pas dérivable, tangente verticale</li></ul><p class="e">C’est la remarque de la page 2 du poly.</p></div>
+</div></div>
+</section>
+
+<!-- ===================== A2 ===================== -->
+<section class="notion" id="a2"><h2><span class="num">A2</span> Dérivable, continue, à gauche, à droite</h2><p class="poly">Poly : théorème 3, définition 4, proposition 5, pages 2 et 3</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Dérivable = courbe <b>lisse</b> : pas de saut, pas d’angle, pas de pente infinie.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Une route <b>continue</b> n’a pas de trou. Une route <b>dérivable</b> n’a, en plus, pas de virage à angle vif : tu n’as jamais à tourner le volant d’un coup. Toute route lisse est sans trou, mais une route sans trou peut avoir un angle.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox"><b>Théorème 3 :</b> dérivable en \(x_0\) ⇒ continue en \(x_0\). La réciproque est <b>fausse</b> : \(|x|\) en 0.</div><div class="defbox"><b>Proposition 5 :</b> f dérivable en \(x_0\) ⟺ f dérivable à gauche <b>et</b> à droite, avec \(f'_g(x_0)=f'_d(x_0)\).</div><div class="trad"><div>\(f'_d(x_0)\)</div><div>pente en arrivant par la droite (\(x\to x_0^+\))</div><div>\(f'_g(x_0)\)</div><div>pente en arrivant par la gauche (\(x\to x_0^-\))</div></div><div class="coquille"><b>Précision sur le poly :</b> la démonstration du théorème 3 utilise l’équivalent \(f(x)-f(x_0)\sim f'(x_0)(x-x_0)\), qui n’est valable que si \(f'(x_0)\neq0\) (c’est la note manuscrite de la page 1). Une preuve qui marche toujours : \(f(x)-f(x_0)=\frac{f(x)-f(x_0)}{x-x_0}\times(x-x_0)\to f'(x_0)\times0=0\).</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><ol class="steps"><li><b>\(|x|\) en 0.</b> À droite : \(\frac{|x|-0}{x-0}=\frac xx=1\), donc \(f'_d(0)=1\).</li>
+<li>À gauche : \(\frac{|x|}x=\frac{-x}x=-1\), donc \(f'_g(0)=-1\).</li>
+<li>\(1\neq-1\) : \(|x|\) n’est <b>pas dérivable en 0</b>, alors qu’elle y est continue. La courbe fait un angle.</li></ol></div>
+<div class="act" data-widget="gauchedroite"><h3>🎯 Activité : les deux pentes</h3><p class="consigne">Approche h de 0. Si la droite bleue et la droite jaune s’alignent, la fonction est dérivable.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Pour montrer que f n’est <b>pas</b> dérivable, ne dis pas « il y a une valeur absolue » : \(x|x|\) est dérivable en 0. Il faut calculer les deux limites.</li><li>Pour une fonction définie par morceaux, vérifie d’abord la <b>continuité</b>. Si elle n’est pas continue, elle n’est pas dérivable, et c’est fini.</li><li>Au point de raccord, on ne peut pas juste dériver chaque formule sans s’assurer de la continuité.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> \(f(x)=|x-2|\) est-elle dérivable en 2 ?
+<details class="hint"><summary>💡 Un indice</summary><div>Même calcul que pour |x|, en 2.</div></details><details><summary>Corrigé</summary><div>À droite de 2, \(\frac{x-2}{x-2}=1\). À gauche, \(\frac{-(x-2)}{x-2}=-1\). Les limites sont différentes : pas dérivable en 2.</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> \(f(x)=x^2\) si \(x\leqslant1\) et \(f(x)=2x-1\) si \(x>1\). f est-elle dérivable en 1 ?
+<details class="hint"><summary>💡 Un indice</summary><div>Continuité d’abord, puis les deux pentes.</div></details><details><summary>Corrigé</summary><div>Continuité : \(f(1)=1\) et à droite \(2-1=1\) ✔.<br>À gauche : \(\frac{x^2-1}{x-1}=x+1\to2\). À droite : \(\frac{2x-1-1}{x-1}=2\). \(f'_g(1)=f'_d(1)=2\) : f est dérivable en 1 et \(f'(1)=2\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Trouve a et b pour que \(f(x)=x^2+1\) si \(x\leqslant1\), \(f(x)=ax+b\) si \(x>1\), soit dérivable en 1.
+<details class="hint"><summary>💡 Un indice</summary><div>Deux conditions : continue, et même pente.</div></details><details><summary>Corrigé</summary><div>Continuité en 1 : \(2=a+b\). Pente à gauche : \(\frac{x^2+1-2}{x-1}=x+1\to2\). Pente à droite : a. Donc \(a=2\) et \(b=0\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex08-1"><div class="pxhead"><span class="pxnum">Exercice 08.1</span> du prof · e^(−1/x²), surligné, noté « à la fin »</div>
+<div class="enonce"><p>Soit la fonction f définie sur ℝ par \(f(x)=\begin{cases}e^{-1/x^2}&\text{si }x\neq0\\0&\text{si }x=0\end{cases}\)</p><p>Montrer que f est dérivable sur ℝ et calculer sa dérivée.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>\((e^u)'=u'e^u\) (fiche B2), et \(\left(-\frac1{x^2}\right)'=\frac2{x^3}\).</li><li>Croissances comparées : \(t\,e^{-t^2}\to0\) quand \(t\to\pm\infty\).</li><li>En un point spécial comme 0, on revient à la <b>définition</b> du nombre dérivé.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Deux zones, deux méthodes. Pour x ≠ 0, on dérive avec les formules. En 0, la formule change : on calcule la limite du taux d’accroissement.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Pour \(x\neq0\), pose \(u(x)=-x^{-2}\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>En 0 : \(\frac{f(x)-f(0)}{x-0}=\frac1xe^{-1/x^2}\). Pose \(t=\frac1x\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>Sur ℝ*.</b> \(x\mapsto-\frac1{x^2}\) est dérivable sur ℝ*, exp est dérivable sur ℝ : par composition, f est dérivable sur ℝ* et \[f'(x)=\frac2{x^3}\,e^{-1/x^2}.\]</li>
+<li><b>En 0.</b> Pour \(x\neq0\), le taux d’accroissement vaut \(\frac{e^{-1/x^2}-0}{x-0}=\frac1x\,e^{-1/x^2}\).</li>
+<li>On pose \(t=\frac1x\). Quand \(x\to0^+\), \(t\to+\infty\) ; quand \(x\to0^-\), \(t\to-\infty\). Le taux devient \(t\,e^{-t^2}\).</li>
+<li>Par croissances comparées, \(t\,e^{-t^2}\to0\) dans les deux cas. La limite est finie : f est dérivable en 0 et \(f'(0)=0\).</li>
+<li><b>Conclusion.</b> f est dérivable sur ℝ, avec \(f'(x)=\frac2{x^3}e^{-1/x^2}\) si \(x\neq0\), et \(f'(0)=0\). ∎</li></ol><p class="verif">🔎 Dans l’activité ci-dessus, choisis cette fonction : la courbe est si plate près de 0 qu’elle se confond avec l’axe.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Fonction définie à part en un point : formules partout ailleurs, définition en ce point.</li><li>Le changement de variable t = 1/x transforme une limite en 0 en une limite en ±∞.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> \(f(x)=x^2\ln x\) si \(x>0\) et \(f(0)=0\). Montre que f est dérivable en 0 (à droite) et calcule \(f'_d(0)\).
+<details><summary>Corrigé</summary><div>\(\frac{x^2\ln x-0}{x-0}=x\ln x\to0\) quand \(x\to0^+\) (croissances comparées). Donc \(f'_d(0)=0\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>Dérivable ⇒ continue. L’inverse est faux (|x| en 0).</li><li>Dérivable en \(x_0\) ⟺ pente à gauche = pente à droite (finies).</li><li>Fonction par morceaux : au raccord, on calcule le taux d’accroissement.</li></ul></div>
+<div class="quiz" id="qa2" data-label="Maths 8 · A2 Dérivable et continue"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="A2 implication">Quelle phrase est vraie ?<ul><li>continue en a ⇒ dérivable en a</li><li>non dérivable en a ⇒ non continue en a</li><li>non continue en a ⇒ non dérivable en a</li></ul><p class="e">C’est la contraposée du théorème 3.</p></div>
+<div data-a="1" data-part="A2 valeur absolue">\(|x|\) en 0 :<ul><li>est continue et non dérivable</li><li>est dérivable et non continue</li><li>est continue et dérivable</li><li>n’est ni continue ni dérivable</li></ul><p class="e">Pentes −1 et 1.</p></div>
+<div data-a="4" data-part="A2 gauche-droite">\(f'_g(1)=3\) et \(f'_d(1)=3\). Alors :<ul><li>f n’est pas dérivable en 1</li><li>\(f'(1)=6\)</li><li>on ne peut rien dire</li><li>f est dérivable en 1 et \(f'(1)=3\)</li></ul><p class="e">Proposition 5.</p></div>
+</div></div>
+</section>
+<div class="next"><a href="synthese.html">← Tout comprendre</a><a href="calculs.html">Partie B · Calculs →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 8 · Dérivation et fonctions trigonométriques ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>

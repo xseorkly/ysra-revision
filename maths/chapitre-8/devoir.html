@@ -1,0 +1,65 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Devoir type · Chapitre 8 — Maths</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app8.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+
+</head><body>
+<header class="top"><div class="k">Maths · Chapitre 8</div><h1>Devoir type · 2 heures</h1><p>Sept exercices de prépa et de L1 du même genre que la feuille du prof, chacun avec sa source. Fais-le d’abord sans regarder, puis compare avec le corrigé détaillé.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="derivabilite.html">A · Dérivabilité</a><a href="calculs.html">B · Calculs</a><a href="trigonometrie.html">C · sin, cos, tan</a><a href="reciproques.html">D · Arcsin, Arccos, Arctan</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html" aria-current="page">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="card"><h3>📋 Consignes</h3><ul><li>Durée : <b>2 heures</b>, sans calculatrice ni document, comme au CC2.</li><li>Barème indicatif sur <b>20 points</b>.</li><li>Chaque exercice est repris d’une feuille d’exercices de prépa ou de L1 disponible en ligne : la source est indiquée sous l’énoncé. Les consignes sont parfois reformulées, les fonctions sont celles de l’original.</li><li>Le lien « 🔗 » montre à quel exercice du prof ou du CC2 il ressemble.</li></ul></div>
+<h2 style="color:var(--deep)">Le sujet</h2>
+<div class="card enonce-devoir">
+<p><b>Exercice 1 · Dérivabilité en 0 (4 pts).</b> Les fonctions suivantes sont-elles dérivables en 0 ? a) \(\sqrt x\) ; b) \(|x|^3\) ; c) \(x\sin\frac1x\) si \(x\neq0\), et 0 en 0 ; d) \(x^2\sin\frac1x\) si \(x\neq0\), et 0 en 0. On admet que \(\sin\frac1x\) n’a pas de limite en 0.<br><span class="poly">Source : Université de Nice, L1 PC, TD n° 3 (2012-2013), exercice 1, question 1. 🔗 Fiche A2 et 08.1.</span></p>
+<p><b>Exercice 2 · Limites (3 pts).</b> Calculer : a) \(\lim_{x\to0}\frac{1-e^x}{\sin x}\) ; b) \(\lim_{x\to0}\frac{1-\cos x}{\sin x}\) ; c) \(\lim_{x\to a}\frac{\ln x-\ln a}{x^2-a^2}\) avec \(a>0\) ; d) \(\lim_{x\to a}\frac{\sin x-\sin a}{\tan x-\tan a}\) avec \(a\neq\frac\pi2+k\pi\).<br><span class="poly">Source : Université de Nice, même feuille, exercice 2 (conditions sur a précisées). 🔗 Ressemble au 08.5.</span></p>
+<p><b>Exercice 3 · Valeurs exactes (2,5 pts).</b> Calculer \(\text{Arcsin}(\frac{\sqrt3}2)\), \(\text{Arcsin}(-\frac{\sqrt2}2)\), \(\text{Arccos}(-\frac12)\), \(\text{Arctan}(1)\), puis \(\text{Arcsin}(\sin\frac\pi4)\), \(\text{Arcsin}(\sin\frac{3\pi}4)\), \(\text{Arccos}(\cos(-\frac{2\pi}3))\), \(\text{Arccos}(\cos\frac{8\pi}3)\).<br><span class="poly">Source : Université de Rennes 1, L1 PCGS, OM1 TD2 (2017-2018), exercices 2.4 et 2.5. 🔗 Ressemble au CC2 2023-2024.</span></p>
+<p><b>Exercice 4 · Simplifications (3 pts).</b> Simplifier \(\cos(2\,\text{Arccos}\,x)\), \(\sin(2\,\text{Arccos}\,x)\), \(\cos(2\,\text{Arctan}\,x)\) et \(\sin(2\,\text{Arctan}\,x)\), en précisant pour quels x.<br><span class="poly">Source : MPSI Lycée Jean Bart, feuille 7, exercice 6 (questions 3, 5, 6 et 7). 🔗 Ressemble au 08.10.</span></p>
+<p><b>Exercice 5 · Étude d’une fonction (3 pts).</b> Soit \(f(x)=\text{Arcsin}(2x^2-1)\). a) Domaine de définition. b) Parité. c) Étudier la dérivabilité et montrer que \(f'(x)=\frac2{\sqrt{1-x^2}}\) sur \(]0\,;1[\).<br><span class="poly">Source : Université de Rennes 1, même feuille, exercice 2.9. 🔗 Ressemble au CC2 2023-2024, exercice 3.</span></p>
+<p><b>Exercice 6 · Bijection et dérivée de la réciproque (3 pts).</b> Soit \(f(x)=\frac1{\cos x}\) sur \([0\,;\frac\pi4]\). 1) Montrer que f est une bijection sur un intervalle J à préciser. 2) Sens de variation de \(f^{-1}\) ? 3) Montrer que, pour \(x\in J\), \(\cos(f^{-1}(x))=\frac1x\) et \(\sin(f^{-1}(x))=\sqrt{1-\frac1{x^2}}\). 4) Montrer que \(f^{-1}\) est dérivable sur \(J\setminus\{1\}\) et calculer sa dérivée.<br><span class="poly">Source : MPSI Lycée Jean Bart, feuille 7, exercice 13. 🔗 Ressemble au 08.3.</span></p>
+<p><b>Exercice 7 · Inégalité (1,5 pt).</b> Montrer que \(\forall x\geqslant0,\ \text{Arcsin}(x)\geqslant x\) (pour \(x\in[0\,;1]\)).<br><span class="poly">Source : MPSI Lycée Jean Bart, feuille 7, exercice 4 (domaine précisé). 🔗 Ressemble au 08.4.</span></p>
+</div>
+<h2 style="color:var(--deep)">Le corrigé détaillé</h2>
+<div class="profex"><div class="pxhead"><span class="pxnum">Exercice 1</span> Dérivabilité en 0</div>
+<details class="corr"><summary>✅ Afficher le corrigé</summary><div><ol class="steps"><li><b>a)</b> \(\frac{\sqrt h}h=\frac1{\sqrt h}\to+\infty\) : <b>pas dérivable</b> (demi-tangente verticale).</li>
+<li><b>b)</b> \(\frac{|h|^3}h=h|h|\to0\) : <b>dérivable</b>, de dérivée 0.</li>
+<li><b>c)</b> \(\frac{h\sin\frac1h}h=\sin\frac1h\), qui n’a pas de limite en 0 : <b>pas dérivable</b>. (Elle est pourtant continue : \(|h\sin\frac1h|\leqslant|h|\to0\).)</li>
+<li><b>d)</b> \(\frac{h^2\sin\frac1h}h=h\sin\frac1h\) et \(|h\sin\frac1h|\leqslant|h|\to0\) : <b>dérivable</b>, \(f'(0)=0\).</li></ol></div></details></div>
+<div class="profex"><div class="pxhead"><span class="pxnum">Exercice 2</span> Limites</div>
+<details class="corr"><summary>✅ Afficher le corrigé</summary><div><ol class="steps"><li><b>a)</b> \(1-e^x\sim-x\), \(\sin x\sim x\) : <b>−1</b>.</li>
+<li><b>b)</b> \(1-\cos x\sim\frac{x^2}2\), \(\sin x\sim x\) : le quotient équivaut à \(\frac x2\), limite <b>0</b>.</li>
+<li><b>c)</b> \(\frac{\ln x-\ln a}{x-a}\times\frac1{x+a}\to\frac1a\times\frac1{2a}=\) <b>\(\frac1{2a^2}\)</b>.</li>
+<li><b>d)</b> On divise en haut et en bas par \(x-a\) : \(\frac{\sin'a}{\tan'a}=\frac{\cos a}{1/\cos^2a}=\) <b>\(\cos^3a\)</b>.</li></ol><p class="verif">🔎 En c) et d), on reconnaît des nombres dérivés : c’est l’idée de la fiche B4.</p></div></details></div>
+<div class="profex"><div class="pxhead"><span class="pxnum">Exercice 3</span> Valeurs exactes</div>
+<details class="corr"><summary>✅ Afficher le corrigé</summary><div><ol class="steps"><li>\(\frac\pi3\) ; \(-\frac\pi4\) ; \(\frac{2\pi}3\) ; \(\frac\pi4\).</li>
+<li>\(\frac\pi4\in[-\frac\pi2\,;\frac\pi2]\) : <b>\(\frac\pi4\)</b>. \(\sin\frac{3\pi}4=\sin\frac\pi4\) : <b>\(\frac\pi4\)</b>.</li>
+<li>\(\cos(-\frac{2\pi}3)=\cos\frac{2\pi}3\) et \(\frac{2\pi}3\in[0\,;\pi]\) : <b>\(\frac{2\pi}3\)</b>.</li>
+<li>\(\frac{8\pi}3-2\pi=\frac{2\pi}3\) : <b>\(\frac{2\pi}3\)</b>.</li></ol></div></details></div>
+<div class="profex"><div class="pxhead"><span class="pxnum">Exercice 4</span> Simplifications</div>
+<details class="corr"><summary>✅ Afficher le corrigé</summary><div><ol class="steps"><li>Sur [−1 ; 1], avec \(\theta=\text{Arccos}\,x\) : \(\cos2\theta=2\cos^2\theta-1=\) <b>\(2x^2-1\)</b>.</li>
+<li>\(\sin2\theta=2\sin\theta\cos\theta\) avec \(\sin\theta=\sqrt{1-x^2}\) (car \(\theta\in[0\,;\pi]\)) : <b>\(2x\sqrt{1-x^2}\)</b>.</li>
+<li>Sur ℝ, avec \(\theta=\text{Arctan}\,x\) : \(\cos^2\theta=\frac1{1+x^2}\), donc \(\cos2\theta=\frac2{1+x^2}-1=\) <b>\(\frac{1-x^2}{1+x^2}\)</b>.</li>
+<li>\(\sin2\theta=2\tan\theta\cos^2\theta=\) <b>\(\frac{2x}{1+x^2}\)</b>.</li></ol></div></details></div>
+<div class="profex"><div class="pxhead"><span class="pxnum">Exercice 5</span> Étude d’une fonction</div>
+<details class="corr"><summary>✅ Afficher le corrigé</summary><div><ol class="steps"><li><b>a)</b> \(-1\leqslant2x^2-1\leqslant1\iff0\leqslant x^2\leqslant1\iff x\in[-1\,;1]\).</li>
+<li><b>b)</b> \(f(-x)=f(x)\) : f est <b>paire</b>.</li>
+<li><b>c)</b> \(\text{Arcsin}\) est dérivable sur \(]{-1}\,;1[\) : il faut \(2x^2-1\neq\pm1\), donc \(x\neq0\) et \(x\neq\pm1\). f est dérivable au moins sur \(]{-1}\,;0[\,\cup\,]0\,;1[\).</li>
+<li>\(f'(x)=\frac{4x}{\sqrt{1-(2x^2-1)^2}}=\frac{4x}{\sqrt{4x^2-4x^4}}=\frac{4x}{2|x|\sqrt{1-x^2}}\). Sur \(]0\,;1[\), \(|x|=x\) : \(f'(x)=\frac2{\sqrt{1-x^2}}\).</li>
+<li><b>En 0 :</b> sur ]0 ; 1[, f et \(2\,\text{Arcsin}\) ont la même dérivée. Par continuité en 0, avec \(f(0)=\text{Arcsin}(-1)=-\frac\pi2\) : \(f(x)=2\,\text{Arcsin}(x)-\frac\pi2\) sur [0 ; 1]. Donc \(f'_d(0)=2\), et par parité \(f'_g(0)=-2\) : <b>pas dérivable en 0</b>. En 1, \(\text{Arcsin}\) ne l’est pas, donc f non plus (et de même en −1).</li></ol></div></details></div>
+<div class="profex"><div class="pxhead"><span class="pxnum">Exercice 6</span> Bijection et dérivée de la réciproque</div>
+<details class="corr"><summary>✅ Afficher le corrigé</summary><div><ol class="steps"><li><b>1)</b> f est continue et dérivable sur \([0\,;\frac\pi4]\) (cos ne s’y annule pas). \(f'(x)=\frac{\sin x}{\cos^2x}>0\) sur \(]0\,;\frac\pi4]\), nulle seulement en 0 : strictement croissante. \(f(0)=1\), \(f(\frac\pi4)=\sqrt2\). Bijection sur \(J=[1\,;\sqrt2]\).</li>
+<li><b>2)</b> \(f^{-1}\) est strictement croissante, comme f.</li>
+<li><b>3)</b> On pose \(\theta=f^{-1}(x)\in[0\,;\frac\pi4]\). \(\frac1{\cos\theta}=x\), donc \(\cos\theta=\frac1x\). \(\sin\theta\geqslant0\), donc \(\sin\theta=\sqrt{1-\frac1{x^2}}\).</li>
+<li><b>4)</b> \(f'(\theta)\neq0\iff\theta\neq0\iff x\neq1\) : \(f^{-1}\) est dérivable sur \(]1\,;\sqrt2]\). \((f^{-1})'(x)=\frac{\cos^2\theta}{\sin\theta}=\frac{\frac1{x^2}}{\sqrt{1-\frac1{x^2}}}=\) <b>\(\frac1{x\sqrt{x^2-1}}\)</b>. ∎</li></ol></div></details></div>
+<div class="profex"><div class="pxhead"><span class="pxnum">Exercice 7</span> Inégalité</div>
+<details class="corr"><summary>✅ Afficher le corrigé</summary><div><ol class="steps"><li>\(g(x)=\text{Arcsin}(x)-x\), continue sur [0 ; 1], dérivable sur [0 ; 1[.</li>
+<li>\(g'(x)=\frac1{\sqrt{1-x^2}}-1\geqslant0\), car \(\sqrt{1-x^2}\leqslant1\) : g est croissante.</li>
+<li>\(g(0)=0\), donc \(g(x)\geqslant0\) sur [0 ; 1]. ∎</li></ol></div></details></div>
+<div class="card"><h3>📚 Sources des exercices</h3><ul><li>Université Nice Sophia Antipolis, L1 PC, <a href="https://math.univ-angers.fr/~campesato/ens/1213/L1PCAnalyse/TD3.pdf">TD n° 3 : Dérivées, fonctions trigonométriques</a> (2012-2013)</li><li>Université de Rennes 1, L1 PCGS, <a href="https://perso.univ-rennes1.fr/frederic.touzet/OM1-TD2.pdf">Outils mathématiques 1, TD2</a> (2017-2018)</li><li>MPSI Lycée Jean Bart, <a href="https://cahier-de-prepa.fr/mpsi-bart/download?id=1100">Exercices 7 : applications et fonctions circulaires réciproques</a> (aussi pour des exercices des fiches C1 et D2)</li><li>Université Paul Sabatier (Toulouse), L1 Spécial, <a href="https://www.math.univ-toulouse.fr/~jroyer/TD/2015-16-L1PS/L1PS-TD4.pdf">TD4 : Fonctions d’une variable réelle</a> (2015-2016 ; exercice semblable du 08.8)</li></ul><p class="poly">Les corrigés de cette page sont rédigés pour ce site. Les liens « cahier-de-prepa » s’ouvrent parfois mal : dans ce cas, va sur cahier-de-prepa.fr et cherche la classe indiquée.</p></div>
+<div class="next"><a href="./">← Sommaire du chapitre</a><a href="qcm.html">QCM final →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 8 · Dérivation et fonctions trigonométriques ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>

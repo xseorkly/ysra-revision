@@ -398,7 +398,7 @@ function setDone(d){ try { localStorage.setItem(KEY, JSON.stringify([...d])); } 
 function initProgress(){
   const done = getDone();
   $$('section.notion[id]').forEach(sec => {
-    const id = sec.id; if (!/^[abc]\d$/.test(id)) return;
+    const id = sec.id; if (!/^[abcd]\d$/.test(id)) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'acquis';
     const paint = () => { const on = done.has(id); b.textContent = on ? '✔ Notion acquise' : '☐ Je marque cette notion comme acquise'; b.classList.toggle('on', on); };
     b.onclick = () => { done.has(id) ? done.delete(id) : done.add(id); setDone(done); paint(); };

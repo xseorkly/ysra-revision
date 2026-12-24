@@ -1,0 +1,149 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partie B · Calculs de dérivées — Maths chap. 8</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app8.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<style>:root{--c:var(--cB)}</style>
+</head><body>
+<header class="top"><div class="k">Maths · Chapitre 8 · Partie B</div><h1>Calculer des dérivées</h1><p>Produit, quotient, composée, réciproque : quatre règles qui couvrent tous les calculs, et le lien entre dérivée et limites.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="derivabilite.html">A · Dérivabilité</a><a href="calculs.html" aria-current="page">B · Calculs</a><a href="trigonometrie.html">C · sin, cos, tan</a><a href="reciproques.html">D · Arcsin, Arccos, Arctan</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="toc"><h2>Dans cette partie (poly : § 8.2, pages 3 et 4)</h2><ol><li><a href="#b1">Somme, produit, quotient</a></li><li><a href="#b2">Dérivée d’une composée</a></li><li><a href="#b3">Dérivée d’une réciproque</a></li><li><a href="#b4">Dérivée et équivalents</a></li></ol></div>
+
+<!-- ===================== B1 ===================== -->
+<section class="notion" id="b1"><h2><span class="num">B1</span> Somme, produit, quotient</h2><p class="poly">Poly : théorème 6, pages 3 et 4</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>On ne repasse jamais par la limite : on connaît les dérivées de base, et <b>quatre règles</b> pour les assembler.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Un rectangle a pour côtés f et g. Si les deux côtés grandissent un peu, l’aire gagne une bande le long de g (f′ × g) <b>et</b> une bande le long de f (f × g′). C’est pour ça que la dérivée d’un produit a <b>deux</b> termes.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="scroll"><table><tr><th>Opération</th><th>Dérivée</th></tr><tr><td>\(f+g\)</td><td>\(f'+g'\)</td></tr><tr><td>\(\lambda f\) (λ constante)</td><td>\(\lambda f'\)</td></tr><tr><td>\(fg\)</td><td>\(f'g+fg'\)</td></tr><tr><td>\(\dfrac fg\) (avec \(g\neq0\))</td><td>\(\dfrac{f'g-fg'}{g^2}\)</td></tr></table></div><p><b>Les dérivées de base, à savoir par cœur :</b></p><div class="scroll"><table><tr><th>f(x)</th><th>f′(x)</th><th>Dérivable sur</th></tr><tr><td>\(x^n\)</td><td>\(nx^{n-1}\)</td><td>ℝ</td></tr><tr><td>\(\frac1x\)</td><td>\(-\frac1{x^2}\)</td><td>ℝ*</td></tr><tr><td>\(\sqrt x\)</td><td>\(\frac1{2\sqrt x}\)</td><td>\(]0\,;+\infty[\) (pas en 0)</td></tr><tr><td>\(e^x\)</td><td>\(e^x\)</td><td>ℝ</td></tr><tr><td>\(\ln x\)</td><td>\(\frac1x\)</td><td>\(]0\,;+\infty[\)</td></tr></table></div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Dériver \(f(x)=\dfrac{2x+1}{x^2+1}\).</p><ol class="steps"><li>C’est un quotient : \(u=2x+1\), \(u'=2\) ; \(v=x^2+1\), \(v'=2x\). \(v\neq0\) sur ℝ.</li>
+<li>\(f'(x)=\frac{u'v-uv'}{v^2}=\frac{2(x^2+1)-(2x+1)\times2x}{(x^2+1)^2}\).</li>
+<li>On développe le numérateur : \(2x^2+2-4x^2-2x=-2x^2-2x+2\).</li>
+<li>\(f'(x)=\frac{-2x^2-2x+2}{(x^2+1)^2}\). On <b>garde le dénominateur factorisé</b> : son signe est évident.</li></ol></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>\((fg)'\) n’est <b>pas</b> \(f'g'\). Vérifie avec \(x\times x\) : \(1\times1=1\), alors que \((x^2)'=2x\).</li><li>Dans le quotient, l’ordre compte : \(f'g\) d’abord, <b>moins</b> \(fg'\).</li><li>Avant de dériver, écris sur quel ensemble la fonction est dérivable.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Dérive \(3x^4-5x^2+7\) et \(x\,e^x\).
+<details class="hint"><summary>💡 Un indice</summary><div>La deuxième est un produit.</div></details><details><summary>Corrigé</summary><div>\(12x^3-10x\). Et \((xe^x)'=1\times e^x+x\times e^x=(x+1)e^x\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Dérive \(\dfrac{\ln x}x\) sur \(]0\,;+\infty[\) et donne ses variations.
+<details class="hint"><summary>💡 Un indice</summary><div>\(u=\ln x\), \(v=x\).</div></details><details><summary>Corrigé</summary><div>\(f'(x)=\frac{\frac1x\times x-\ln x}{x^2}=\frac{1-\ln x}{x^2}\), du signe de \(1-\ln x\) : f croît sur \(]0\,;e]\) et décroît sur \([e\,;+\infty[\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Dérive \(f(x)=\dfrac{x\,e^{-x}}{1+x}\) sur \(]{-1}\,;+\infty[\).
+<details class="hint"><summary>💡 Un indice</summary><div>Commence par le numérateur : \((xe^{-x})'=(1-x)e^{-x}\).</div></details><details><summary>Corrigé</summary><div>\(f'(x)=\frac{(1-x)e^{-x}(1+x)-xe^{-x}}{(1+x)^2}=\frac{(1-x^2-x)e^{-x}}{(1+x)^2}\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\((fg)'=f'g+fg'\) et \(\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\).</li><li>Factoriser le résultat pour lire le signe.</li></ul></div>
+<div class="quiz" id="qb1" data-label="Maths 8 · B1 Opérations"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="B1 produit">La dérivée de \(x^2e^x\) est :<ul><li>\(2xe^x\)</li><li>\((x^2+2x)e^x\)</li><li>\(x^2e^x+2x\)</li><li>\(2x+e^x\)</li></ul><p class="e">\(2x\,e^x+x^2e^x\).</p></div>
+<div data-a="4" data-part="B1 quotient">La dérivée de \(\dfrac{x}{x+1}\) est :<ul><li>\(1\)</li><li>\(\frac{2x+1}{(x+1)^2}\)</li><li>\(\frac{-1}{(x+1)^2}\)</li><li>\(\frac1{(x+1)^2}\)</li></ul><p class="e">\(\frac{(x+1)-x}{(x+1)^2}\).</p></div>
+<div data-a="1" data-part="B1 racine">\(\sqrt x\) est dérivable sur :<ul><li>\(]0\,;+\infty[\)</li><li>\([0\,;+\infty[\)</li><li>ℝ</li><li>ℝ*</li></ul><p class="e">Elle est définie en 0 mais pas dérivable en 0 (tangente verticale).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== B2 ===================== -->
+<section class="notion" id="b2"><h2><span class="num">B2</span> Dérivée d’une composée</h2><p class="poly">Poly : théorème 7, page 4</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>On dérive l’<b>extérieur</b> en laissant l’intérieur tel quel, puis on <b>multiplie par la dérivée de l’intérieur</b>.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Une roue dentée entraîne une autre roue. Si la première tourne 3 fois plus vite que ta manivelle, et la seconde 2 fois plus vite que la première, la seconde tourne 3 × 2 = 6 fois plus vite que ta manivelle. Les vitesses se <b>multiplient</b>.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox">\[ (g\circ f)'(a)=f'(a)\times g'(f(a)) \]</div><p>C’est la formule notée à la main page 9 : \((g\circ f)'=f'\times g'\circ f\). En notant u l’intérieur :</p><div class="scroll"><table><tr><th>Fonction</th><th>Dérivée</th><th>Fonction</th><th>Dérivée</th></tr><tr><td>\(u^n\)</td><td>\(nu'u^{n-1}\)</td><td>\(\sin u\)</td><td>\(u'\cos u\)</td></tr><tr><td>\(e^u\)</td><td>\(u'e^u\)</td><td>\(\cos u\)</td><td>\(-u'\sin u\)</td></tr><tr><td>\(\ln u\)</td><td>\(\frac{u'}u\)</td><td>\(\tan u\)</td><td>\(u'(1+\tan^2u)\)</td></tr><tr><td>\(\sqrt u\)</td><td>\(\frac{u'}{2\sqrt u}\)</td><td>\(\text{Arcsin}\,u\)</td><td>\(\frac{u'}{\sqrt{1-u^2}}\)</td></tr><tr><td>\(\frac1u\)</td><td>\(-\frac{u'}{u^2}\)</td><td>\(\text{Arctan}\,u\)</td><td>\(\frac{u'}{1+u^2}\)</td></tr></table></div><div class="coquille"><b>Coquille du poly :</b> dans le théorème 7, « Soit g; J → ℝ » doit se lire « g : J → ℝ ».</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Dériver \(f(x)=\ln(\cos x)\) sur \(]{-\frac\pi2}\,;\frac\pi2[\).</p><ol class="steps"><li>Extérieur : ln. Intérieur : \(u(x)=\cos x\), strictement positif sur cet intervalle.</li>
+<li>\(u'(x)=-\sin x\).</li>
+<li>\(f'(x)=\frac{u'(x)}{u(x)}=\frac{-\sin x}{\cos x}=-\tan x\).</li></ol></div>
+<div class="act" data-widget="derive"><h3>🎯 Activité : 12 dérivées à la chaîne</h3><p class="consigne">Choisis la bonne dérivée. Le piège est presque toujours le u′ oublié.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li><b>Oublier \(u'\)</b>, l’erreur n° 1 : \((e^{x^2})'=2x\,e^{x^2}\), pas \(e^{x^2}\).</li><li>\(\cos^2x\) veut dire \((\cos x)^2\) : intérieur cos, extérieur carré. \(\cos(x^2)\) est une autre fonction.</li><li>\(u'\) reste en facteur, mais u ne change pas à l’intérieur.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Dérive \((3x+1)^5\) et \(e^{x^2}\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(nu'u^{n-1}\) et \(u'e^u\).</div></details><details><summary>Corrigé</summary><div>\(5\times3(3x+1)^4=15(3x+1)^4\). Et \(2x\,e^{x^2}\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Dérive \(\ln(x^2+1)\), \(\sqrt{x^2+1}\) et \(\cos^2x\).
+<details class="hint"><summary>💡 Un indice</summary><div>Pour la dernière : \(u^2\) avec \(u=\cos x\).</div></details><details><summary>Corrigé</summary><div>\(\frac{2x}{x^2+1}\) ; \(\frac{2x}{2\sqrt{x^2+1}}=\frac x{\sqrt{x^2+1}}\) ; \(2\times(-\sin x)\cos x=-2\sin x\cos x=-\sin(2x)\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Dérive \(f(x)=\ln\left(\sqrt{x^2+1}-x\right)\) sur ℝ et simplifie.
+<details class="hint"><summary>💡 Un indice</summary><div>Avec \(u=\sqrt{x^2+1}-x\) : mets \(u'\) au même dénominateur et fais apparaître u.</div></details><details><summary>Corrigé</summary><div>\(u>0\) car \(\sqrt{x^2+1}>\sqrt{x^2}=|x|\geqslant x\). \(u'=\frac x{\sqrt{x^2+1}}-1=\frac{x-\sqrt{x^2+1}}{\sqrt{x^2+1}}=\frac{-u}{\sqrt{x^2+1}}\). Donc \(f'=\frac{u'}u=-\frac1{\sqrt{x^2+1}}\). (La même astuce sert au 08.8.)</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex08-2"><div class="pxhead"><span class="pxnum">Exercice 08.2</span> du prof · la dérivée d’une fonction paire</div>
+<div class="enonce"><p>Soit f une fonction dérivable sur ℝ. Montrer que si f est paire, alors sa dérivée est impaire.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>f paire : \(f(-x)=f(x)\) pour tout x.</li><li>g impaire : \(g(-x)=-g(x)\) pour tout x.</li><li>Composée : la dérivée de \(x\mapsto f(-x)\) est \(-1\times f'(-x)\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On a une égalité vraie pour <b>tout</b> x : on a le droit de dériver les deux côtés.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Écris \(f(-x)=f(x)\) et dérive chaque membre.</div></details><details class="hint"><summary>💡 Indice 2</summary><div>\(f(-x)=f(u(x))\) avec \(u(x)=-x\), donc \(u'(x)=-1\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>f est paire : pour tout \(x\in\mathbb R\), \(f(-x)=f(x)\).</li>
+<li>Les deux membres sont dérivables. À gauche, c’est une composée : \((f(-x))'=-f'(-x)\). À droite : \(f'(x)\).</li>
+<li>Donc \(-f'(-x)=f'(x)\), c’est-à-dire \(f'(-x)=-f'(x)\) pour tout x : <b>\(f'\) est impaire</b>. ∎</li></ol><p class="verif">🔎 Exemple : \(x^2\) est paire, sa dérivée \(2x\) est impaire. cos est paire, \(-\sin\) est impaire.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>On peut dériver une égalité de fonctions, pas une égalité vraie en un seul point.</li><li>\((f(-x))'=-f'(-x)\) : le signe − vient de la dérivée de l’intérieur.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Montre que si f est dérivable sur ℝ et impaire, alors f′ est paire.
+<details><summary>Corrigé</summary><div>\(f(-x)=-f(x)\). On dérive : \(-f'(-x)=-f'(x)\), donc \(f'(-x)=f'(x)\) : \(f'\) est paire.</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\((g(u))'=u'\times g'(u)\).</li><li>Toujours commencer par écrire u et u′.</li><li>f paire ⇒ f′ impaire ; f impaire ⇒ f′ paire.</li></ul></div>
+<div class="quiz" id="qb2" data-label="Maths 8 · B2 Composée"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="B2 composée">La dérivée de \(\sin(x^2)\) est :<ul><li>\(\cos(x^2)\)</li><li>\(2\sin x\cos x\)</li><li>\(2x\cos(x^2)\)</li><li>\(\cos(2x)\)</li></ul><p class="e">\(u'\cos u\) avec \(u=x^2\). \(2\sin x\cos x\) est la dérivée de \(\sin^2x\).</p></div>
+<div data-a="1" data-part="B2 composée">La dérivée de \(\ln(1+e^x)\) est :<ul><li>\(\frac{e^x}{1+e^x}\)</li><li>\(\frac1{1+e^x}\)</li><li>\(\frac1{e^x}\)</li><li>\(1\)</li></ul><p class="e">\(\frac{u'}u\) avec \(u=1+e^x\).</p></div>
+<div data-a="2" data-part="B2 parité">f est paire et dérivable sur ℝ. Alors \(f'(0)\) vaut :<ul><li>1</li><li>0</li><li>f(0)</li><li>on ne peut pas savoir</li></ul><p class="e">\(f'\) est impaire et définie en 0, donc \(f'(0)=-f'(0)\), donc 0.</p></div>
+</div></div>
+</section>
+
+<!-- ===================== B3 ===================== -->
+<section class="notion" id="b3"><h2><span class="num">B3</span> Dérivée d’une réciproque</h2><p class="poly">Poly : théorème 8, page 4</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Quand on échange x et y, la pente se <b>retourne</b> : si f monte de 3 quand on avance de 1, f⁻¹ avance de 1 quand on monte de 3. Pente 3 devient pente 1/3.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Sur un trajet, tu fais 60 km par heure. Vu dans l’autre sens, il te faut 1/60 d’heure par kilomètre. C’est la même information, inversée. Et si tu es à l’arrêt (vitesse 0), « 1/0 heure par kilomètre » n’a pas de sens : f⁻¹ n’est pas dérivable là.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox">\[ (f^{-1})'(y_0)=\frac1{f'(f^{-1}(y_0))}=\frac1{f'(x_0)}\qquad\text{avec }y_0=f(x_0),\ \text{si }f'(x_0)\neq0 \]</div><div class="trad"><div>\(f'(x_0)\neq0\)</div><div>condition obligatoire : sinon \(f^{-1}\) a une tangente verticale et n’est pas dérivable en \(y_0\)</div><div>\(f^{-1}(y_0)\)</div><div>à calculer <b>en premier</b> : c’est la solution de \(f(x)=y_0\)</div></div><div class="coquille"><b>Précision sur le poly :</b> le théorème 8 est écrit pour f strictement <b>croissante</b>. Il reste vrai pour f strictement <b>décroissante</b> (le poly l’utilise d’ailleurs pour Arccos). Sur la note manuscrite de la page 9, lire \((f^{-1})'=\frac1{f'\circ f^{-1}}\) : c’est une composée « ∘ », pas un produit.</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>\(f(x)=x^3+x\) est une bijection de ℝ sur ℝ. Calculer \((f^{-1})'(2)\).</p><ol class="steps"><li><b>D’abord \(f^{-1}(2)\)</b> : je cherche x tel que \(x^3+x=2\). \(x=1\) convient, donc \(f^{-1}(2)=1\).</li>
+<li><b>Puis \(f'(1)\)</b> : \(f'(x)=3x^2+1\), donc \(f'(1)=4\neq0\).</li>
+<li><b>Conclusion :</b> \((f^{-1})'(2)=\frac14\). On n’a jamais eu besoin de la formule de \(f^{-1}\).</li></ol></div>
+<div class="act" data-widget="pentes"><h3>🎯 Activité : deux pentes inverses</h3><p class="consigne">Déplace x₀. Les deux petites tangentes rouges sont symétriques par rapport à y = x, et leurs pentes sont inverses l’une de l’autre.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>\((f^{-1})'(y_0)\) n’est <b>pas</b> \(\frac1{f'(y_0)}\) : on évalue \(f'\) en \(x_0=f^{-1}(y_0)\), pas en \(y_0\).</li><li>Vérifie que \(y_0\in J\) et que \(f'(x_0)\neq0\) <b>avant</b> d’écrire la formule.</li><li>Ne cherche pas la formule de \(f^{-1}\) si on te demande une seule valeur : résous \(f(x)=y_0\).</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> f est une bijection dérivable, \(f(2)=5\) et \(f'(2)=3\). Que vaut \((f^{-1})'(5)\) ?
+<details class="hint"><summary>💡 Un indice</summary><div>\(f^{-1}(5)=2\).</div></details><details><summary>Corrigé</summary><div>\((f^{-1})'(5)=\frac1{f'(2)}=\frac13\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Retrouve la dérivée de ln à partir de celle de exp.
+<details class="hint"><summary>💡 Un indice</summary><div>ln est la réciproque de \(f(x)=e^x\).</div></details><details><summary>Corrigé</summary><div>\(f'(x)=e^x\neq0\). Pour \(y>0\) : \(\ln'(y)=\frac1{f'(\ln y)}=\frac1{e^{\ln y}}=\frac1y\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> \(f(x)=xe^x\) est une bijection de \([-1\,;+\infty[\) sur \([-\frac1e\,;+\infty[\). Calcule \((f^{-1})'(e)\). \(f^{-1}\) est-elle dérivable en \(-\frac1e\) ?
+<details class="hint"><summary>💡 Un indice</summary><div>\(f(1)=e\) et \(f(-1)=-\frac1e\).</div></details><details><summary>Corrigé</summary><div>\(f'(x)=(x+1)e^x\). \(f^{-1}(e)=1\) et \(f'(1)=2e\), donc \((f^{-1})'(e)=\frac1{2e}\).<br>\(f^{-1}(-\frac1e)=-1\) et \(f'(-1)=0\) : \(f^{-1}\) n’est <b>pas</b> dérivable en \(-\frac1e\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex08-3"><div class="pxhead"><span class="pxnum">Exercice 08.3</span> du prof · bijection et dérivée de la réciproque, surligné</div>
+<div class="enonce"><p>On considère la fonction f définie par \(f(x)=\dfrac{2+3\ln(x)}{1-\ln(x)}\).</p><ol><li>Démontrer que f réalise une bijection de \(]e\,;+\infty[\) sur un intervalle J que l’on précisera.</li><li>Déterminer \(f^{-1}(-4)\). Justifier que \(f^{-1}\) est dérivable en −4 et calculer \((f^{-1})'(-4)\).</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Théorème de la bijection (<a href="../chapitre-7/theoreme-bijection.html#c1">chapitre 7, fiche C1</a>) : continue, strictement monotone, bornes.</li><li>Dérivée d’un quotient, et formule de la dérivée d’une réciproque.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>C’est <b>exactement</b> le type d’exercice du CC2 : deux des trois exercices de bijection déjà tombés ont la même forme (a + b ln x)/(c − ln x). La question 2 se fait sans la formule de f⁻¹.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Dans \(f'\), les \(\ln x\) du numérateur se simplifient.</div></details><details class="hint"><summary>💡 Indice 2</summary><div>\(f(x)=-4\iff2+3\ln x=-4+4\ln x\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><h4>1. Bijection</h4><ol class="steps"><li>Sur \(]e\,;+\infty[\), \(\ln x>1\) : \(1-\ln x\neq0\), donc f est continue et dérivable (quotient).</li>
+<li>\[f'(x)=\frac{\frac3x(1-\ln x)+\frac1x(2+3\ln x)}{(1-\ln x)^2}=\frac5{x(1-\ln x)^2}>0\] f est strictement croissante.</li>
+<li><b>En \(e^+\) :</b> numérateur → 5, dénominateur → \(0^-\) : \(f\to-\infty\).</li>
+<li><b>En +∞ :</b> \(f(x)=\frac{\frac2{\ln x}+3}{\frac1{\ln x}-1}\to-3\).</li>
+<li>D’après le théorème de la bijection, f est une bijection de \(]e\,;+\infty[\) sur \(J=\,]{-\infty}\,;-3[\).</li></ol><h4>2. En −4</h4><ol class="steps"><li>\(-4\lt-3\), donc \(-4\in J\) : \(f^{-1}(-4)\) existe.</li>
+<li>\(\frac{2+3\ln x}{1-\ln x}=-4\iff2+3\ln x=-4+4\ln x\iff\ln x=6\iff x=e^6\). Donc \(f^{-1}(-4)=e^6\).</li>
+<li>\(f'(e^6)=\frac5{e^6(1-6)^2}=\frac5{25e^6}=\frac1{5e^6}\neq0\), donc \(f^{-1}\) est dérivable en −4.</li>
+<li>\((f^{-1})'(-4)=\frac1{f'(e^6)}=5e^6\).</li></ol><p class="verif">🔎 \(f(e^6)=\frac{2+18}{1-6}=\frac{20}{-5}=-4\) ✔.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Ordre à suivre : y₀ ∈ J, puis f⁻¹(y₀), puis f′ en ce point (non nul), puis l’inverse.</li><li>Même méthode pour les CC2 : <a href="../chapitre-7/theoreme-bijection.html#excc2-23-4">2023-2024, exercice 4</a> et <a href="../chapitre-7/theoreme-bijection.html#excc2-25-6">rattrapage 2025-2026, exercice 6</a>.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> \(f(x)=\dfrac{1+\ln x}{2-\ln x}\) sur \(]e^2\,;+\infty[\). Montre que f est une bijection sur J à préciser, puis calcule \(f^{-1}(-4)\) et \((f^{-1})'(-4)\).
+<details><summary>Corrigé</summary><div>\(f'(x)=\frac{\frac1x(2-\ln x)+\frac1x(1+\ln x)}{(2-\ln x)^2}=\frac3{x(2-\ln x)^2}>0\). Limites : −∞ en \((e^2)^+\), −1 en +∞. \(J=\,]{-\infty}\,;-1[\).<br>\(f(x)=-4\iff1+\ln x=-8+4\ln x\iff\ln x=3\) : \(f^{-1}(-4)=e^3\). \(f'(e^3)=\frac3{e^3}\), donc \((f^{-1})'(-4)=\frac{e^3}3\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\((f^{-1})'(y_0)=\frac1{f'(x_0)}\) avec \(x_0=f^{-1}(y_0)\).</li><li>Condition : \(f'(x_0)\neq0\).</li><li>C’est avec cette formule qu’on démontre les dérivées d’Arcsin, Arccos et Arctan.</li></ul></div>
+<div class="quiz" id="qb3" data-label="Maths 8 · B3 Réciproque"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="4" data-part="B3 formule">\(f(1)=4\) et \(f'(1)=2\). \((f^{-1})'(4)\) vaut :<ul><li>2</li><li>\(\frac14\)</li><li>−2</li><li>\(\frac12\)</li></ul><p class="e">\(\frac1{f'(1)}\).</p></div>
+<div data-a="2" data-part="B3 condition">\(f'(x_0)=0\). En \(y_0=f(x_0)\), \(f^{-1}\) :<ul><li>a une dérivée nulle</li><li>n’est pas dérivable</li><li>n’est pas définie</li><li>a une dérivée égale à 1</li></ul><p class="e">Tangente verticale.</p></div>
+<div data-a="1" data-part="B3 calcul">\(f(x)=x+e^x\). \((f^{-1})'(1)\) vaut :<ul><li>\(\frac12\)</li><li>\(\frac1{1+e}\)</li><li>2</li><li>1</li></ul><p class="e">\(f(0)=1\) et \(f'(0)=1+e^0=2\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== B4 ===================== -->
+<section class="notion" id="b4"><h2><span class="num">B4</span> Dérivée et équivalents</h2><p class="poly">Poly : théorème 9, page 4</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Tout près de \(x_0\), une courbe lisse <b>se confond avec sa tangente</b>. On remplace f par quelque chose de beaucoup plus simple.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>La Terre est ronde, mais ton quartier a l’air plat. De très près, une courbe ressemble à une droite : sa tangente.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox">\[ \text{si }f'(x_0)\neq0,\qquad f(x)-f(x_0)\underset{x\to x_0}{\sim}f'(x_0)(x-x_0) \]</div><div class="trad"><div>\(\sim\)</div><div>« équivalent à » : le quotient des deux tend vers 1</div><div>\(f'(x_0)\neq0\)</div><div>sinon on écrirait « ∼ 0 », ce qui n’a pas de sens (note manuscrite du poly)</div></div><p><b>Double usage :</b> trouver un équivalent, mais aussi <b>reconnaître une dérivée dans une limite</b> : \(\lim\frac{f(x)-f(x_0)}{x-x_0}\) n’est rien d’autre que \(f'(x_0)\).</p></div>
+<div class="card"><h3><span class="ic">✍️</span> Trois équivalents qui servent tout le temps</h3><ol class="steps"><li>\(f(x)=e^x\) en 0 : \(f'(0)=1\), donc \(e^x-1\sim x\).</li>
+<li>\(f(x)=\ln(1+x)\) en 0 : \(f'(0)=1\), donc \(\ln(1+x)\sim x\).</li>
+<li>\(f(x)=\sqrt{1+x}\) en 0 : \(f'(0)=\frac12\), donc \(\sqrt{1+x}-1\sim\frac x2\).</li>
+<li>Application : \(\lim_{x\to0}\frac{e^{3x}-1}x=\lim\frac{3x}x=3\).</li></ol></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li><b>On n’additionne pas des équivalents.</b> \(\sin x-x\) n’est pas équivalent à 0. En revanche, on peut <b>multiplier</b> et <b>diviser</b>.</li><li>On ne compose pas non plus sans précaution : \(u\to0\) permet \(e^u-1\sim u\), mais il faut bien que \(u\to0\).</li><li>Ne jamais écrire « f(x) ∼ 0 ».</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Donne un équivalent de \(\ln x\) en 1.
+<details class="hint"><summary>💡 Un indice</summary><div>\(f(1)=0\), \(f'(1)=1\).</div></details><details><summary>Corrigé</summary><div>\(\ln x-\ln1\sim1\times(x-1)\), donc \(\ln x\underset1\sim x-1\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Calcule \(\lim_{x\to0}\frac{\ln(1+2x)}{e^{5x}-1}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Quotient d’équivalents.</div></details><details><summary>Corrigé</summary><div>\(\ln(1+2x)\sim2x\) et \(e^{5x}-1\sim5x\) : la limite est \(\frac25\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Calcule \(\lim_{x\to2}\frac{\sqrt{x+2}-2}{x^2-4}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Le numérateur est \(f(x)-f(2)\) avec \(f(x)=\sqrt{x+2}\).</div></details><details><summary>Corrigé</summary><div>\(f'(2)=\frac1{2\sqrt4}=\frac14\), donc \(\sqrt{x+2}-2\sim\frac14(x-2)\). Et \(x^2-4=(x-2)(x+2)\). Le quotient équivaut à \(\frac{1}{4(x+2)}\to\frac1{16}\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>En 0 : \(e^x-1\sim x\), \(\ln(1+x)\sim x\), \(\sqrt{1+x}-1\sim\frac x2\).</li><li>Produits et quotients : oui. Sommes : non.</li></ul></div>
+<div class="quiz" id="qb4" data-label="Maths 8 · B4 Équivalents"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="B4 équivalent">En 0, \(e^{2x}-1\) est équivalent à :<ul><li>1</li><li>x</li><li>2x</li><li>\(x^2\)</li></ul><p class="e">\(u=2x\to0\), \(e^u-1\sim u\).</p></div>
+<div data-a="1" data-part="B4 limite">\(\lim_{x\to a}\frac{f(x)-f(a)}{x-a}\) vaut, si f est dérivable en a :<ul><li>\(f'(a)\)</li><li>0</li><li>f(a)</li><li>1</li></ul><p class="e">C’est la définition du nombre dérivé.</p></div>
+<div data-a="4" data-part="B4 règle">Quelle opération est <b>interdite</b> avec des équivalents ?<ul><li>multiplier</li><li>diviser</li><li>élever au carré</li><li>additionner</li></ul><p class="e">Exemple : \(x+x^2\sim x\) et \(-x\sim-x\), mais la somme vaut \(x^2\), pas 0.</p></div>
+</div></div>
+</section>
+<div class="next"><a href="derivabilite.html">← Partie A · Dérivabilité</a><a href="trigonometrie.html">Partie C · sin, cos, tan →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 8 · Dérivation et fonctions trigonométriques ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>

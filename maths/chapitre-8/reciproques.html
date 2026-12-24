@@ -1,0 +1,225 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partie D · Arcsin, Arccos, Arctan — Maths chap. 8</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app8.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<style>:root{--c:var(--cD)}</style>
+</head><body>
+<header class="top"><div class="k">Maths · Chapitre 8 · Partie D</div><h1>Arcsin, Arccos, Arctan</h1><p>Les trois fonctions qui retrouvent un angle. Il y en a une dans chacun des deux CC2 disponibles.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="derivabilite.html">A · Dérivabilité</a><a href="calculs.html">B · Calculs</a><a href="trigonometrie.html">C · sin, cos, tan</a><a href="reciproques.html" aria-current="page">D · Arcsin, Arccos, Arctan</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="toc"><h2>Dans cette partie (poly : § 8.4, pages 8 à 10)</h2><ol><li><a href="#d1">Arcsin</a></li><li><a href="#d2">Arccos</a></li><li><a href="#d3">Arctan</a></li><li><a href="#d4">Simplifier : cos(Arcsin x), Arcsin(sin x)…</a></li></ol></div>
+
+<!-- ===================== D1 ===================== -->
+<section class="notion" id="d1"><h2><span class="num">D1</span> Arcsin</h2><p class="poly">Poly : définition 19, propositions 20 et 21, page 8</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>\(\text{Arcsin}(x)\) répond à la question : « <b>quel angle</b>, entre \(-\frac\pi2\) et \(\frac\pi2\), a pour sinus x ? »</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Une échelle de 5 m touche un mur à 3 m de haut. Le sinus de l’angle au sol vaut 3/5. Pour trouver l’angle, on fait le chemin inverse : Arcsin(3/5) ≈ 37°. C’est la touche sin⁻¹ de la calculatrice.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><p>sin n’est pas bijective sur ℝ : une infinité d’angles ont le même sinus. On garde <b>un seul morceau</b>, celui où elle monte de −1 à 1.</p><div class="defbox">\[ \text{Arcsin}:[-1\,;1]\to\left[-\frac\pi2\,;\frac\pi2\right]\qquad y=\text{Arcsin}(x)\iff\begin{cases}\sin y=x\\y\in[-\frac\pi2\,;\frac\pi2]\end{cases} \]</div><div class="trad"><div>\(\sin(\text{Arcsin}\,x)=x\)</div><div>toujours vrai pour \(x\in[-1\,;1]\)</div><div>\(\text{Arcsin}(\sin x)=x\)</div><div>vrai <b>seulement</b> si \(x\in[-\frac\pi2\,;\frac\pi2]\)</div><div>\(\cos(\text{Arcsin}\,x)=\sqrt{1-x^2}\)</div><div>car cos est positif sur \([-\frac\pi2\,;\frac\pi2]\)</div><div>\(\text{Arcsin}'(x)=\frac1{\sqrt{1-x^2}}\)</div><div>sur \(]{-1}\,;1[\) <b>ouvert</b> : tangentes verticales en ±1</div><div>\(\text{Arcsin}\,x\underset0\sim x\)</div><div>comme sin</div></div><p>Arcsin est continue, strictement croissante et impaire.</p><div class="coquille"><b>Coquille du poly :</b> définition 19 : il manque un crochet, lire \([\sin(-\frac\pi2)\,,\sin(\frac\pi2)]=[-1\,,1]\).</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><ol class="steps"><li><b>\(\text{Arcsin}(\frac12)\).</b> Quel angle de \([-\frac\pi2\,;\frac\pi2]\) a pour sinus \(\frac12\) ? C’est \(\frac\pi6\).</li>
+<li><b>\(\text{Arcsin}(\sin\frac{5\pi}6)\).</b> \(\frac{5\pi}6\) n’est pas dans \([-\frac\pi2\,;\frac\pi2]\). Or \(\sin\frac{5\pi}6=\sin(\pi-\frac{5\pi}6)=\sin\frac\pi6\), et \(\frac\pi6\) est dans le bon intervalle. Réponse : \(\frac\pi6\).</li>
+<li><b>La dérivée</b> (démonstration à savoir) : \(\text{Arcsin}'(x)=\frac1{\sin'(\text{Arcsin}\,x)}=\frac1{\cos(\text{Arcsin}\,x)}=\frac1{\sqrt{1-x^2}}\).</li></ol></div>
+<div class="act" data-widget="arcs"><h3>🎯 Activité : fabriquer Arcsin</h3><p class="consigne">En vert, le morceau de sin que l’on garde. Son reflet dans le miroir y = x (en jaune) est Arcsin.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>\(\text{Arcsin}(\sin x)=x\) n’est pas toujours vrai. <b>Vérifie l’intervalle</b> d’abord.</li><li>\(\text{Arcsin}\) n’est <b>pas</b> \(\frac1{\sin}\).</li><li>\(\text{Arcsin}(2)\) n’existe pas : aucun sinus ne vaut 2.</li><li>Continue sur [−1 ; 1], mais dérivable seulement sur ]−1 ; 1[.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Calcule \(\text{Arcsin}(\frac{\sqrt3}2)\), \(\text{Arcsin}(-\frac12)\) et \(\text{Arcsin}(1)\).
+<details class="hint"><summary>💡 Un indice</summary><div>Tableau de valeurs de la fiche C1.</div></details><details><summary>Corrigé</summary><div>\(\frac\pi3\) ; \(-\frac\pi6\) (impaire) ; \(\frac\pi2\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Calcule \(\text{Arcsin}(\sin\frac{3\pi}4)\) et \(\text{Arcsin}(\sin\frac{7\pi}5)\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(\sin x=\sin(\pi-x)\).</div></details><details><summary>Corrigé</summary><div>\(\pi-\frac{3\pi}4=\frac\pi4\) : réponse \(\frac\pi4\). \(\pi-\frac{7\pi}5=-\frac{2\pi}5\in[-\frac\pi2\,;\frac\pi2]\) : réponse \(-\frac{2\pi}5\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Domaine et dérivée de \(f(x)=\text{Arcsin}(2x-1)\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(-1\leqslant2x-1\leqslant1\), puis \(\frac{u'}{\sqrt{1-u^2}}\).</div></details><details><summary>Corrigé</summary><div>Domaine : \([0\,;1]\). Dérivable sur \(]0\,;1[\) : \(f'(x)=\frac2{\sqrt{1-(2x-1)^2}}=\frac2{\sqrt{4x-4x^2}}=\frac1{\sqrt{x-x^2}}\).</div></details></div>
+</div>
+<h3 class="pxsec">🎓 Tombé au CC2</h3><p>Sujets complets et corrigés : <a href="../annales/">Annales CC2</a>.</p>
+<div class="profex" id="excc2-25-1"><div class="pxhead"><span class="pxnum">CC2 rattrapage 2025-2026, exercice 1</span> Arcsin : définition et dérivée</div>
+<div class="enonce"><ol><li>Rappeler la définition de la fonction Arcsin, son ensemble de définition et son ensemble de valeurs. Calculer \(\text{Arcsin}\left(\frac12\right)\) et \(\text{Arcsin}\left(\frac{\sqrt2}2\right)\).</li><li>Montrer que la fonction Arcsin est dérivable sur \(]{-1}\,;1[\) et calculer sa dérivée.</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>\((f^{-1})'(y)=\frac1{f'(f^{-1}(y))}\) quand \(f'\) ne s’annule pas.</li><li>\(\cos^2t+\sin^2t=1\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>C’est une question de cours : la définition 19 et la démonstration de la proposition 20.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Sur quel intervalle sin est-elle strictement croissante de −1 à 1 ?</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Applique la formule de la dérivée d’une réciproque avec \(f=\sin\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>1.</b> sin est continue et strictement croissante sur \([-\frac\pi2\,;\frac\pi2]\) : c’est une bijection de cet intervalle sur [−1 ; 1]. Arcsin est sa réciproque. Définie sur <b>[−1 ; 1]</b>, à valeurs dans \([-\frac\pi2\,;\frac\pi2]\).</li>
+<li>\(\sin\frac\pi6=\frac12\) et \(\sin\frac\pi4=\frac{\sqrt2}2\), avec des angles dans \([-\frac\pi2\,;\frac\pi2]\) : \(\text{Arcsin}(\frac12)=\frac\pi6\) et \(\text{Arcsin}(\frac{\sqrt2}2)=\frac\pi4\).</li>
+<li><b>2.</b> sin est dérivable, et \(\sin'=\cos\) ne s’annule pas sur \(]-\frac\pi2\,;\frac\pi2[\). Arcsin est donc dérivable sur \(\sin\left(]-\frac\pi2\,;\frac\pi2[\right)=\,]{-1}\,;1[\).</li>
+<li>Pour \(x\in\,]{-1}\,;1[\), on pose \(t=\text{Arcsin}(x)\) : \(\text{Arcsin}'(x)=\frac1{\cos t}\).</li>
+<li>\(\cos t>0\) sur \(]-\frac\pi2\,;\frac\pi2[\), donc \(\cos t=\sqrt{1-\sin^2t}=\sqrt{1-x^2}\). Ainsi \(\text{Arcsin}'(x)=\frac1{\sqrt{1-x^2}}\). ∎</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Cette démonstration est à savoir par cœur.</li><li>Ne pas oublier de justifier cos(Arcsin x) ≥ 0.</li></ul></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\(\text{Arcsin}:[-1\,;1]\to[-\frac\pi2\,;\frac\pi2]\).</li><li>\(\text{Arcsin}'(x)=\frac1{\sqrt{1-x^2}}\) sur \(]{-1}\,;1[\).</li><li>Pour \(\text{Arcsin}(\sin x)\) : ramener l’angle dans \([-\frac\pi2\,;\frac\pi2]\) avec \(2\pi\) et \(\pi-x\).</li></ul></div>
+<div class="quiz" id="qd1" data-label="Maths 8 · D1 Arcsin"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="D1 valeur">\(\text{Arcsin}\left(\frac{\sqrt2}2\right)\) vaut :<ul><li>\(\frac{3\pi}4\)</li><li>\(\frac\pi4\)</li><li>\(\frac\pi3\)</li><li>\(45\)</li></ul><p class="e">\(\frac{3\pi}4\) a le même sinus, mais n’est pas dans \([-\frac\pi2\,;\frac\pi2]\).</p></div>
+<div data-a="4" data-part="D1 piège">\(\text{Arcsin}(\sin\pi)\) vaut :<ul><li>\(\pi\)</li><li>1</li><li>\(\frac\pi2\)</li><li>0</li></ul><p class="e">\(\sin\pi=0\) et \(\text{Arcsin}\,0=0\).</p></div>
+<div data-a="1" data-part="D1 dérivée">\(\text{Arcsin}\) est dérivable sur :<ul><li>&#93;−1 ; 1[</li><li>[−1 ; 1]</li><li>ℝ</li><li>\([-\frac\pi2\,;\frac\pi2]\)</li></ul><p class="e">Tangentes verticales en ±1.</p></div>
+</div></div>
+</section>
+
+<!-- ===================== D2 ===================== -->
+<section class="notion" id="d2"><h2><span class="num">D2</span> Arccos</h2><p class="poly">Poly : définition 22, proposition 23, page 9</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>\(\text{Arccos}(x)\) : « <b>quel angle</b>, entre 0 et π, a pour cosinus x ? »</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Même histoire que l’échelle, mais on connaît la distance au mur (côté adjacent) au lieu de la hauteur. On cherche l’angle avec cos⁻¹.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><p>cos <b>descend</b> de 1 à −1 sur [0 ; π] : c’est ce morceau qu’on garde. (Sur \([-\frac\pi2\,;\frac\pi2]\), cos monte puis descend : pas bijective.)</p><div class="defbox">\[ \text{Arccos}:[-1\,;1]\to[0\,;\pi]\qquad y=\text{Arccos}(x)\iff\begin{cases}\cos y=x\\y\in[0\,;\pi]\end{cases} \]</div><div class="trad"><div>\(\cos(\text{Arccos}\,x)=x\)</div><div>pour \(x\in[-1\,;1]\)</div><div>\(\text{Arccos}(\cos x)=x\)</div><div><b>seulement</b> si \(x\in[0\,;\pi]\)</div><div>\(\sin(\text{Arccos}\,x)=\sqrt{1-x^2}\)</div><div>car sin est positif sur \([0\,;\pi]\)</div><div>\(\text{Arccos}'(x)=\frac{-1}{\sqrt{1-x^2}}\)</div><div>la dérivée d’Arcsin avec un signe −</div></div><p>Arccos est continue, strictement <b>décroissante</b>, et <b>ni paire ni impaire</b>.</p><div class="coquille"><b>Coquille du poly :</b> page 9, dans la démonstration, « en cos(π) = 1 » : il faut lire <b>cos(π) = −1</b>.</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><ol class="steps"><li><b>\(\text{Arccos}(-\frac12)\).</b> Quel angle de \([0\,;\pi]\) a pour cosinus \(-\frac12\) ? C’est \(\frac{2\pi}3\) (et pas \(-\frac\pi3\)).</li>
+<li><b>\(\text{Arccos}(\cos\frac{5\pi}3)\).</b> \(\frac{5\pi}3\notin[0\,;\pi]\). \(\cos\frac{5\pi}3=\cos(2\pi-\frac{5\pi}3)=\cos\frac\pi3\). Réponse : \(\frac\pi3\).</li></ol></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>L’intervalle d’arrivée est \([0\,;\pi]\), pas \([-\frac\pi2\,;\frac\pi2]\). Un Arccos n’est <b>jamais négatif</b>.</li><li>\(\text{Arccos}(-x)\) n’est ni \(\text{Arccos}(x)\), ni \(-\text{Arccos}(x)\) : c’est \(\pi-\text{Arccos}(x)\).</li><li>\(\text{Arccos}(0)=\frac\pi2\), pas 0.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Calcule \(\text{Arccos}(1)\), \(\text{Arccos}(0)\), \(\text{Arccos}(-1)\) et \(\text{Arccos}(\frac{\sqrt3}2)\).
+<details class="hint"><summary>💡 Un indice</summary><div>Reste dans [0 ; π].</div></details><details><summary>Corrigé</summary><div>0 ; \(\frac\pi2\) ; \(\pi\) ; \(\frac\pi6\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Calcule \(\text{Arccos}(\cos(-\frac\pi4))\) et \(\text{Arccos}(\cos\frac{8\pi}3)\).
+<details class="hint"><summary>💡 Un indice</summary><div>cos est paire et 2π-périodique.</div></details><details><summary>Corrigé</summary><div>\(\cos(-\frac\pi4)=\cos\frac\pi4\) : \(\frac\pi4\). \(\frac{8\pi}3-2\pi=\frac{2\pi}3\in[0\,;\pi]\) : \(\frac{2\pi}3\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> (MPSI Lycée Jean Bart, ex. 1) Montre que \(\forall x\in[-1\,;1],\ \text{Arccos}(x)+\text{Arccos}(-x)=\pi\).
+<details class="hint"><summary>💡 Un indice</summary><div>Pose \(\theta=\text{Arccos}(x)\) et regarde \(\cos(\pi-\theta)\).</div></details><details><summary>Corrigé</summary><div>\(\theta=\text{Arccos}(x)\in[0\,;\pi]\). \(\cos(\pi-\theta)=-\cos\theta=-x\), et \(\pi-\theta\in[0\,;\pi]\). Donc \(\pi-\theta=\text{Arccos}(-x)\), c’est-à-dire \(\text{Arccos}(x)+\text{Arccos}(-x)=\pi\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex08-6"><div class="pxhead"><span class="pxnum">Exercice 08.6</span> du prof · Arcsin + Arccos</div>
+<div class="enonce"><p>Montrer que \(\forall x\in[-1\,;1],\ \text{Arcsin}(x)+\text{Arccos}(x)=\dfrac\pi2\).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Une fonction dérivable de dérivée nulle <b>sur un intervalle</b> y est constante.</li><li>Arcsin et Arccos ne sont dérivables que sur ]−1 ; 1[ : il faudra traiter ±1 à part.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On dérive la somme, on trouve 0, et on calcule la constante avec une valeur simple. C’est la méthode « dérivée nulle », qui sert aussi aux 08.7 et 08.8.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Que donnent les deux dérivées, une fois additionnées ?</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Prends x = 0 pour la constante, puis vérifie x = 1 et x = −1 à la main.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>On pose \(f(x)=\text{Arcsin}(x)+\text{Arccos}(x)\), continue sur [−1 ; 1] et dérivable sur \(]{-1}\,;1[\).</li>
+<li>\(f'(x)=\frac1{\sqrt{1-x^2}}-\frac1{\sqrt{1-x^2}}=0\) sur l’intervalle \(]{-1}\,;1[\) : f y est constante.</li>
+<li>\(f(0)=0+\frac\pi2=\frac\pi2\). Donc \(f(x)=\frac\pi2\) sur \(]{-1}\,;1[\).</li>
+<li><b>Bornes :</b> \(f(1)=\frac\pi2+0=\frac\pi2\) et \(f(-1)=-\frac\pi2+\pi=\frac\pi2\).</li>
+<li>L’égalité est vraie sur tout [−1 ; 1]. ∎</li></ol><p class="verif">🔎 <b>Autre méthode, sans dériver :</b> \(\theta=\text{Arcsin}(x)\in[-\frac\pi2\,;\frac\pi2]\). \(\cos(\frac\pi2-\theta)=\sin\theta=x\) et \(\frac\pi2-\theta\in[0\,;\pi]\), donc \(\frac\pi2-\theta=\text{Arccos}(x)\).</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Dérivée nulle + intervalle ⇒ constante. Puis une valeur simple donne la constante.</li><li>Ne pas oublier les bornes où la fonction n’est pas dérivable.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Résous \(\text{Arcsin}(x)=\text{Arccos}(x)\).
+<details><summary>Corrigé</summary><div>La somme vaut \(\frac\pi2\) : si elles sont égales, chacune vaut \(\frac\pi4\). Donc \(x=\sin\frac\pi4=\frac{\sqrt2}2\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\(\text{Arccos}:[-1\,;1]\to[0\,;\pi]\), décroissante.</li><li>\(\text{Arccos}'=-\text{Arcsin}'\) et \(\text{Arcsin}+\text{Arccos}=\frac\pi2\).</li></ul></div>
+<div class="quiz" id="qd2" data-label="Maths 8 · D2 Arccos"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="D2 valeur">\(\text{Arccos}\left(-\frac{\sqrt2}2\right)\) vaut :<ul><li>\(-\frac\pi4\)</li><li>\(\frac\pi4\)</li><li>\(\frac{3\pi}4\)</li><li>\(\frac{5\pi}4\)</li></ul><p class="e">Le seul angle de \([0\,;\pi]\) dont le cosinus vaut \(-\frac{\sqrt2}2\).</p></div>
+<div data-a="1" data-part="D2 somme">\(\text{Arcsin}(0{,}3)+\text{Arccos}(0{,}3)\) vaut :<ul><li>\(\frac\pi2\)</li><li>0,6</li><li>\(\pi\)</li><li>1</li></ul><p class="e">Exercice 08.6.</p></div>
+<div data-a="2" data-part="D2 variation">Arccos est :<ul><li>strictement croissante</li><li>strictement décroissante</li><li>paire</li><li>périodique</li></ul><p class="e">Comme cos sur [0 ; π].</p></div>
+</div></div>
+</section>
+
+<!-- ===================== D3 ===================== -->
+<section class="notion" id="d3"><h2><span class="num">D3</span> Arctan</h2><p class="poly">Poly : définition 24, propositions 25 et 26, page 10 ; note manuscrite page 5</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>\(\text{Arctan}(x)\) : « <b>quel angle</b>, strictement entre \(-\frac\pi2\) et \(\frac\pi2\), a pour pente x ? »</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Une rue monte de 10 cm par mètre : l’angle est Arctan(0,1) ≈ 5,7°. Même une pente gigantesque donne un angle inférieur à 90° : Arctan est coincée sous π/2 sans jamais l’atteindre.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox">\[ \text{Arctan}:\mathbb R\to\left]{-\frac\pi2}\,;\frac\pi2\right[\qquad \text{Arctan}'(x)=\frac1{1+x^2} \]</div><ul><li>Définie, continue et dérivable sur <b>tout ℝ</b> : pas de problème de domaine.</li><li>Strictement croissante et impaire.</li><li>\(\lim_{-\infty}\text{Arctan}=-\frac\pi2\), \(\lim_{+\infty}\text{Arctan}=\frac\pi2\) : deux asymptotes horizontales.</li><li>\(\tan(\text{Arctan}\,x)=x\) pour tout réel x ; \(\text{Arctan}(\tan x)=x\) <b>seulement</b> si \(x\in\,]{-\frac\pi2}\,;\frac\pi2[\).</li><li>\(\text{Arctan}\,x\underset0\sim x\).</li></ul></div>
+<div class="card"><h3><span class="ic">✍️</span> La dérivée d’Arctan</h3><p>La démonstration notée à la main page 5, remise au propre :</p><ol class="steps"><li>\(\tan'(x)=1+\tan^2x>0\) : jamais nulle, donc \(\text{Arctan}\) est dérivable sur ℝ.</li>
+<li>\(\text{Arctan}'(y)=\frac1{\tan'(\text{Arctan}\,y)}=\frac1{1+\tan^2(\text{Arctan}\,y)}\).</li>
+<li>Or \(\tan(\text{Arctan}\,y)=y\) : \(\text{Arctan}'(y)=\frac1{1+y^2}\).</li></ol></div>
+<div class="act" data-widget="arcs" data-k="2"><h3>🎯 Activité : fabriquer Arctan</h3><p class="consigne">Le morceau vert de tan monte jusqu’à l’infini : son reflet est coincé entre les deux pointillés rouges −π/2 et π/2.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>\(\text{Arctan}\) n’est <b>pas</b> \(\frac{\text{Arcsin}}{\text{Arccos}}\).</li><li>\(\text{Arctan}(\tan\frac{3\pi}4)=\text{Arctan}(-1)=-\frac\pi4\), pas \(\frac{3\pi}4\).</li><li>Dans \(\frac{u'}{1+u^2}\), n’oublie ni \(u'\), ni le carré sur <b>tout</b> u.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Calcule \(\text{Arctan}(1)\), \(\text{Arctan}(-\sqrt3)\) et \(\text{Arctan}(\tan\frac{5\pi}4)\).
+<details class="hint"><summary>💡 Un indice</summary><div>Tableau de valeurs de tan.</div></details><details><summary>Corrigé</summary><div>\(\frac\pi4\) ; \(-\frac\pi3\) ; \(\tan\frac{5\pi}4=1\), donc \(\frac\pi4\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Dérive \(\text{Arctan}(x^2)\) sur ℝ et \(\text{Arctan}(\frac1x)\) sur ℝ*.
+<details class="hint"><summary>💡 Un indice</summary><div>\(\frac{u'}{1+u^2}\).</div></details><details><summary>Corrigé</summary><div>\(\frac{2x}{1+x^4}\) ; \(\frac{-\frac1{x^2}}{1+\frac1{x^2}}=\frac{-1}{x^2+1}\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Calcule \(\lim_{x\to+\infty}x\left(\frac\pi2-\text{Arctan}\,x\right)\).
+<details class="hint"><summary>💡 Un indice</summary><div>Pour \(x>0\), \(\frac\pi2-\text{Arctan}\,x=\text{Arctan}\frac1x\) (exercice 08.7).</div></details><details><summary>Corrigé</summary><div>\(x\,\text{Arctan}\frac1x=\frac{\text{Arctan}\,t}t\) avec \(t=\frac1x\to0^+\) : la limite est 1.</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex08-7"><div class="pxhead"><span class="pxnum">Exercice 08.7</span> du prof · Arctan(x) + Arctan(1/x), surligné et déjà tombé au CC2</div>
+<div class="enonce"><p>Montrer que pour tout \(x\in\mathbb R^*\), \(\text{Arctan}(x)+\text{Arctan}\left(\dfrac1x\right)=\begin{cases}\frac\pi2&\text{si }x>0\\-\frac\pi2&\text{si }x\lt0\end{cases}\)</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Méthode « dérivée nulle » du 08.6.</li><li>ℝ* n’est <b>pas</b> un intervalle : c’est la réunion de deux intervalles.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On dérive sur ℝ*, on trouve 0, puis on travaille <b>séparément</b> sur ]−∞ ; 0[ et sur ]0 ; +∞[, avec une valeur simple dans chacun.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(\left(\text{Arctan}\frac1x\right)'=\frac{-1/x^2}{1+1/x^2}\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Valeurs simples : x = 1 et x = −1.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>\(f(x)=\text{Arctan}(x)+\text{Arctan}(\frac1x)\) est dérivable sur ℝ* et \[f'(x)=\frac1{1+x^2}+\frac{-\frac1{x^2}}{1+\frac1{x^2}}=\frac1{1+x^2}-\frac1{x^2+1}=0.\]</li>
+<li><b>Sur l’intervalle \(]0\,;+\infty[\)</b>, f est constante : \(f(x)=f(1)=\frac\pi4+\frac\pi4=\frac\pi2\).</li>
+<li><b>Sur l’intervalle \(]{-\infty}\,;0[\)</b>, f est constante : \(f(x)=f(-1)=-\frac\pi4-\frac\pi4=-\frac\pi2\). ∎</li></ol><p class="verif">🔎 Au CC2 2023-2024, c’était la question 1 de l’exercice 1, mot pour mot ou presque.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>La constante peut changer d’un intervalle à l’autre.</li><li>Toujours écrire « sur l’intervalle » avant « donc f est constante ».</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> \(f(x)=\text{Arctan}\left(\dfrac{1+x}{1-x}\right)-\text{Arctan}(x)\) pour \(x\neq1\). Calcule \(f'\) et déduis-en f.
+<details><summary>Corrigé</summary><div>Avec \(u=\frac{1+x}{1-x}\) : \(u'=\frac2{(1-x)^2}\) et \(1+u^2=\frac{2(1+x^2)}{(1-x)^2}\), donc \(\frac{u'}{1+u^2}=\frac1{1+x^2}\) et \(f'=0\). Sur \(]{-\infty}\,;1[\), \(f=f(0)=\frac\pi4\). Sur \(]1\,;+\infty[\), limite en +∞ : \(\text{Arctan}(-1)-\frac\pi2=-\frac{3\pi}4\).</div></details></div>
+</div>
+<div class="profex" id="ex08-8"><div class="pxhead"><span class="pxnum">Exercice 08.8</span> du prof · une fonction constante bien cachée, surligné</div>
+<div class="enonce"><p>Montrer que la fonction \(f:x\mapsto2\,\text{Arctan}\left(\sqrt{x^2+1}-x\right)+\text{Arctan}(x)\) est constante sur ℝ et déterminer sa valeur.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>\((\text{Arctan}\,u)'=\frac{u'}{1+u^2}\) et \((\sqrt{x^2+1})'=\frac x{\sqrt{x^2+1}}\).</li><li>Méthode « dérivée nulle ».</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Le calcul est long si on développe au hasard. L’idée : poser \(r=\sqrt{x^2+1}\) et \(u=r-x\), et tout exprimer avec r et u pour simplifier par u.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(u'=\frac xr-1=\frac{x-r}r=-\frac ur\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>\(1+u^2=1+r^2-2rx+x^2\), et \(1+x^2=r^2\) : donc \(1+u^2=2r^2-2rx=2r(r-x)=2ru\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>On pose \(r=\sqrt{x^2+1}\) et \(u=r-x\). \(r>|x|\geqslant x\), donc \(u>0\). f est dérivable sur ℝ.</li>
+<li><b>Dérivée de u :</b> \(u'=\frac xr-1=\frac{x-r}r=-\frac ur\).</li>
+<li><b>\(1+u^2\) :</b> \(1+r^2-2rx+x^2=2r^2-2rx=2r(r-x)=2ru\).</li>
+<li><b>Donc</b> \(\frac{2u'}{1+u^2}=\frac{-2u/r}{2ru}=-\frac1{r^2}=-\frac1{1+x^2}\).</li>
+<li>\(f'(x)=-\frac1{1+x^2}+\frac1{1+x^2}=0\) sur l’<b>intervalle</b> ℝ : f est constante.</li>
+<li><b>Valeur :</b> \(f(0)=2\,\text{Arctan}(1)+\text{Arctan}(0)=2\times\frac\pi4=\frac\pi2\). Donc \(f(x)=\frac\pi2\) pour tout réel x. ∎</li></ol><p class="verif">🔎 Contrôle avec \(x=1\) : \(\sqrt2-1\approx0{,}414\), \(\text{Arctan}(0{,}414)\approx0{,}393\), et \(2\times0{,}393+0{,}785\approx1{,}571\approx\frac\pi2\) ✔.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Nommer les morceaux (r, u) évite de se noyer dans le calcul.</li><li>Ici un seul intervalle (ℝ), donc une seule constante.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> (Toulouse, L1 Spécial, TD4, ex. 3) \(f(x)=\text{Arcsin}\left(\dfrac{x^2-1}{x^2+1}\right)\). Calcule \(f'\) pour \(x>0\), puis donne une expression simple de f sur \([0\,;+\infty[\).
+<details><summary>Corrigé</summary><div>\(u=\frac{x^2-1}{x^2+1}\), \(u'=\frac{4x}{(x^2+1)^2}\), \(1-u^2=\frac{4x^2}{(x^2+1)^2}\), donc \(\sqrt{1-u^2}=\frac{2x}{x^2+1}\) (x > 0). \(f'(x)=\frac2{1+x^2}\). f et \(2\,\text{Arctan}\) ont la même dérivée sur \(]0\,;+\infty[\), et \(f(1)=0\) : \(f(x)=2\,\text{Arctan}(x)-\frac\pi2\). En 0 : \(\text{Arcsin}(-1)=-\frac\pi2\) ✔.</div></details></div>
+</div>
+<h3 class="pxsec">🎓 Tombé au CC2</h3><p>Sujets complets et corrigés : <a href="../annales/">Annales CC2</a>.</p>
+<div class="profex" id="excc2-23-1"><div class="pxhead"><span class="pxnum">CC2 2023-2024, exercice 1</span> Arctan et Arcsin</div>
+<div class="enonce"><ol><li>Rappeler la définition de la fonction Arctan, ainsi que sa dérivée. En déduire la valeur de \(\text{Arctan}(x)+\text{Arctan}\left(\frac1x\right)\) en distinguant les cas \(x>0\) et \(x\lt0\).</li><li>Calculer \(\text{Arcsin}\left(\sin\frac\pi4\right)\) et \(\text{Arcsin}\left(\sin\frac{13\pi}3\right)\).</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Une fonction dont la dérivée est nulle <b>sur un intervalle</b> y est constante.</li><li>\(\text{Arcsin}(\sin\theta)=\theta\) <b>seulement si</b> \(\theta\in[-\frac\pi2\,;\frac\pi2]\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>La question 1 est l’exercice 08.7 du prof. Pour la 2, ramène l’angle dans [−π/2 ; π/2] avant de simplifier.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Dérive la somme : que trouves-tu ?</div></details><details class="hint"><summary>💡 Indice 2</summary><div>\(\frac{13\pi}3=4\pi+\frac\pi3\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><h4>1. Arctan</h4><ol class="steps"><li><b>Définition.</b> tan est une bijection de \(]-\frac\pi2\,;\frac\pi2[\) sur ℝ. Arctan est sa réciproque, de ℝ dans \(]-\frac\pi2\,;\frac\pi2[\). Elle est dérivable sur ℝ et \(\text{Arctan}'(x)=\frac1{1+x^2}\).</li>
+<li>On pose \(f(x)=\text{Arctan}(x)+\text{Arctan}\left(\frac1x\right)\), dérivable sur \(]{-\infty}\,;0[\) et sur \(]0\,;+\infty[\) : \[f'(x)=\frac1{1+x^2}-\frac1{x^2}\times\frac1{1+\frac1{x^2}}=\frac1{1+x^2}-\frac1{x^2+1}=0.\]</li>
+<li><b>Sur \(]0\,;+\infty[\)</b>, f est constante, égale à \(f(1)=\frac\pi4+\frac\pi4=\frac\pi2\).</li>
+<li><b>Sur \(]{-\infty}\,;0[\)</b>, f est constante, égale à \(f(-1)=-\frac\pi2\).</li></ol><h4>2. Arcsin(sin θ)</h4><ol class="steps"><li>\(\frac\pi4\in[-\frac\pi2\,;\frac\pi2]\), donc \(\text{Arcsin}(\sin\frac\pi4)=\frac\pi4\).</li>
+<li>\(\frac{13\pi}3\) n’est pas dans cet intervalle. On enlève deux tours : \(\frac{13\pi}3-4\pi=\frac\pi3\), donc \(\sin\frac{13\pi}3=\sin\frac\pi3\).</li>
+<li>\(\frac\pi3\in[-\frac\pi2\,;\frac\pi2]\), donc \(\text{Arcsin}(\sin\frac{13\pi}3)=\frac\pi3\).</li></ol><p class="verif">🔎 <b>Piège :</b> la constante n’est pas la même des deux côtés, car ℝ* n’est pas un intervalle. C’est pour cela que l’énoncé sépare x > 0 et x &lt; 0.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Le 08.7 est vraiment tombé au CC2 : il faut savoir le refaire sans aide.</li><li>Arcsin(sin θ) = θ seulement entre −π/2 et π/2.</li></ul></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\(\text{Arctan}:\mathbb R\to\,]{-\frac\pi2}\,;\frac\pi2[\), \(\text{Arctan}'(x)=\frac1{1+x^2}\).</li><li>\(\text{Arctan}\,x+\text{Arctan}\frac1x=\pm\frac\pi2\) selon le signe de x.</li><li>Égalité à prouver ? Dériver, trouver 0, constante par intervalle.</li></ul></div>
+<div class="quiz" id="qd3" data-label="Maths 8 · D3 Arctan"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="1" data-part="D3 dérivée">La dérivée de \(\text{Arctan}(3x)\) est :<ul><li>\(\frac3{1+9x^2}\)</li><li>\(\frac1{1+9x^2}\)</li><li>\(\frac3{1+3x^2}\)</li><li>\(3(1+\tan^2x)\)</li></ul><p class="e">\(\frac{u'}{1+u^2}\) avec \(u=3x\).</p></div>
+<div data-a="3" data-part="D3 limite">\(\lim_{x\to-\infty}\text{Arctan}(x)\) vaut :<ul><li>\(-\infty\)</li><li>0</li><li>\(-\frac\pi2\)</li><li>\(-\pi\)</li></ul><p class="e">Proposition 26.</p></div>
+<div data-a="2" data-part="D3 Arctan(1/x)">Pour \(x=-5\), \(\text{Arctan}(x)+\text{Arctan}(\frac1x)\) vaut :<ul><li>\(\frac\pi2\)</li><li>\(-\frac\pi2\)</li><li>0</li><li>−1</li></ul><p class="e">x est négatif.</p></div>
+<div data-a="4" data-part="D3 constante">f′ = 0 sur ℝ*. Alors f est :<ul><li>constante sur ℝ*</li><li>nulle sur ℝ*</li><li>croissante sur ℝ*</li><li>constante sur chacun des deux intervalles</li></ul><p class="e">ℝ* n’est pas un intervalle : deux constantes possibles.</p></div>
+</div></div>
+</section>
+
+<!-- ===================== D4 ===================== -->
+<section class="notion" id="d4"><h2><span class="num">D4</span> Simplifier : cos(Arcsin x), Arcsin(sin x)…</h2><p class="poly">Poly : remarques R1 et R3, pages 8 à 10</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Deux types d’expressions. <b>Fonction puis angle</b>, comme cos(Arcsin x) : un triangle rectangle donne la réponse. <b>Angle puis fonction</b>, comme Arcsin(sin x) : on ramène l’angle dans le bon intervalle.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>« Dis-moi le cosinus de l’angle dont le sinus vaut 3/5 » : pas besoin de connaître l’angle ! Dans le triangle 3-4-5, on lit directement 4/5.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="scroll"><table><tr><th>Expression</th><th>Valable pour</th><th>Résultat</th></tr><tr><td>\(\sin(\text{Arcsin}\,x)\), \(\cos(\text{Arccos}\,x)\)</td><td>\([-1\,;1]\)</td><td>x</td></tr><tr><td>\(\tan(\text{Arctan}\,x)\)</td><td>ℝ</td><td>x</td></tr><tr><td>\(\cos(\text{Arcsin}\,x)=\sin(\text{Arccos}\,x)\)</td><td>\([-1\,;1]\)</td><td>\(\sqrt{1-x^2}\)</td></tr><tr><td>\(\tan(\text{Arcsin}\,x)\)</td><td>\(]{-1}\,;1[\)</td><td>\(\frac x{\sqrt{1-x^2}}\)</td></tr><tr><td>\(\cos(\text{Arctan}\,x)\)</td><td>ℝ</td><td>\(\frac1{\sqrt{1+x^2}}\)</td></tr><tr><td>\(\sin(\text{Arctan}\,x)\)</td><td>ℝ</td><td>\(\frac x{\sqrt{1+x^2}}\)</td></tr></table></div></div>
+<div class="act" data-widget="triangle"><h3>🎯 Activité : lire la réponse sur un triangle</h3><p class="consigne">On place x sur le bon côté, Pythagore donne le dernier, et on lit cos, sin ou tan.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>\(\sqrt{\cos^2\theta}=|\cos\theta|\) : il faut <b>justifier le signe</b> avec l’intervalle de l’angle.</li><li>\(\text{Arcsin}(\sin2)\) ne vaut pas 2 : \(2>\frac\pi2\). C’est \(\pi-2\).</li><li>Le triangle sert à trouver et à vérifier. Sur la copie, rédige avec cos² + sin² = 1.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Simplifie \(\cos(\text{Arcsin}\frac35)\) et \(\tan(\text{Arcsin}\frac35)\).
+<details class="hint"><summary>💡 Un indice</summary><div>Triangle 3-4-5.</div></details><details><summary>Corrigé</summary><div>\(\sqrt{1-\frac9{25}}=\frac45\) ; \(\frac{3/5}{4/5}=\frac34\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Calcule \(\text{Arcsin}(\sin2)\) et \(\text{Arccos}(\cos4)\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(\pi\approx3{,}14\). \(\sin2=\sin(\pi-2)\), \(\cos4=\cos(2\pi-4)\).</div></details><details><summary>Corrigé</summary><div>\(\pi-2\approx1{,}14\in[-\frac\pi2\,;\frac\pi2]\) : \(\pi-2\). \(2\pi-4\approx2{,}28\in[0\,;\pi]\) : \(2\pi-4\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Simplifie \(\sin(2\,\text{Arctan}\,x)\) et \(\cos(2\,\text{Arctan}\,x)\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(\sin2\theta=2\sin\theta\cos\theta\), \(\cos2\theta=2\cos^2\theta-1\).</div></details><details><summary>Corrigé</summary><div>\(2\times\frac x{\sqrt{1+x^2}}\times\frac1{\sqrt{1+x^2}}=\frac{2x}{1+x^2}\). \(\frac2{1+x^2}-1=\frac{1-x^2}{1+x^2}\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex08-10"><div class="pxhead"><span class="pxnum">Exercice 08.10</span> du prof · simplifier avec des racines</div>
+<div class="enonce"><p>Pour chacune des fonctions suivantes, donner l’ensemble de définition et la simplifier en une expression en racines (n’utilisant plus de fonction trigonométrique ni réciproque) :</p><ol><li>\(f(x)=\sin(\text{Arccos}(x))\)</li><li>\(g(x)=\cos(\text{Arcsin}(x))\)</li><li>\(h(x)=\tan(\text{Arcsin}(x))\)</li><li>\(u(x)=\cos(\text{Arctan}(x))\)</li><li>\(v(x)=\sin(\text{Arctan}(x))\)</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>\(\cos^2\theta+\sin^2\theta=1\) et \(1+\tan^2\theta=\frac1{\cos^2\theta}\).</li><li>Le signe de cos θ ou sin θ se lit sur l’intervalle où vit θ.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On appelle θ l’angle (l’Arc-quelque chose), on écrit ce qu’on sait de lui, et on trouve ce qui manque avec une formule de trigonométrie.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>1 : \(\theta=\text{Arccos}\,x\), donc \(\cos\theta=x\) et \(\theta\in[0\,;\pi]\). Que vaut \(\sin^2\theta\) ?</div></details><details class="hint"><summary>💡 Indice 2</summary><div>4 : \(\cos^2\theta=\frac1{1+\tan^2\theta}\). 5 : \(\sin\theta=\tan\theta\cos\theta\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>1.</b> Définie sur [−1 ; 1]. \(\theta=\text{Arccos}(x)\in[0\,;\pi]\), donc \(\sin\theta\geqslant0\) et \(\sin\theta=\sqrt{1-\cos^2\theta}\). <b>\(f(x)=\sqrt{1-x^2}\)</b>.</li>
+<li><b>2.</b> Définie sur [−1 ; 1]. \(\theta=\text{Arcsin}(x)\in[-\frac\pi2\,;\frac\pi2]\), donc \(\cos\theta\geqslant0\). <b>\(g(x)=\sqrt{1-x^2}\)</b>.</li>
+<li><b>3.</b> Il faut \(\cos(\text{Arcsin}\,x)\neq0\), donc \(x\neq\pm1\) : définie sur \(]{-1}\,;1[\). <b>\(h(x)=\frac{\sin\theta}{\cos\theta}=\frac x{\sqrt{1-x^2}}\)</b>.</li>
+<li><b>4.</b> Définie sur ℝ. \(\theta=\text{Arctan}(x)\in\,]{-\frac\pi2}\,;\frac\pi2[\), donc \(\cos\theta>0\). \(\cos^2\theta=\frac1{1+\tan^2\theta}=\frac1{1+x^2}\). <b>\(u(x)=\frac1{\sqrt{1+x^2}}\)</b>.</li>
+<li><b>5.</b> Définie sur ℝ. \(\sin\theta=\tan\theta\cos\theta\). <b>\(v(x)=\frac x{\sqrt{1+x^2}}\)</b>.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Poser θ, écrire l’intervalle, justifier le signe : ces trois lignes font les points.</li><li>f et g sont égales : c’est cohérent avec Arcsin + Arccos = π/2.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Simplifie \(\cos(2\,\text{Arccos}\,x)\) et \(\sin(2\,\text{Arccos}\,x)\) sur [−1 ; 1].
+<details><summary>Corrigé</summary><div>\(2\cos^2\theta-1=2x^2-1\). \(2\sin\theta\cos\theta=2x\sqrt{1-x^2}\).</div></details></div>
+</div>
+<div class="profex" id="ex08-9"><div class="pxhead"><span class="pxnum">Exercice 08.9</span> du prof · les courbes de Arcsin(sin x), etc.</div>
+<div class="enonce"><p>Pour chacune des fonctions suivantes, donner l’ensemble de définition, les symétries (parité, périodicité), se ramener à un intervalle dans lequel l’expression de la fonction est simple, et en déduire la courbe :</p><ol><li>\(g(x)=\cos(\text{Arccos}(x))\)</li><li>\(g(x)=\sin(\text{Arcsin}(x))\)</li><li>\(h(x)=\tan(\text{Arctan}(x))\)</li><li>\(u(x)=\text{Arccos}(\cos(x))\)</li><li>\(v(x)=\text{Arcsin}(\sin(x))\)</li><li>\(w(x)=\text{Arctan}(\tan(x))\)</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Dans l’ordre « fonction(Arc) », on retrouve x sur tout le domaine d’Arc.</li><li>Dans l’ordre « Arc(fonction) », on retrouve x seulement sur l’intervalle de référence.</li><li>Une fonction T-périodique est connue dès qu’on la connaît sur un intervalle de longueur T.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Les trois premières sont des morceaux de la droite y = x. Pour les trois autres : on trace y = x sur l’intervalle de référence, puis on complète par symétrie et par périodicité.</p></div>
+<div class="act" data-widget="scie"><h3>🎯 Visualise u, v et w</h3><p class="consigne">La partie jaune est l’intervalle où l’on retrouve x. Le reste s’obtient par symétrie et périodicité.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>u : où Arccos(cos x) = x ? Complète [−π ; 0] avec la parité, puis répète tous les 2π.</div></details><details class="hint"><summary>💡 Indice 2</summary><div>v : sur \([\frac\pi2\,;\frac{3\pi}2]\), \(\sin x=\sin(\pi-x)\) et \(\pi-x\) est dans le bon intervalle.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>1 et 2.</b> Définies sur [−1 ; 1], et égales à x : un segment de la droite \(y=x\) entre (−1 ; −1) et (1 ; 1). Impaires.</li>
+<li><b>3.</b> Définie sur ℝ, \(h(x)=x\) : toute la droite \(y=x\).</li>
+<li><b>4. \(u(x)=\text{Arccos}(\cos x)\).</b> Définie sur ℝ, <b>paire</b>, <b>2π-périodique</b>. Sur \([0\,;\pi]\) : \(u(x)=x\). Sur \([-\pi\,;0]\), par parité : \(u(x)=-x\). On répète tous les 2π : une ligne de <b>triangles</b> entre 0 et π.</li>
+<li><b>5. \(v(x)=\text{Arcsin}(\sin x)\).</b> Définie sur ℝ, <b>impaire</b>, <b>2π-périodique</b>. Sur \([-\frac\pi2\,;\frac\pi2]\) : \(v(x)=x\). Sur \([\frac\pi2\,;\frac{3\pi}2]\) : \(\sin x=\sin(\pi-x)\) avec \(\pi-x\in[-\frac\pi2\,;\frac\pi2]\), donc \(v(x)=\pi-x\). On répète : un <b>zigzag</b> entre \(-\frac\pi2\) et \(\frac\pi2\).</li>
+<li><b>6. \(w(x)=\text{Arctan}(\tan x)\).</b> Définie si \(x\neq\frac\pi2+k\pi\), <b>impaire</b>, <b>π-périodique</b>. Sur \(]{-\frac\pi2}\,;\frac\pi2[\) : \(w(x)=x\). On répète tous les π : des segments parallèles de pente 1, avec un <b>saut</b> en chaque \(\frac\pi2+k\pi\).</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Périodicité + parité + un intervalle simple suffisent à tracer toute la courbe.</li><li>L’énoncé appelle « g » les deux premières fonctions : ce sont deux fonctions différentes.</li></ul></div>
+</div>
+<h3 class="pxsec">🎓 Tombé au CC2</h3><p>Sujets complets et corrigés : <a href="../annales/">Annales CC2</a>.</p>
+<div class="profex" id="excc2-23-3"><div class="pxhead"><span class="pxnum">CC2 2023-2024, exercice 3</span> Arcsin(x/√(1+x²))</div>
+<div class="enonce"><p>Soit \(f(x)=\text{Arcsin}\left(\dfrac x{\sqrt{1+x^2}}\right)\).</p><ol><li>Vérifier que f est bien définie et dérivable sur ℝ.</li><li>Calculer la dérivée de \(x\mapsto\frac x{\sqrt{1+x^2}}\).</li><li>En déduire la dérivée de f, puis une expression simplifiée de f(x) pour \(x\in\mathbb R\).</li><li>Retrouver le résultat précédent en posant \(x=\tan(t)\) pour t dans un intervalle bien choisi.</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Arcsin est définie sur [−1 ; 1], mais dérivable seulement sur ]−1 ; 1[.</li><li>\((\text{Arcsin}\,u)'=\frac{u'}{\sqrt{1-u^2}}\).</li><li>\(1+\tan^2t=\frac1{\cos^2t}\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On suit les questions : définition, dérivée de l’intérieur, dérivée de la composée, puis on reconnaît Arctan.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Compare \(|x|\) et \(\sqrt{1+x^2}\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>\(1-\frac{x^2}{1+x^2}=\frac1{1+x^2}\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>1.</b> \(x^2\lt1+x^2\), donc \(|x|\lt\sqrt{1+x^2}\) et \(\left|\frac x{\sqrt{1+x^2}}\right|\lt1\). Arcsin est dérivable sur ]−1 ; 1[ et \(1+x^2>0\) : f est définie et dérivable sur ℝ par composition.</li>
+<li><b>2.</b> Avec \(u(x)=\frac x{\sqrt{1+x^2}}\) : \[u'(x)=\frac{\sqrt{1+x^2}-x\cdot\frac{x}{\sqrt{1+x^2}}}{1+x^2}=\frac{(1+x^2)-x^2}{(1+x^2)\sqrt{1+x^2}}=\frac1{(1+x^2)\sqrt{1+x^2}}.\]</li>
+<li><b>3.</b> \(1-u^2=1-\frac{x^2}{1+x^2}=\frac1{1+x^2}\), donc \(\frac1{\sqrt{1-u^2}}=\sqrt{1+x^2}\) et \(f'(x)=\frac{u'(x)}{\sqrt{1-u^2(x)}}=\frac1{1+x^2}\).</li>
+<li>C’est la dérivée d’Arctan. ℝ est un intervalle, donc \(f(x)=\text{Arctan}(x)+C\). En 0 : \(0=0+C\). Donc \(f(x)=\text{Arctan}(x)\) pour tout réel x.</li>
+<li><b>4.</b> On pose \(x=\tan t\) avec \(t\in\,]-\frac\pi2\,;\frac\pi2[\). Alors \(\cos t>0\) et \(\sqrt{1+x^2}=\frac1{\cos t}\), donc \(\frac x{\sqrt{1+x^2}}=\tan t\cos t=\sin t\). Comme \(t\in\,]-\frac\pi2\,;\frac\pi2[\), \(f(x)=\text{Arcsin}(\sin t)=t=\text{Arctan}(x)\).</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Même dérivée sur un intervalle : les fonctions diffèrent d’une constante, trouvée avec une valeur simple.</li><li>La question 4 redonne le résultat sans dériver : c’est la méthode de la fiche D4.</li></ul></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>cos(Arcsin x) = sin(Arccos x) = √(1 − x²).</li><li>cos(Arctan x) = 1/√(1 + x²), sin(Arctan x) = x/√(1 + x²).</li><li>Arc(fonction) : ramener l’angle dans l’intervalle de référence.</li></ul></div>
+<div class="quiz" id="qd4" data-label="Maths 8 · D4 Simplifier"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="D4 simplifier">\(\sin(\text{Arctan}\,x)\) est égal à :<ul><li>\(\frac1{\sqrt{1+x^2}}\)</li><li>\(\frac x{\sqrt{1+x^2}}\)</li><li>\(\sqrt{1-x^2}\)</li><li>\(\frac x{\sqrt{1-x^2}}\)</li></ul><p class="e">Triangle de côtés 1 et x, hypoténuse √(1+x²).</p></div>
+<div data-a="3" data-part="D4 Arc(fonction)">\(\text{Arcsin}(\sin3)\) vaut :<ul><li>3</li><li>\(3-\pi\)</li><li>\(\pi-3\)</li><li>\(-3\)</li></ul><p class="e">\(\pi-3\approx0{,}14\in[-\frac\pi2\,;\frac\pi2]\).</p></div>
+<div data-a="1" data-part="D4 domaine">\(\tan(\text{Arcsin}\,x)\) est définie sur :<ul><li>&#93;−1 ; 1[</li><li>[−1 ; 1]</li><li>ℝ</li><li>\(]{-\frac\pi2}\,;\frac\pi2[\)</li></ul><p class="e">En ±1, \(\cos(\text{Arcsin}\,x)=0\).</p></div>
+</div></div>
+</section>
+<div class="next"><a href="trigonometrie.html">← Partie C · sin, cos, tan</a><a href="essentiel.html">L’essentiel →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 8 · Dérivation et fonctions trigonométriques ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>

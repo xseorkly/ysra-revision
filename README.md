@@ -19,6 +19,7 @@ Le site est accessible via GitHub Pages : https://xseorkly.github.io/ysra-revisi
   - Exercices du prof 07.1 à 07.11 dans les fiches (ancres `#ex07-…`), récapitulatif dans `index.html#exos-prof`.
   - Réutilise `maths/style.css`, `maths/app.js` et `maths/suivi.js` ; `app7.js`, chargé avant eux, contient les activités propres au chapitre et les réglages (`YSRA_MATHS` : site de suivi « Maths chap 7 », progression).
   - `synthese.html` : le chapitre expliqué simplement en 8 étapes, avec un exercice de CC2 commenté.
+- `maths/chapitre-8/` : **Dérivation et fonctions trigonométriques** (CPES L1, chapitre 8), même modèle : `synthese.html`, `derivabilite.html` (A1-A2), `calculs.html` (B1-B4), `trigonometrie.html` (C1-C3), `reciproques.html` (D1-D4), `essentiel.html`, `qcm.html` (banque de 57), `devoir.html`. Exercices du prof 08.1 à 08.10 (ancres `#ex08-…`), activités et réglages dans `app8.js`.
 - `maths/annales/` : sujets de CC2 (2023-2024 et rattrapage 2025-2026) corrigés ; les exercices de bijection sont aussi dans la fiche C1 du chapitre 7.
 - `chimie/` : **Devoirs de chimie** (CPES L1), sujets et corrigés détaillés en PDF, téléchargeables depuis `chimie/index.html`.
   - `chimie/docs/` : chapitre 3 (corrigé du DM « Autour du limonène », devoir 2 h, devoir complet 3 h) chapitre 4 (devoir complet 3 h) et chapitre 5 (cours expliqué, contrôle commun et contrôle commun bis tiré de sujets de concours), chaque devoir en sujet seul et en corrigé ; `devoirs-chimie.zip` regroupe tous les PDF.

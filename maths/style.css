@@ -1,7 +1,7 @@
 /* Maths · Chapitre 5 — même charte que l'accueil ysra-revision */
 :root{--bg:#f3f5f6;--card:#fff;--deep:#14314c;--ink:#243c50;--mut:#647587;--teal:#117b83;--line:#dfe6e9;--gold:#ecb85e;--soft:#eef3f4;
 --ok:#16825a;--no:#b2442f;--warn:#c27a0a;--shadow:0 5px 24px rgba(12,36,55,.06);
---cA:#117b83;--cB:#3d5fb0;--cC:#8a4fb5;--c:var(--teal)}
+--cA:#117b83;--cB:#3d5fb0;--cC:#8a4fb5;--cD:#b0532a;--c:var(--teal)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}

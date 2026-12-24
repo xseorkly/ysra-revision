@@ -1,0 +1,150 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partie C · sin, cos, tan — Maths chap. 8</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app8.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<style>:root{--c:var(--cC)}</style>
+</head><body>
+<header class="top"><div class="k">Maths · Chapitre 8 · Partie C</div><h1>Sinus, cosinus, tangente</h1><p>Leurs dérivées, leurs propriétés, et surtout les limites usuelles, présentes dans les deux CC2 disponibles.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="derivabilite.html">A · Dérivabilité</a><a href="calculs.html">B · Calculs</a><a href="trigonometrie.html" aria-current="page">C · sin, cos, tan</a><a href="reciproques.html">D · Arcsin, Arccos, Arctan</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="toc"><h2>Dans cette partie (poly : § 8.3, pages 5 à 7)</h2><ol><li><a href="#c1">Sinus et cosinus</a></li><li><a href="#c2">Tangente</a></li><li><a href="#c3">Limites usuelles et équivalents</a></li></ol></div>
+
+<!-- ===================== C1 ===================== -->
+<section class="notion" id="c1"><h2><span class="num">C1</span> Sinus et cosinus</h2><p class="poly">Poly : définitions 10 et 13, propositions 11 et 14, pages 5 et 6</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Un point tourne sur un cercle de rayon 1. <b>cos</b> est sa position horizontale, <b>sin</b> sa hauteur.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Assis dans une grande roue, ta hauteur monte, ralentit en haut, redescend, puis recommence à chaque tour. Cette hauteur en fonction de l’angle, c’est le sinus. Quand tu es tout en haut, tu ne montes plus : la <b>pente</b> du sinus est nulle, et justement cos(π/2) = 0.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox">\[ \cos x=\text{Re}(e^{ix})=\frac{e^{ix}+e^{-ix}}2\qquad\sin x=\text{Im}(e^{ix})=\frac{e^{ix}-e^{-ix}}{2i} \]</div><div class="scroll"><table><tr><th></th><th>sin</th><th>cos</th></tr><tr><td>Valeurs</td><td>entre −1 et 1</td><td>entre −1 et 1</td></tr><tr><td>Parité</td><td>impaire : \(\sin(-x)=-\sin x\)</td><td>paire : \(\cos(-x)=\cos x\)</td></tr><tr><td>Période</td><td>\(2\pi\)</td><td>\(2\pi\)</td></tr><tr><td>Dérivée</td><td>\(\sin'=\cos\)</td><td>\(\cos'=-\sin\)</td></tr></table></div><p>Et toujours : \(\cos^2x+\sin^2x=1\), \(\cos(\frac\pi2-x)=\sin x\).</p><div class="scroll"><table><tr><th>x</th><th>0</th><th>π/6</th><th>π/4</th><th>π/3</th><th>π/2</th><th>π</th></tr><tr><td>sin x</td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td><td>0</td></tr><tr><td>cos x</td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td><td>−1</td></tr></table></div><div class="coquille"><b>Coquille du poly :</b> page 6, définition 13, il est écrit « cos(−x) = <b>−</b>cos(x) (elle est paire) ». Il faut lire <b>cos(−x) = cos(x)</b>. Et dans le théorème 15, la dérivée de cos en 0 est \(-\sin(0)\), pas \(\sin(0)\) (les deux valent 0).</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Étudier les variations de \(f(x)=x+\cos x\) sur ℝ.</p><ol class="steps"><li>f est dérivable et \(f'(x)=1-\sin x\).</li>
+<li>\(\sin x\leqslant1\), donc \(f'(x)\geqslant0\).</li>
+<li>\(f'(x)=0\) seulement si \(\sin x=1\), c’est-à-dire \(x=\frac\pi2+2k\pi\) : des points <b>isolés</b>. f est donc strictement croissante sur ℝ.</li></ol></div>
+<div class="act" data-widget="cercle"><h3>🎯 Activité : le cercle et les courbes</h3><p class="consigne">Fais tourner le point. La pente de la courbe de sin (trait rouge) est toujours égale à la valeur de cos.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Le signe : \(\cos'=\mathbf{-}\sin\), mais \(\sin'=+\cos\).</li><li>Les angles sont toujours en <b>radians</b>. En degrés, sin′ = cos est faux.</li><li>cos²x + sin²x = 1 donne cos x = <b>±</b>√(1 − sin²x) : le signe dépend de l’intervalle.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Dérive \(\sin(2x+1)\) et \(\cos^2x\).
+<details class="hint"><summary>💡 Un indice</summary><div>Composées.</div></details><details><summary>Corrigé</summary><div>\(2\cos(2x+1)\) ; \(-2\sin x\cos x=-\sin(2x)\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Donne la tangente en 0 à la courbe de \(f(x)=e^x\sin x\).
+<details class="hint"><summary>💡 Un indice</summary><div>Produit.</div></details><details><summary>Corrigé</summary><div>\(f'(x)=e^x(\sin x+\cos x)\). \(f(0)=0\), \(f'(0)=1\) : \(y=x\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Étudie les variations de \(f(x)=\sin x(1+\cos x)\) sur \([0\,;\pi]\).
+<details class="hint"><summary>💡 Un indice</summary><div>Montre que \(f'(x)=2\cos^2x+\cos x-1=(2\cos x-1)(\cos x+1)\).</div></details><details><summary>Corrigé</summary><div>\(f'=\cos x(1+\cos x)-\sin^2x=\cos x+\cos^2x-(1-\cos^2x)=2\cos^2x+\cos x-1=(2\cos x-1)(\cos x+1)\).<br>\(\cos x+1\geqslant0\), donc le signe est celui de \(2\cos x-1\) : positif sur \([0\,;\frac\pi3]\), négatif sur \([\frac\pi3\,;\pi]\). Maximum en \(\frac\pi3\) : \(\frac{\sqrt3}2\times\frac32=\frac{3\sqrt3}4\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex08-4"><div class="pxhead"><span class="pxnum">Exercice 08.4</span> du prof · deux inégalités célèbres (avec une erreur dans l’énoncé)</div>
+<div class="enonce"><ol><li>Montrer que \(\forall x\in\mathbb R^*,\ \sin(x)\leqslant x\).</li><li>Montrer que \(\forall x\in\mathbb R,\ \cos(x)\geqslant1-\dfrac{x^2}2\).</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Pour prouver une inégalité \(A\leqslant B\) : étudier la fonction \(B-A\) et montrer qu’elle est positive.</li><li>Une fonction croissante sur \([0\,;+\infty[\) qui vaut 0 en 0 est positive.</li><li>cos est paire : il suffit de travailler sur ℝ⁺.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On étudie la différence. La dérivée est facile et son signe se lit avec −1 ≤ cos ≤ 1. La question 2 utilise la question 1.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Pose \(g(x)=x-\sin x\). Quel est le signe de \(g'(x)=1-\cos x\) ?</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Pose \(h(x)=\cos x-1+\frac{x^2}2\). Sa dérivée est \(x-\sin x\)…</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><div class="coquille"><b>Attention, énoncé à corriger :</b> l’inégalité 1 est <b>fausse</b> pour \(x\lt0\). Par exemple \(\sin(-1)\approx-0{,}84\), et \(-0{,}84>-1\). Il faut sans doute lire « \(\forall x\in\mathbb R^+\) » (ou \(\mathbb R_+^*\)). On démontre donc le résultat sur ℝ⁺.</div><h4>1. sin x ≤ x pour x ≥ 0</h4><ol class="steps"><li>On pose \(g(x)=x-\sin x\), dérivable sur ℝ.</li>
+<li>\(g'(x)=1-\cos x\geqslant0\) car \(\cos x\leqslant1\) : g est croissante sur ℝ.</li>
+<li>\(g(0)=0\). Pour \(x\geqslant0\), \(g(x)\geqslant g(0)=0\), donc \(\sin x\leqslant x\). ∎</li>
+<li><b>Pour \(x\leqslant0\)</b>, la même étude donne \(g(x)\leqslant0\), donc \(\sin x\geqslant x\) : l’inégalité se retourne.</li></ol><h4>2. cos x ≥ 1 − x²/2 sur ℝ</h4><ol class="steps"><li>On pose \(h(x)=\cos x-1+\frac{x^2}2\), dérivable sur ℝ.</li>
+<li>\(h'(x)=-\sin x+x=g(x)\), positif sur ℝ⁺ d’après la question 1 : h est croissante sur ℝ⁺.</li>
+<li>\(h(0)=0\), donc \(h(x)\geqslant0\) sur ℝ⁺.</li>
+<li>h est <b>paire</b> (cos et x² le sont) : \(h(x)\geqslant0\) aussi sur ℝ⁻. Donc \(\cos x\geqslant1-\frac{x^2}2\) sur ℝ. ∎</li></ol><p class="verif">🔎 La courbe de cos est au-dessus de la parabole \(1-\frac{x^2}2\), et les deux se touchent en 0 : c’est cohérent avec \(\cos x-1\sim-\frac{x^2}2\).</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Inégalité = étude de la différence.</li><li>La question précédente donne souvent le signe de la dérivée.</li><li>Tester une valeur (ici x = −1) permet de repérer un énoncé faux.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> (MPSI Lycée Jean Bart, ex. 5) Montre que \(\forall x\geqslant0,\ \text{Arctan}(x)\leqslant x\).
+<details><summary>Corrigé</summary><div>\(g(x)=x-\text{Arctan}(x)\), \(g'(x)=1-\frac1{1+x^2}=\frac{x^2}{1+x^2}\geqslant0\) : g est croissante, \(g(0)=0\), donc \(g\geqslant0\) sur ℝ⁺.</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\(\sin'=\cos\), \(\cos'=-\sin\).</li><li>sin impaire, cos paire, période 2π.</li><li>Pour une inégalité : étudier la différence.</li></ul></div>
+<div class="quiz" id="qc1" data-label="Maths 8 · C1 Sinus et cosinus"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="C1 dérivée">La dérivée de \(\cos(3x)\) est :<ul><li>\(3\sin(3x)\)</li><li>\(-3\sin(3x)\)</li><li>\(-\sin(3x)\)</li><li>\(-3\cos(3x)\)</li></ul><p class="e">\(-u'\sin u\).</p></div>
+<div data-a="1" data-part="C1 parité">\(\cos(-x)\) est égal à :<ul><li>\(\cos x\)</li><li>\(-\cos x\)</li><li>\(\sin x\)</li><li>\(-\sin x\)</li></ul><p class="e">cos est paire. Le poly contient une faute de signe à cet endroit.</p></div>
+<div data-a="4" data-part="C1 valeurs">\(\sin\frac\pi3\) vaut :<ul><li>\(\frac12\)</li><li>\(\frac{\sqrt2}2\)</li><li>1</li><li>\(\frac{\sqrt3}2\)</li></ul><p class="e">\(\frac12\) est le sinus de \(\frac\pi6\) et le cosinus de \(\frac\pi3\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== C2 ===================== -->
+<section class="notion" id="c2"><h2><span class="num">C2</span> Tangente</h2><p class="poly">Poly : définition 16, proposition 17, page 7</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>\(\tan x=\frac{\sin x}{\cos x}\) : c’est la <b>pente</b> de la droite qui fait un angle x avec l’horizontale.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Un panneau « pente 10 % » dit que tan(angle) = 0,10. Plus la route se redresse, plus la tangente grandit. À la verticale (90°), la pente est infinie : tan(π/2) n’existe pas.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox">\[ \tan x=\frac{\sin x}{\cos x}\ \text{ si }x\neq\frac\pi2+k\pi\qquad\tan'(x)=1+\tan^2x=\frac1{\cos^2x} \]</div><ul><li>impaire : \(\tan(-x)=-\tan x\) ;</li><li>π-périodique : \(\tan(x+\pi)=\tan x\) (période π, et non 2π) ;</li><li>\(\tan'>0\) : strictement croissante sur <b>chaque</b> intervalle \(]{-\frac\pi2}+k\pi\,;\frac\pi2+k\pi[\).</li></ul><div class="scroll"><table><tr><th>x</th><th>0</th><th>π/6</th><th>π/4</th><th>π/3</th><th>π/2</th></tr><tr><td>tan x</td><td>0</td><td>√3/3</td><td>1</td><td>√3</td><td>non définie</td></tr></table></div><div class="coquille"><b>Coquille du poly :</b> page 7, il est écrit « tan(−x) = −tan(x) (elle est <b>paire</b>) ». La formule est juste, mais elle signifie que tan est <b>impaire</b>.</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Retrouver \(\tan'\).</p><ol class="steps"><li>Quotient : \(\tan'x=\frac{\cos x\times\cos x-\sin x\times(-\sin x)}{\cos^2x}=\frac{\cos^2x+\sin^2x}{\cos^2x}\).</li>
+<li><b>Forme 1 :</b> le numérateur vaut 1, donc \(\frac1{\cos^2x}\).</li>
+<li><b>Forme 2 :</b> on coupe la fraction en deux : \(1+\frac{\sin^2x}{\cos^2x}=1+\tan^2x\).</li></ol><p>Les deux formes servent : la 2 pour Arctan, la 1 pour les simplifications.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>tan n’est <b>pas</b> croissante sur tout son domaine : \(\tan0=0\) et \(\tan\frac{3\pi}4=-1\).</li><li>\(1+\tan^2x=\frac1{\cos^2x}\) : à connaître dans les deux sens.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Dérive \(\tan(3x)\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(u'(1+\tan^2u)\).</div></details><details><summary>Corrigé</summary><div>\(3(1+\tan^2(3x))=\frac3{\cos^2(3x)}\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Sachant que \(\tan x=2\) et \(x\in\,]0\,;\frac\pi2[\), calcule \(\cos x\) et \(\sin x\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(\frac1{\cos^2x}=1+\tan^2x\).</div></details><details><summary>Corrigé</summary><div>\(\frac1{\cos^2x}=5\), et \(\cos x>0\) : \(\cos x=\frac1{\sqrt5}\). \(\sin x=\tan x\cos x=\frac2{\sqrt5}\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Montre que \(\tan x\geqslant x\) sur \([0\,;\frac\pi2[\).
+<details class="hint"><summary>💡 Un indice</summary><div>Étudie la différence.</div></details><details><summary>Corrigé</summary><div>\(g(x)=\tan x-x\), \(g'(x)=1+\tan^2x-1=\tan^2x\geqslant0\), \(g(0)=0\) : g est croissante et positive.</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\(\tan'=1+\tan^2=\frac1{\cos^2}\).</li><li>Impaire, π-périodique, non définie en π/2 + kπ.</li></ul></div>
+<div class="quiz" id="qc2" data-label="Maths 8 · C2 Tangente"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="C2 dérivée">\(\tan'(x)\) vaut :<ul><li>\(\frac1{\sin^2x}\)</li><li>\(1-\tan^2x\)</li><li>\(1+\tan^2x\)</li><li>\(\frac{\cos x}{-\sin x}\)</li></ul><p class="e">Aussi égal à \(\frac1{\cos^2x}\).</p></div>
+<div data-a="1" data-part="C2 période">La période de tan est :<ul><li>\(\pi\)</li><li>\(2\pi\)</li><li>\(\frac\pi2\)</li></ul><p class="e">\(\tan(x+\pi)=\frac{-\sin x}{-\cos x}=\tan x\).</p></div>
+<div data-a="2" data-part="C2 domaine">tan n’est pas définie en :<ul><li>0</li><li>\(\frac\pi2\)</li><li>\(\pi\)</li><li>\(\frac\pi4\)</li></ul><p class="e">\(\cos\frac\pi2=0\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== C3 ===================== -->
+<section class="notion" id="c3"><h2><span class="num">C3</span> Limites usuelles et équivalents</h2><p class="poly">Poly : théorèmes 12, 15 et 18, pages 5 à 7</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Près de 0, sin x et tan x se comportent <b>comme x</b>, et 1 − cos x <b>comme x²/2</b>. C’est la clé des calculs de limites du CC2.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Pour un petit angle, l’arc de cercle et la corde ont presque la même longueur : 0,1 radian et sin(0,1) = 0,0998. À l’échelle du dessin, on ne voit pas la différence.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="scroll"><table><tr><th>Équivalent en 0</th><th>Limite correspondante</th></tr><tr><td>\(\sin x\sim x\)</td><td>\(\frac{\sin x}x\to1\)</td></tr><tr><td>\(\tan x\sim x\)</td><td>\(\frac{\tan x}x\to1\)</td></tr><tr><td>\(\cos x-1\sim-\frac{x^2}2\)</td><td>\(\frac{1-\cos x}{x^2}\to\frac12\), et \(\frac{\cos x-1}x\to0\)</td></tr><tr><td>\(\text{Arcsin}\,x\sim x\), \(\text{Arctan}\,x\sim x\)</td><td>\(\frac{\text{Arcsin}\,x}x\to1\), \(\frac{\text{Arctan}\,x}x\to1\)</td></tr><tr><td>\(e^x-1\sim x\)</td><td>\(\frac{e^x-1}x\to1\)</td></tr><tr><td>\(\ln(1+x)\sim x\)</td><td>\(\frac{\ln(1+x)}x\to1\)</td></tr><tr><td>\(\sqrt{1+x}-1\sim\frac x2\)</td><td>\(\frac{\sqrt{1+x}-1}x\to\frac12\)</td></tr></table></div><p>On peut remplacer x par <b>n’importe quel u qui tend vers 0</b> : \(\sin(3x)\sim3x\), \(\ln(1+x^2)\sim x^2\)…</p></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>\(\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}\).</p><ol class="steps"><li>Interdit : \(\tan x-\sin x\sim x-x=0\). On <b>factorise</b> pour obtenir un produit.</li>
+<li>\(\tan x-\sin x=\tan x(1-\cos x)\), car \(\sin x=\tan x\cos x\).</li>
+<li>\(\tan x\sim x\) et \(1-\cos x\sim\frac{x^2}2\) : le produit équivaut à \(\frac{x^3}2\).</li>
+<li>La limite est <b>\(\frac12\)</b>.</li></ol></div>
+<div class="act" data-widget="zoom0"><h3>🎯 Activité : zoom sur 0</h3><p class="consigne">Zoome : la courbe verte et son équivalent (jaune) finissent par se confondre.</p></div>
+<div class="card astuce"><h3><span class="ic">🧰</span> La méthode pour une limite</h3><ol class="steps"><li>Remplacer x par sa valeur. Si ce n’est pas une forme indéterminée, c’est fini.</li>
+<li>Se ramener à 0 : poser x = a + h, ou t = 1/x si x → ±∞.</li>
+<li>Transformer en <b>produits et quotients</b> : factoriser, quantité conjuguée avec les racines, couper une somme en deux limites.</li>
+<li>Remplacer chaque facteur par son équivalent, simplifier, conclure.</li></ol></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Ces équivalents ne sont vrais que <b>si la quantité tend vers 0</b>. \(\sin x\sim x\) est faux en π.</li><li>Soustraire deux équivalents : interdit.</li><li>\(\cos x\sim1\) en 0, mais \(\cos x-1\) n’est pas « ∼ 0 » : c’est \(-\frac{x^2}2\).</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Calcule \(\lim_{x\to0}\frac{\sin3x}x\) et \(\lim_{x\to0}\frac{\tan2x}{\sin5x}\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(\sin3x\sim3x\).</div></details><details><summary>Corrigé</summary><div>\(\frac{3x}x\to3\) ; \(\frac{2x}{5x}\to\frac25\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Calcule \(\lim_{x\to0}\frac{1-\cos(2x)}{x\sin x}\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(1-\cos u\sim\frac{u^2}2\) avec \(u=2x\).</div></details><details><summary>Corrigé</summary><div>\(1-\cos2x\sim\frac{4x^2}2=2x^2\) et \(x\sin x\sim x^2\) : la limite est 2.</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Calcule \(\lim_{x\to+\infty}x\sin\left(\frac1x\right)\) et \(\lim_{x\to\pi}\frac{\sin x}{x-\pi}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Pose \(t=\frac1x\), puis \(x=\pi+h\).</div></details><details><summary>Corrigé</summary><div>\(\frac{\sin t}t\to1\). Et \(\sin(\pi+h)=-\sin h\sim-h\) : la limite est −1.</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex08-5"><div class="pxhead"><span class="pxnum">Exercice 08.5</span> du prof · quatre limites</div>
+<div class="enonce"><p>Déterminer les limites suivantes :</p><ol><li>\(\displaystyle\lim_{x\to0}\frac{\sqrt{\cos x}-1}{x^2}\)</li><li>\(\displaystyle\lim_{x\to+\infty}x\left(e^{1/x}-\cos\left(\frac1x\right)\right)\)</li><li>\(\displaystyle\lim_{x\to0^+}\frac{\sqrt{1+\sin x}-\sqrt{1-\sin x}}{\tan x}\)</li><li>\(\displaystyle\lim_{x\to\pi/2}(1-\sin x)\tan^2x\)</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Quantité conjuguée : \((\sqrt a-\sqrt b)(\sqrt a+\sqrt b)=a-b\).</li><li>\(1-\cos t\sim\frac{t^2}2\), \(e^t-1\sim t\), \(\sin x\sim x\).</li><li>\(\cos^2x=1-\sin^2x=(1-\sin x)(1+\sin x)\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Une astuce par limite : 1 et 3, quantité conjuguée ; 2, on pose t = 1/x et on fait apparaître −1 + 1 ; 4, on factorise cos²x.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>1 : multiplie en haut et en bas par \(\sqrt{\cos x}+1\). 2 : \(e^t-\cos t=(e^t-1)+(1-\cos t)\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>3 : le numérateur devient \(2\sin x\), et \(\frac{\sin x}{\tan x}=\cos x\). 4 : écris \(\tan^2x=\frac{\sin^2x}{\cos^2x}\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>1.</b> \(\frac{\sqrt{\cos x}-1}{x^2}=\frac{\cos x-1}{x^2(\sqrt{\cos x}+1)}\). Or \(\frac{\cos x-1}{x^2}\to-\frac12\) et \(\sqrt{\cos x}+1\to2\). Limite : <b>\(-\frac14\)</b>.</li>
+<li><b>2.</b> On pose \(t=\frac1x\to0^+\) : \(\frac{e^t-\cos t}t=\frac{e^t-1}t+\frac{1-\cos t}t\). Le premier terme tend vers 1, le second vers 0. Limite : <b>1</b>.</li>
+<li><b>3.</b> \(\sqrt{1+\sin x}-\sqrt{1-\sin x}=\frac{(1+\sin x)-(1-\sin x)}{\sqrt{1+\sin x}+\sqrt{1-\sin x}}=\frac{2\sin x}{\sqrt{1+\sin x}+\sqrt{1-\sin x}}\). On divise par \(\tan x\) : \(\frac{2\cos x}{\sqrt{1+\sin x}+\sqrt{1-\sin x}}\to\frac2{1+1}\). Limite : <b>1</b>.</li>
+<li><b>4.</b> \((1-\sin x)\frac{\sin^2x}{\cos^2x}=\frac{(1-\sin x)\sin^2x}{(1-\sin x)(1+\sin x)}=\frac{\sin^2x}{1+\sin x}\to\frac1{1+1}\). Limite : <b>\(\frac12\)</b>.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Racines : quantité conjuguée.</li><li>On ajoute et retranche 1 pour faire apparaître les limites usuelles.</li><li>Avec sin et cos, essayer cos² = (1 − sin)(1 + sin) avant les équivalents.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Calcule \(\lim_{x\to0}\frac{\sqrt{1+x^2}-\cos x}{x^2}\).
+<details><summary>Corrigé</summary><div>\(\frac{\sqrt{1+x^2}-1}{x^2}+\frac{1-\cos x}{x^2}\to\frac12+\frac12=1\).</div></details></div>
+</div>
+<h3 class="pxsec">🎓 Tombé au CC2</h3><p>Sujets complets et corrigés : <a href="../annales/">Annales CC2</a>.</p>
+<div class="profex" id="excc2-23-2"><div class="pxhead"><span class="pxnum">CC2 2023-2024, exercice 2</span> Limites</div>
+<div class="enonce"><p>Calculer les limites suivantes : a) \(\dfrac{\ln(1+x^3)}x\) en 0 ; b) \(\dfrac1x\ln\left(\dfrac{1+2x}{1-2x}\right)\) en 0 ; c) \(\dfrac{e^{x-1}-1}{\ln x}\) en 1.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Quand \(u\to0\) : \(\ln(1+u)\sim u\), c’est-à-dire \(\frac{\ln(1+u)}u\to1\).</li><li>Quand \(u\to0\) : \(e^u-1\sim u\), c’est-à-dire \(\frac{e^u-1}u\to1\).</li><li>On n’additionne pas des équivalents : on sépare en deux limites.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On repère qui tend vers 0, on remplace par un équivalent, et on sépare les sommes en deux limites.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(x^3\to0\), donc \(\ln(1+x^3)\sim x^3\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Pour c), pose \(x=1+h\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>a)</b> \(x^3\to0\), donc \(\ln(1+x^3)\sim x^3\) et \(\frac{\ln(1+x^3)}x\sim x^2\). La limite est <b>0</b>.</li>
+<li><b>b)</b> On sépare : \(\frac{\ln(1+2x)}x-\frac{\ln(1-2x)}x\). Le premier terme tend vers 2, le second \(\frac{\ln(1-2x)}x\) tend vers −2. La limite est \(2-(-2)=\) <b>4</b>.</li>
+<li><b>c)</b> On pose \(x=1+h\), avec \(h\to0\) : \(\frac{e^h-1}{\ln(1+h)}\sim\frac hh=1\). La limite est <b>1</b>.</li></ol><p class="verif">🔎 Au crayon sur le sujet, il est noté « → 0 » à côté de la limite b). C’est faux : elle vaut 4, comme dans le corrigé du prof.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Toujours se ramener à quelque chose qui tend vers 0.</li><li>On n’additionne pas les équivalents.</li></ul></div>
+</div>
+<div class="profex" id="excc2-25-3"><div class="pxhead"><span class="pxnum">CC2 rattrapage 2025-2026, exercice 3</span> Limites</div>
+<div class="enonce"><p>Calculer les limites suivantes : a) \(\dfrac{\ln(1+\sin^2x)}{x^2}\) en 0 ; b) \(\dfrac1x\ln\left(\dfrac{1+\tan x}{1-\tan x}\right)\) en 0 ; c) \(\dfrac{e^{2x-4}-1}{\ln(x-1)}\) en 2.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>En 0 : \(\sin x\sim x\), \(\tan x\sim x\), \(\ln(1+u)\sim u\), \(e^u-1\sim u\).</li><li>Quand la limite n’est pas en 0, on pose x = a + h pour s’y ramener.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Comme au CC2 2023-2024, avec sin et tan en plus.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(\sin^2x\to0\) quand \(x\to0\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Pour c), pose \(x=2+h\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>a)</b> \(\sin^2x\to0\), donc \(\ln(1+\sin^2x)\sim\sin^2x\sim x^2\). La limite est <b>1</b>.</li>
+<li><b>b)</b> \(\frac{\ln(1+\tan x)}x-\frac{\ln(1-\tan x)}x\). Le premier terme est équivalent à \(\frac{\tan x}x\to1\), et \(\frac{\ln(1-\tan x)}x\to-1\). La limite est \(1-(-1)=\) <b>2</b>.</li>
+<li><b>c)</b> \(x=2+h\) : \(\frac{e^{2h}-1}{\ln(1+h)}\sim\frac{2h}h=2\). La limite est <b>2</b>.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>sin x ~ x et tan x ~ x en 0 servent presque à chaque fois.</li></ul></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>En 0 : \(\sin x\sim\tan x\sim x\), \(1-\cos x\sim\frac{x^2}2\).</li><li>Racines : conjuguée. Somme : couper en deux limites.</li><li>Ailleurs qu’en 0 : changement de variable.</li></ul></div>
+<div class="quiz" id="qc3" data-label="Maths 8 · C3 Limites usuelles"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="C3 limite">\(\lim_{x\to0}\frac{\sin(4x)}{2x}\) vaut :<ul><li>4</li><li>2</li><li>\(\frac12\)</li><li>0</li></ul><p class="e">\(\frac{4x}{2x}\).</p></div>
+<div data-a="3" data-part="C3 cosinus">\(\lim_{x\to0}\frac{1-\cos x}{x^2}\) vaut :<ul><li>0</li><li>1</li><li>\(\frac12\)</li><li>\(-\frac12\)</li></ul><p class="e">\(1-\cos x\sim\frac{x^2}2\).</p></div>
+<div data-a="1" data-part="C3 conjuguée">Pour \(\lim_{x\to0}\frac{\sqrt{1+\sin x}-1}x\), on trouve :<ul><li>\(\frac12\)</li><li>1</li><li>0</li><li>2</li></ul><p class="e">\(\sqrt{1+u}-1\sim\frac u2\) avec \(u=\sin x\sim x\).</p></div>
+<div data-a="4" data-part="C3 piège">En 0, \(\sin x-\tan x\) est équivalent à :<ul><li>0</li><li>2x</li><li>−x</li><li>\(-\frac{x^3}2\)</li></ul><p class="e">On factorise : \(-\tan x(1-\cos x)\).</p></div>
+</div></div>
+</section>
+<div class="next"><a href="calculs.html">← Partie B · Calculs</a><a href="reciproques.html">Partie D · Arcsin, Arccos, Arctan →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 8 · Dérivation et fonctions trigonométriques ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>
