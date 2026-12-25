@@ -1,0 +1,176 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C · Techniques de calcul — Maths 15</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app15.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<style>:root{--c:var(--cC)}</style>
+</head><body>
+<header class="top"><div class="k">Partie C</div><h1>Techniques de calcul</h1><p>Quand la primitive ne se voit pas, il reste trois outils : l’intégration par parties, le changement de variable, et les symétries. C’est la partie la plus travaillée dans le TD.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="../chapitre-8/">Chapitre 8</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="primitives.html">A · Primitives</a><a href="integrale.html">B · Intégrale</a><a href="techniques.html" aria-current="page">C · Techniques</a><a href="inegalites-riemann.html">D · Inégalités, Riemann</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="toc"><h2>Dans cette partie (poly : § 15.2, pages 6 et 7)</h2><ol><li><a href="#c1">Intégration par parties</a></li><li><a href="#c2">Changement de variable</a></li><li><a href="#c3">Parité et périodicité</a></li></ol></div>
+
+<!-- ===================== C1 ===================== -->
+<section class="notion" id="c1"><h2><span class="num">C1</span> Intégration par parties</h2><p class="poly">Poly : théorème 11, page 6</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>C’est la règle du produit, lue à l’envers. On <b>dérive</b> un morceau, on <b>primitive</b> l’autre, et on espère que l’intégrale qui reste est plus simple.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Tu as un sac trop lourd. Tu échanges avec un ami : tu lui donnes quelque chose, et il te rend un sac plus léger. Si le sac rendu est <b>plus lourd</b>, tu as choisi le mauvais échange : recommence dans l’autre sens.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox"><b>Théorème 11.</b> u et v de classe \(\mathcal C^1\) sur \([a\,;b]\) : \[\displaystyle\int _a^bu'(t)\,v(t)\,dt=\Big[u(t)v(t)\Big]_a^b-\displaystyle\int _a^bu(t)\,v'(t)\,dt\]</div><p><b>D’où ça vient ?</b> \((uv)'=u'v+uv'\). On intègre les deux côtés : \([uv]=\int u'v+\int uv'\). On déplace.</p><p><b>Que faut-il dériver ?</b> Prends pour v le <b>premier</b> type que tu rencontres dans cette liste :</p><div class="scroll"><table><tr><th>Ordre</th><th>Type</th><th>Pourquoi le dériver</th></tr><tr><td>1</td><td>ln, Arctan, Arcsin</td><td>on ne connaît pas leur primitive, et leur dérivée est simple</td></tr><tr><td>2</td><td>polynôme (x, x², x+1…)</td><td>le degré baisse à chaque fois</td></tr><tr><td>3</td><td>exponentielle, sin, cos</td><td>les dériver ne simplifie rien : on préfère les primitiver</td></tr></table></div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Calculer \(\displaystyle\int _0^1xe^x\,dx\).</p><ol class="steps"><li>Je dérive le polynôme : \(v=x\), \(v'=1\). Je primitive l’exponentielle : \(u'=e^x\), \(u=e^x\).</li>
+<li>u et v sont \(\mathcal C^1\) sur \([0\,;1]\).</li>
+<li>\(\displaystyle\int _0^1xe^x\,dx=\Big[xe^x\Big]_0^1-\displaystyle\int _0^1e^x\,dx=e-(e-1)=1\).</li></ol></div>
+<div class="card"><h3><span class="ic">✍️</span> Deuxième exemple : l’astuce du « 1 × »</h3><p>Une primitive de ln sur \(]0\,;+\infty[\).</p><ol class="steps"><li>Il n’y a pas de produit : j’en fabrique un, \(\ln x=1\times\ln x\).</li>
+<li>\(v=\ln x\), \(v'=\frac1x\) ; \(u'=1\), \(u=x\).</li>
+<li>\(\displaystyle\int \ln x\,dx=x\ln x-\displaystyle\int  x\times\frac1x\,dx=x\ln x-x\).</li></ol></div>
+<div class="act" data-widget="ippq"><h3>🎯 Activité : que faut-il dériver ?</h3><p class="consigne">Pour chaque intégrale, choisis v. Attention, il y a un intrus.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Le signe <b>moins</b> devant la deuxième intégrale.</li><li>Le crochet se calcule entre a et b, comme d’habitude.</li><li>Écris <b>toujours</b> les quatre lignes u′, u, v, v′ et « u et v sont \(\mathcal C^1\) ».</li><li>Avant une IPP, regarde s’il n’y a pas une forme u′f(u) : ce serait direct.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Calcule \(\displaystyle\int _0^{\pi/2}x\cos x\,dx\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(v=x\), \(u'=\cos x\).</div></details><details><summary>Corrigé</summary><div>\([x\sin x]_0^{\pi/2}-\int_0^{\pi/2}\sin x\,dx=\frac\pi2-1\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Calcule \(\displaystyle\int _1^ex\ln x\,dx\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(v=\ln x\), \(u'=x\).</div></details><details><summary>Corrigé</summary><div>\(\left[\frac{x^2}2\ln x\right]_1^e-\int_1^e\frac x2dx=\frac{e^2}2-\frac{e^2-1}4=\frac{e^2+1}4\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Calcule \(\displaystyle\int _0^1x^2e^{-x}\,dx\).
+<details class="hint"><summary>💡 Un indice</summary><div>Deux IPP de suite, en dérivant le polynôme.</div></details><details><summary>Corrigé</summary><div>\([-x^2e^{-x}]_0^1+2\int_0^1xe^{-x}dx=-\frac1e+2\left([-xe^{-x}]_0^1+\int_0^1e^{-x}dx\right)=-\frac1e+2\left(-\frac1e+1-\frac1e\right)=2-\frac5e\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex15-8"><div class="pxhead"><span class="pxnum">Exercice 15.8</span> du prof · les primitives d’Arctan</div>
+<div class="enonce"><p>Justifier que la fonction Arctan admet des primitives sur \(\mathbb R\) et les calculer.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Théorème fondamental : continue ⇒ admet des primitives.</li><li>\(\text{Arctan}'(x)=\frac1{1+x^2}\).</li><li>L’astuce « 1 × ».</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>« Justifier » : une phrase, avec le mot <b>continue</b>. « Calculer » : une IPP, comme pour ln.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(v=\text{Arctan}\,x\), \(u'=1\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>\(\frac x{1+x^2}=\frac12\times\frac{2x}{1+x^2}\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>Arctan est continue sur \(\mathbb R\) : d’après le théorème fondamental, elle y admet des primitives.</li>
+<li>\(u'=1\), \(u=x\) ; \(v=\text{Arctan}\,x\), \(v'=\frac1{1+x^2}\). u et v sont \(\mathcal C^1\).</li>
+<li>\(\displaystyle\int \text{Arctan}\,x\,dx=x\text{Arctan}\,x-\displaystyle\int \frac x{1+x^2}\,dx\).</li>
+<li>La dernière est de la forme \(\frac12\frac{u'}u\) : \(\frac12\ln(1+x^2)\).</li>
+<li><b>Les primitives d’Arctan sont \(x\mapsto x\text{Arctan}\,x-\frac12\ln(1+x^2)+c\), \(c\in\mathbb R\).</b></li></ol><p class="verif">🔎 En dérivant : \(\text{Arctan}\,x+\frac x{1+x^2}-\frac x{1+x^2}=\text{Arctan}\,x\) ✔.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>« Les » primitives : on n’oublie pas la constante.</li><li>Même méthode pour Arcsin, Arccos et ln.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Calcule une primitive d’Arcsin sur \(]{-1}\,;1[\).
+<details><summary>Corrigé</summary><div>\(x\text{Arcsin}\,x-\int\frac x{\sqrt{1-x^2}}dx=x\text{Arcsin}\,x+\sqrt{1-x^2}\).</div></details></div>
+</div>
+<div class="profex" id="ex15-9"><div class="pxhead"><span class="pxnum">Exercice 15.9</span> du prof · quatre primitives par parties</div>
+<div class="enonce"><p>Calculer les primitives des fonctions suivantes :</p><p>\(x\mapsto e^x\cos x\), \(\quad x\mapsto\dfrac{\ln x}{x^n},\ n\in\mathbb N\), \(\quad x\mapsto x\text{Arctan}(x)\), \(\quad x\mapsto(x^2+x+1)e^x\).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>La liste « que faut-il dériver ? » de la fiche.</li><li>\(\frac{x^2}{1+x^2}=1-\frac1{1+x^2}\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Chaque fonction illustre une situation différente : l’IPP qui tourne en rond, le cas particulier n = 1, l’astuce +1 −1, et l’IPP répétée.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Pour \(e^x\cos x\) : fais deux IPP. Tu retombes sur l’intégrale de départ : c’est une <b>équation</b>, dont l’inconnue est l’intégrale.</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Pour \(\frac{\ln x}{x^n}\) : si \(n=1\), c’est \(u'u\). Sinon, primitive \(x^{-n}\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><h4>a) \(e^x\cos x\) sur ℝ</h4><ol class="steps"><li>Notons \(I=\displaystyle\int e^x\cos x\,dx\). IPP avec \(u'=e^x\), \(v=\cos x\) : \(I=e^x\cos x+\displaystyle\int e^x\sin x\,dx\).</li>
+<li>Deuxième IPP, <b>dans le même sens</b> (\(u'=e^x\), \(v=\sin x\)) : \(\displaystyle\int e^x\sin x\,dx=e^x\sin x-\displaystyle\int e^x\cos x\,dx=e^x\sin x-I\).</li>
+<li>Donc \(I=e^x\cos x+e^x\sin x-I\), soit \(2I=e^x(\cos x+\sin x)\).</li>
+<li>Primitives : \(\frac12e^x(\cos x+\sin x)+c\). C’est le résultat du <a href='primitives.html#ex15-3'>15.3</a>.</li></ol><h4>b) \(\frac{\ln x}{x^n}\) sur \(]0\,;+\infty[\)</h4><ol class="steps"><li><b>Si \(n=1\) :</b> \(\frac1x\ln x=u'u\). Primitives : \(\frac12(\ln x)^2+c\).</li>
+<li><b>Si \(n\neq1\) :</b> \(v=\ln x\), \(v'=\frac1x\) ; \(u'=x^{-n}\), \(u=\frac{x^{1-n}}{1-n}\).</li>
+<li>\(\displaystyle\int \frac{\ln x}{x^n}dx=\frac{x^{1-n}}{1-n}\ln x-\frac1{1-n}\displaystyle\int x^{-n}dx=\frac{x^{1-n}}{1-n}\ln x-\frac{x^{1-n}}{(1-n)^2}+c\).</li>
+<li>Contrôle avec \(n=0\) : \(x\ln x-x\) ✔.</li></ol><h4>c) \(x\text{Arctan}(x)\) sur ℝ</h4><ol class="steps"><li>\(v=\text{Arctan}\,x\), \(v'=\frac1{1+x^2}\) ; \(u'=x\), \(u=\frac{x^2}2\).</li>
+<li>\(\displaystyle\int x\text{Arctan}\,x\,dx=\frac{x^2}2\text{Arctan}\,x-\frac12\displaystyle\int \frac{x^2}{1+x^2}dx\).</li>
+<li>\(\frac{x^2}{1+x^2}=1-\frac1{1+x^2}\), de primitive \(x-\text{Arctan}\,x\).</li>
+<li>Primitives : \(\frac12\big[(x^2+1)\text{Arctan}\,x-x\big]+c\).</li></ol><h4>d) \((x^2+x+1)e^x\) sur ℝ</h4><ol class="steps"><li>\(v=x^2+x+1\), \(v'=2x+1\), \(u=e^x\) : \((x^2+x+1)e^x-\displaystyle\int (2x+1)e^x\,dx\).</li>
+<li>\(v=2x+1\), \(v'=2\) : \(\displaystyle\int (2x+1)e^xdx=(2x+1)e^x-2e^x=(2x-1)e^x\).</li>
+<li>Primitives : \((x^2+x+1-2x+1)e^x+c=(x^2-x+2)e^x+c\).</li></ol><p class="verif">🔎 d) \(\big((x^2-x+2)e^x\big)'=(2x-1+x^2-x+2)e^x=(x^2+x+1)e^x\) ✔.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Dans a), si tu changes de sens à la deuxième IPP, tu retombes sur I = I : ça ne donne rien.</li><li>Dans b), oublier le cas n = 1 fait perdre des points : on diviserait par zéro.</li><li>c) Prendre u = (x² + 1)/2 au lieu de x²/2 rend le calcul immédiat : la constante de u est libre.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Calcule les primitives de \(e^x\sin x\), de \(x\ln x\) et de \((2x-1)e^x\).
+<details><summary>Corrigé</summary><div>\(\frac12e^x(\sin x-\cos x)+c\) ; \(\frac{x^2}2\ln x-\frac{x^2}4+c\) ; \((2x-3)e^x+c\).</div></details></div>
+</div>
+<div class="profex" id="ex15-11"><div class="pxhead"><span class="pxnum">Exercice 15.11</span> du prof · une intégrale avec ln, et un paramètre</div>
+<div class="enonce"><p>Soit f la fonction définie sur \([0\,;1]\) par \(f(t)=\displaystyle\int _t^1x^{2p+1}\ln x\,dx\), où p est un entier naturel.</p><ol><li>Sans calculer l’intégrale, justifier que f est continue sur \([0\,;1]\). Peut-on réaliser un prolongement par continuité en 0 ?</li><li>f est-elle dérivable sur \([0\,;1]\) ? Si oui, calculer l’expression de sa dérivée.</li><li>Calculer \(f(t)\) (question ajoutée par nous, pour aller au bout).</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>\(x^\alpha\ln x\to0\) quand \(x\to0^+\), pour \(\alpha>0\).</li><li>Proposition 5 : la dérivée d’une intégrale dont une borne est variable.</li><li>\(\displaystyle\int _t^1=-\displaystyle\int _1^t\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Le seul problème est en 0, où ln n’existe pas. On prolonge la fonction <b>sous l’intégrale</b>, et tout devient normal.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(x^{2p+1}\ln x\to0\) en 0.</div></details><details class="hint"><summary>💡 Indice 2</summary><div>t est en <b>bas</b> : il y aura un signe −.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><div class="coquille"><b>Énoncé du TD :</b> tel qu’il est écrit, ln x n’existe pas en 0, donc f n’est définie au départ que sur ]0 ; 1]. C’est le prolongement qui permet d’écrire [0 ; 1]. L’énoncé ne dit pas non plus ce qu’est p : on prend p entier naturel.</div><h4>1. Continuité</h4><ol class="steps"><li>Posons \(h(x)=x^{2p+1}\ln x\) pour \(x\in\,]0\,;1]\). h est continue sur \(]0\,;1]\), et \(2p+1\geqslant1>0\), donc \(h(x)\to0\) quand \(x\to0^+\) (croissances comparées).</li>
+<li><b>Oui</b>, on prolonge h par continuité en posant \(h(0)=0\). h est alors continue sur \([0\,;1]\).</li>
+<li>\(f(t)=-\displaystyle\int _1^th(x)\,dx\) : d’après la proposition 5, f est \(\mathcal C^1\) sur \([0\,;1]\), donc <b>continue</b>.</li></ol><h4>2. Dérivée</h4><ol class="steps"><li>La même proposition donne : f est dérivable sur \([0\,;1]\) et \(f'(t)=-h(t)\).</li>
+<li>\(f'(t)=-t^{2p+1}\ln t\) si \(t\in\,]0\,;1]\), et \(f'(0)=0\). (Aux bornes 0 et 1, il s’agit de dérivées d’un seul côté.)</li></ol><h4>3. Calcul</h4><ol class="steps"><li>Posons \(m=2p+2\). IPP sur \([t\,;1]\) avec \(t>0\) : \(v=\ln x\), \(u'=x^{m-1}\), \(u=\frac{x^m}m\).</li>
+<li>\(f(t)=\left[\frac{x^m}m\ln x\right]_t^1-\frac1m\displaystyle\int _t^1x^{m-1}dx=-\frac{t^m\ln t}m-\frac{1-t^m}{m^2}\).</li>
+<li>Quand \(t\to0^+\) : \(f(0)=-\frac1{m^2}=-\frac1{(2p+2)^2}\).</li></ol><p class="verif">🔎 \(\ln x\leqslant0\) sur \(]0\,;1]\) : f est négative, et \(f'(t)=-t^{2p+1}\ln t\geqslant0\), elle remonte vers \(f(1)=0\) ✔.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Prolonger d’abord la fonction sous l’intégrale : toutes les propositions s’appliquent ensuite sans effort.</li><li>On fait l’IPP sur [t ; 1], pas sur [0 ; 1] : ln n’est pas C¹ en 0.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Même exercice avec \(f(t)=\displaystyle\int _t^1\sqrt x\ln x\,dx\) : \(f'(t)\) et \(f(0)\).
+<details><summary>Corrigé</summary><div>\(\sqrt x\ln x\to0\) en 0 : on prolonge. \(f'(t)=-\sqrt t\ln t\), \(f'(0)=0\). Avec \(m=\frac32\) : \(f(0)=-\frac1{m^2}=-\frac49\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\(\int u'v=[uv]-\int uv'\).</li><li>On dérive : ln et Arctan d’abord, puis le polynôme.</li><li>Pas de produit ? Écris 1 × f.</li></ul></div>
+<div class="quiz" id="qc1" data-label="Maths 15 · C1 Par parties"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="C1 choix">Pour \(\int x\ln x\,dx\), on dérive :<ul><li>x</li><li>le produit</li><li>ln x</li><li>rien, c’est direct</li></ul><p class="e">\((\ln x)'=\frac1x\) : le ln disparaît.</p></div>
+<div data-a="1" data-part="C1 calcul">\(\displaystyle\int _0^1xe^{-x}dx\) vaut :<ul><li>\(1-\frac2e\)</li><li>\(1\)</li><li>\(-\frac2e\)</li><li>\(\frac1e\)</li></ul><p class="e">\([-xe^{-x}]_0^1+\int_0^1e^{-x}dx=-\frac1e+1-\frac1e\).</p></div>
+<div data-a="4" data-part="C1 méthode">Pour \(\int x\,e^{x^2}dx\), la meilleure méthode est :<ul><li>IPP avec \(v=x\)</li><li>IPP avec \(v=e^{x^2}\)</li><li>deux IPP</li><li>voir la forme \(\frac12u'e^u\)</li></ul><p class="e">Primitive directe : \(\frac12e^{x^2}\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== C2 ===================== -->
+<section class="notion" id="c2"><h2><span class="num">C2</span> Changement de variable</h2><p class="poly">Poly : théorème 12, page 7</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>On <b>renomme</b> un morceau de la fonction pour y voir plus clair. Trois choses changent, et il faut changer <b>les trois</b> : la fonction, le dx, et les bornes.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Tu convertis une recette de grammes en onces. Tu changes le nombre, l’unité, et le repère de la balance. Si tu en oublies un, le gâteau est raté. Ici : la fonction, le dx et les bornes.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox"><b>Théorème 12.</b> φ de classe \(\mathcal C^1\) sur \([a\,;b]\), f continue sur \(\varphi([a\,;b])\) : \[\displaystyle\int _a^bf(\varphi(t))\,\varphi'(t)\,dt=\displaystyle\int _{\varphi(a)}^{\varphi(b)}f(u)\,du\]</div><div class="trad"><div>\(u=\varphi(t)\)</div><div>le nouveau nom</div><div>\(du=\varphi'(t)\,dt\)</div><div>on dérive u, et on ajoute dt</div><div>\(t=a\Rightarrow u=\varphi(a)\)</div><div>les nouvelles bornes. Le bas reste en bas, même s’il devient plus grand que le haut</div></div><div class="coquille"><b>Coquille du poly :</b> dans l’exemple de la page 7, \(u=\sin x\) donne \(\varphi'(x)=+\cos x\), et pas \(-\cos x\). Le résultat est donc \(+\frac2{15}\), et pas \(-\frac2{15}\). Preuve rapide : \(\cos^3x\sin^2x\geqslant0\) sur \([0\,;\frac\pi2]\), donc l’intégrale <b>ne peut pas</b> être négative.</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Calculer \(I=\displaystyle\int _0^{\pi/2}\cos^3x\,\sin^2x\,dx\) (l’exemple du poly, corrigé).</p><ol class="steps"><li><b>Le nom :</b> \(u=\sin x\), de classe \(\mathcal C^1\).</li>
+<li><b>Le dx :</b> \(du=\cos x\,dx\). Je garde un cos pour le du : \(\cos^3x\,dx=\cos^2x\times\cos x\,dx=(1-u^2)\,du\).</li>
+<li><b>Les bornes :</b> \(x=0\to u=0\) ; \(x=\frac\pi2\to u=1\).</li>
+<li>\(I=\displaystyle\int _0^1(1-u^2)u^2\,du=\left[\frac{u^3}3-\frac{u^5}5\right]_0^1=\frac13-\frac15=\frac2{15}\).</li></ol></div>
+<div class="act" data-widget="chgvar"><h3>🎯 Activité : deux courbes, une seule aire</h3><p class="consigne">Fais avancer x. La courbe change, les bornes changent, mais les deux aires restent égales à chaque instant.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li><b>Oublier les bornes</b>, l’erreur n° 1. Fais un petit tableau x / u.</li><li>Après le changement, il ne doit plus rester <b>aucun x</b>.</li><li>Dans l’autre sens (\(x=\sin t\)), on remplace dx par \(\cos t\,dt\).</li><li>Si la borne du bas devient la plus grande, ne les échange pas en douce : garde l’ordre, ou échange et mets un signe −.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Calcule \(\displaystyle\int _0^1\frac{x}{(1+x^2)^2}\,dx\) avec \(u=1+x^2\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(du=2x\,dx\).</div></details><details><summary>Corrigé</summary><div>\(\frac12\displaystyle\int _1^2\frac{du}{u^2}=\frac12\left[-\frac1u\right]_1^2=\frac14\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Calcule \(\displaystyle\int _1^4\frac{e^{\sqrt x}}{\sqrt x}\,dx\) avec \(u=\sqrt x\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(du=\frac{dx}{2\sqrt x}\).</div></details><details><summary>Corrigé</summary><div>\(2\displaystyle\int _1^2e^u\,du=2(e^2-e)\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Calcule \(\displaystyle\int _0^1\frac{dx}{1+e^x}\) avec \(u=e^x\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(du=e^xdx=u\,dx\), donc \(dx=\frac{du}u\).</div></details><details><summary>Corrigé</summary><div>\(\displaystyle\int _1^e\frac{du}{u(1+u)}=\displaystyle\int _1^e\left(\frac1u-\frac1{1+u}\right)du=\left[\ln\frac u{1+u}\right]_1^e=\ln\frac e{1+e}-\ln\frac12=1+\ln\frac2{1+e}\approx0{,}38\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex15-12"><div class="pxhead"><span class="pxnum">Exercice 15.12</span> du prof · l’aire du quart de disque</div>
+<div class="enonce"><p>Calculer \(I=\displaystyle\int _0^1\sqrt{1-x^2}\,dx\).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>\(1-\sin^2t=\cos^2t\).</li><li>\(\sqrt{\cos^2t}=|\cos t|\).</li><li>\(\cos^2t=\frac{1+\cos(2t)}2\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>La racine gêne. On pose \(x=\sin t\) pour que \(1-x^2\) devienne un carré.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(dx=\cos t\,dt\), et \(t\) va de 0 à \(\frac\pi2\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Il reste \(\cos^2t\) : linéarise.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>On pose \(x=\sin t\), avec \(t\in[0\,;\frac\pi2]\) : sin est \(\mathcal C^1\), \(\sin0=0\) et \(\sin\frac\pi2=1\).</li>
+<li>\(dx=\cos t\,dt\).</li>
+<li>\(\sqrt{1-\sin^2t}=\sqrt{\cos^2t}=|\cos t|=\cos t\), car \(\cos t\geqslant0\) sur \([0\,;\frac\pi2]\).</li>
+<li>\(I=\displaystyle\int _0^{\pi/2}\cos^2t\,dt=\displaystyle\int _0^{\pi/2}\frac{1+\cos(2t)}2\,dt=\left[\frac t2+\frac{\sin(2t)}4\right]_0^{\pi/2}=\frac\pi4\).</li></ol><p class="verif">🔎 La courbe \(y=\sqrt{1-x^2}\) est un quart de cercle de rayon 1 : son aire est \(\frac{\pi\times1^2}4\) ✔.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>\(\sqrt{1-x^2}\) → pose \(x=\sin t\). \(1+x^2\) → pense à \(x=\tan t\) ou à Arctan.</li><li>La valeur absolue doit être écrite, puis levée avec le signe de cos.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Calcule \(\displaystyle\int _0^2\sqrt{4-x^2}\,dx\) avec \(x=2\sin t\).
+<details><summary>Corrigé</summary><div>\(\displaystyle\int _0^{\pi/2}2\cos t\times2\cos t\,dt=4\times\frac\pi4=\pi\) : le quart de l’aire \(4\pi\) du disque de rayon 2.</div></details></div>
+</div>
+<h3 class="pxsec">🎓 Tombé au CC2</h3><p>Sujet complet et corrigé : <a href="../annales/">Annales CC2</a>.</p>
+<div class="profex" id="excc2-25-7"><div class="pxhead"><span class="pxnum">CC2 rattrapage 2025-2026, exercice 7</span> Intégrales</div>
+<div class="enonce"><ol><li>Calculer \(\displaystyle\int_0^{\pi/2}\cos(2x)\,dx\), \(\displaystyle\int_0^1xe^{x^2}dx\) et \(\displaystyle\int_1^{e^2}\frac{\ln x}x\,dx\).</li><li>Calculer par intégration par parties \(\displaystyle\int_1^e\ln x\,dx\).</li><li>Calculer \(\displaystyle\int_1^2\frac{dx}{x^2\sin(1/x)}\) (en posant \(t=1/x\)).</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Reconnaître \(u'e^u\) (primitive \(e^u\)) et \(u'u\) (primitive \(\frac{u^2}2\)).</li><li>Par parties : \(\int_a^bu'v=[uv]_a^b-\int_a^buv'\).</li><li>Changement de variable : on change la fonction, le dx <b>et les bornes</b>.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Une question par technique : reconnaître une forme, intégrer par parties, changer de variable.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(xe^{x^2}\) est presque \(u'e^u\), et \(\frac{\ln x}x\) est \(u'u\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Pour la 3, change aussi les bornes : x = 1 donne t = 1, et x = 2 donne t = 1/2.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>1.a)</b> \(\left[\frac{\sin2x}2\right]_0^{\pi/2}=\frac{\sin\pi-\sin0}2=\) <b>0</b>.</li>
+<li><b>1.b)</b> \(\left[\frac12e^{x^2}\right]_0^1=\frac{e-1}2\).</li>
+<li><b>1.c)</b> \(\left[\frac{(\ln x)^2}2\right]_1^{e^2}=\frac{2^2}2-0=\) <b>2</b>.</li>
+<li><b>2.</b> On pose \(u'=1\), \(v=\ln x\), donc \(u=x\), \(v'=\frac1x\) : \(\int_1^e\ln x\,dx=[x\ln x]_1^e-\int_1^e1\,dx=e-(e-1)=\) <b>1</b>.</li>
+<li><b>3.</b> \(t=\frac1x\), \(dt=-\frac{dx}{x^2}\). Bornes : \(x=1\to t=1\) et \(x=2\to t=\frac12\). \[\int_1^2\frac{dx}{x^2\sin(1/x)}=-\int_1^{1/2}\frac{dt}{\sin t}=\int_{1/2}^1\frac{dt}{\sin t}.\]</li>
+<li>Primitive de \(\frac1{\sin t}\) : comme \(\sin t=2\sin\frac t2\cos\frac t2\), \(\frac1{\sin t}=\frac{\frac1{2\cos^2(t/2)}}{\tan(t/2)}\), de la forme \(\frac{w'}w\) avec \(w=\tan\frac t2\). Une primitive est \(\ln\left(\tan\frac t2\right)\).</li>
+<li>Résultat : \(\ln\left(\tan\frac12\right)-\ln\left(\tan\frac14\right)=\ln\left(\frac{\tan(1/2)}{\tan(1/4)}\right)\approx0{,}76\).</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Reconnaître une forme u′f(u) est le premier réflexe : trois intégrales en trois lignes.</li><li>∫ ln x dx par parties est un classique absolu.</li></ul></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>Changer <b>la fonction, le dx, les bornes</b>.</li><li>\(\sqrt{1-x^2}\) : \(x=\sin t\).</li><li>Vérifier à la fin : plus aucun x, et un signe cohérent.</li></ul></div>
+<div class="quiz" id="qc2" data-label="Maths 15 · C2 Changement de variable"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="C2 bornes">Dans \(\displaystyle\int _1^{e^3}\frac{(\ln x)^2}xdx\), on pose \(u=\ln x\). On obtient :<ul><li>\(\displaystyle\int _1^{e^3}u^2du\)</li><li>\(\displaystyle\int _0^3u^2du\)</li><li>\(\displaystyle\int _0^3\frac{u^2}{e^u}du\)</li><li>\(\displaystyle\int _1^3u^2du\)</li></ul><p class="e">\(du=\frac{dx}x\), \(\ln1=0\) et \(\ln e^3=3\).</p></div>
+<div data-a="4" data-part="C2 dx">On pose \(u=\sqrt x\). Alors dx vaut :<ul><li>\(du\)</li><li>\(\frac{du}{2u}\)</li><li>\(u^2du\)</li><li>\(2u\,du\)</li></ul><p class="e">\(x=u^2\), donc \(dx=2u\,du\).</p></div>
+<div data-a="1" data-part="C2 calcul">\(\displaystyle\int _0^{\pi/2}\sin x\cos x\,dx\) vaut :<ul><li>\(\frac12\)</li><li>0</li><li>1</li><li>\(-\frac12\)</li></ul><p class="e">\(u=\sin x\) : \(\int_0^1u\,du\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== C3 ===================== -->
+<section class="notion" id="c3"><h2><span class="num">C3</span> Parité et périodicité</h2><p class="poly">Poly : propositions 13 et 14, page 7</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Une symétrie peut donner le résultat <b>sans aucun calcul</b>. Avant de te lancer, regarde les bornes : si elles sont opposées, teste la parité.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Tu plies une feuille en deux au milieu. Si les deux dessins se superposent (paire), tu en mesures un et tu doubles. Si l’un est en creux et l’autre en bosse (impaire), ils se compensent : zéro.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="scroll"><table><tr><th>Si f est</th><th>Alors</th></tr><tr><td><b>paire</b> : \(f(-x)=f(x)\)</td><td>\(\displaystyle\int _{-a}^af=2\displaystyle\int _0^af\)</td></tr><tr><td><b>impaire</b> : \(f(-x)=-f(x)\)</td><td>\(\displaystyle\int _{-a}^af=0\)</td></tr><tr><td><b>T-périodique</b></td><td>\(\displaystyle\int _a^{a+T}f=\displaystyle\int _0^Tf\) : sur une période, peu importe où l’on commence</td></tr></table></div><p><b>Démonstration (impaire).</b> \(\displaystyle\int _{-a}^0f(x)\,dx\), avec \(x=-s\), devient \(\displaystyle\int _0^af(-s)\,ds=-\displaystyle\int _0^af(s)\,ds\). Les deux moitiés s’annulent.</p></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Calculer \(\displaystyle\int _{-1}^1\frac{x^3}{1+x^4}\,dx\) et \(\displaystyle\int _{-2}^2(x^5-3x^2+x)\,dx\).</p><ol class="steps"><li>\(\frac{(-x)^3}{1+(-x)^4}=-\frac{x^3}{1+x^4}\) : impaire, et les bornes sont opposées. L’intégrale vaut <b>0</b>.</li>
+<li>\(x^5+x\) est impaire : sa contribution est 0. Il reste \(-3x^2\), paire.</li>
+<li>\(-3\times2\displaystyle\int _0^2x^2dx=-6\times\frac83=-16\).</li></ol></div>
+<div class="act" data-widget="parite"><h3>🎯 Activité : gauche contre droite</h3><p class="consigne">Compare la moitié gauche et la moitié droite pour des fonctions paires, impaires, ou quelconques.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Il faut des bornes <b>opposées</b> : −a et a. Sur [−1 ; 2], rien ne s’annule.</li><li>La plupart des fonctions ne sont ni paires ni impaires.</li><li>Démontre la parité en calculant f(−x). Le dessin ne suffit pas.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> \(\displaystyle\int _{-\pi}^\pi x^2\sin x\,dx\) ?
+<details class="hint"><summary>💡 Un indice</summary><div>Teste la parité.</div></details><details><summary>Corrigé</summary><div>\((-x)^2\sin(-x)=-x^2\sin x\) : impaire. L’intégrale vaut 0.</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> \(\displaystyle\int _{-1}^1|x|\,dx\) ?
+<details class="hint"><summary>💡 Un indice</summary><div>Paire.</div></details><details><summary>Corrigé</summary><div>\(2\displaystyle\int _0^1x\,dx=1\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> \(\displaystyle\int _\pi^{5\pi}\sin^2x\,dx\) ?
+<details class="hint"><summary>💡 Un indice</summary><div>\(\sin^2\) est π-périodique, et l’intervalle contient 4 périodes.</div></details><details><summary>Corrigé</summary><div>\(4\displaystyle\int _0^\pi\sin^2x\,dx=4\displaystyle\int _0^\pi\frac{1-\cos2x}2dx=4\times\frac\pi2=2\pi\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>Bornes opposées → tester f(−x).</li><li>Paire : on double. Impaire : 0.</li></ul></div>
+<div class="quiz" id="qc3" data-label="Maths 15 · C3 Parité"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="C3 impaire">\(\displaystyle\int _{-3}^3\frac{x}{1+x^2}\,dx\) vaut :<ul><li>\(\ln10\)</li><li>\(2\ln10\)</li><li>0</li><li>\(\frac12\ln10\)</li></ul><p class="e">La fonction est impaire et les bornes sont opposées.</p></div>
+<div data-a="2" data-part="C3 paire">f est paire et \(\displaystyle\int _0^2f=3\). Alors \(\displaystyle\int _{-2}^2f\) vaut :<ul><li>0</li><li>6</li><li>3</li><li>−6</li></ul><p class="e">On double.</p></div>
+</div></div>
+</section>
+<div class="next"><a href="integrale.html">← B · Intégrale</a><a href="inegalites-riemann.html">D · Inégalités, Riemann →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 15 · Intégration sur un segment ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>

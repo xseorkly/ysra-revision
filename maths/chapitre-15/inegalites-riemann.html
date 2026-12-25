@@ -1,0 +1,90 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D · Inégalités et sommes de Riemann — Maths 15</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app15.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<style>:root{--c:var(--cD)}</style>
+</head><body>
+<header class="top"><div class="k">Partie D</div><h1>Inégalités et sommes de Riemann</h1><p>Que faire quand on ne sait pas calculer ? Encadrer. Et comment calculer la limite d’une grande somme ? La voir comme une aire.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="../chapitre-8/">Chapitre 8</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="primitives.html">A · Primitives</a><a href="integrale.html">B · Intégrale</a><a href="techniques.html">C · Techniques</a><a href="inegalites-riemann.html" aria-current="page">D · Inégalités, Riemann</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="toc"><h2>Dans cette partie (poly : § 15.2 et 15.3, pages 8 et 9)</h2><ol><li><a href="#d1">Inégalités et encadrements</a></li><li><a href="#d2">Aire et sommes de Riemann</a></li></ol></div>
+
+<!-- ===================== D1 ===================== -->
+<section class="notion" id="d1"><h2><span class="num">D1</span> Inégalités et encadrements</h2><p class="poly">Poly : propositions 15 à 19, page 8</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Quand on ne sait pas calculer une intégrale, on peut la <b>coincer</b> entre deux intégrales faciles. Si f est au-dessous de g, son intégrale est au-dessous aussi.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Tu ne connais pas la surface exacte d’un lac. Mais tu vois qu’il contient un petit terrain rectangulaire, et qu’il tient dans un grand. Sa surface est entre les deux. C’est l’inégalité de la moyenne.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><p>Partout, on suppose <b>a ≤ b</b> et f, g continues.</p><div class="scroll"><table><tr><th>Nom</th><th>Énoncé</th></tr><tr><td>Positivité (15)</td><td>\(f\geqslant0\Rightarrow\displaystyle\int _a^bf\geqslant0\)</td></tr><tr><td>Stricte positivité (16)</td><td>f continue, \(f\geqslant0\), pas nulle partout, \(a\lt b\) \(\Rightarrow\displaystyle\int _a^bf>0\)</td></tr><tr><td>Comparaison (17)</td><td>\(f\leqslant g\Rightarrow\displaystyle\int _a^bf\leqslant\displaystyle\int _a^bg\)</td></tr><tr><td>Inégalité de la moyenne (18)</td><td>\(m\leqslant f\leqslant M\Rightarrow m(b-a)\leqslant\displaystyle\int _a^bf\leqslant M(b-a)\)</td></tr><tr><td>Valeur absolue (19)</td><td>\(\left|\displaystyle\int _a^bf\right|\leqslant\displaystyle\int _a^b|f|\leqslant(b-a)\sup|f|\)</td></tr></table></div><p><b>La méthode, toujours la même :</b></p><ul><li>encadrer ce qu’il y a <b>dans</b> l’intégrale, pour \(t\in[a\,;b]\) ;</li><li>dire « a ≤ b, donc on peut intégrer l’inégalité » ;</li><li>calculer les deux intégrales faciles.</li></ul></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Montrer que \(\displaystyle\int _0^1\frac{x^n}{1+x}\,dx\to0\) quand \(n\to+\infty\).</p><ol class="steps"><li>Pour \(x\in[0\,;1]\) : \(1+x\geqslant1\), donc \(0\leqslant\frac{x^n}{1+x}\leqslant x^n\).</li>
+<li>\(0\leqslant1\), donc on peut intégrer : \(0\leqslant\displaystyle\int _0^1\frac{x^n}{1+x}dx\leqslant\displaystyle\int _0^1x^ndx=\frac1{n+1}\).</li>
+<li>\(\frac1{n+1}\to0\) : d’après les gendarmes, l’intégrale tend vers 0.</li></ol></div>
+<div class="act" data-widget="moyenne"><h3>🎯 Activité : le petit et le grand rectangle</h3><p class="consigne">L’aire sous la courbe est coincée entre le rectangle de hauteur m et celui de hauteur M.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Vérifie <b>a ≤ b</b> avant d’intégrer une inégalité. Sinon elle se retourne.</li><li>\(\int f\geqslant0\) ne prouve <b>pas</b> que \(f\geqslant0\).</li><li>On encadre d’abord la fonction, <b>jamais</b> directement l’intégrale.</li><li>Pour une suite \(I_n=\int f_n\), on compare \(f_{n+1}\) et \(f_n\) <b>dans</b> l’intégrale.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Sans calculer, encadre \(\displaystyle\int _1^3\frac{dx}{1+x^2}\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(\frac1{1+x^2}\) décroît sur \([1\,;3]\).</div></details><details><summary>Corrigé</summary><div>\(\frac1{10}\leqslant\frac1{1+x^2}\leqslant\frac12\), et la longueur est 2 : \(\frac15\leqslant I\leqslant1\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Montre que \(\left|\displaystyle\int _0^1\frac{\cos(nx)}{1+x}dx\right|\leqslant\ln2\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(|\cos|\leqslant1\).</div></details><details><summary>Corrigé</summary><div>\(\left|\int\right|\leqslant\int_0^1\frac{|\cos(nx)|}{1+x}dx\leqslant\int_0^1\frac{dx}{1+x}=\ln2\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> \(I_n=\displaystyle\int _1^e(\ln x)^n\,dx\). Montre que \((I_n)\) est décroissante et converge.
+<details class="hint"><summary>💡 Un indice</summary><div>Sur \([1\,;e]\), \(0\leqslant\ln x\leqslant1\).</div></details><details><summary>Corrigé</summary><div>\((\ln x)^{n+1}\leqslant(\ln x)^n\) car \(0\leqslant\ln x\leqslant1\). On intègre (\(1\leqslant e\)) : \(I_{n+1}\leqslant I_n\). De plus \(I_n\geqslant0\). Décroissante et minorée : elle converge.</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex15-10"><div class="pxhead"><span class="pxnum">Exercice 15.10</span> du prof · une suite d’intégrales</div>
+<div class="enonce"><p>Soit \(I_n=\displaystyle\int _0^1(1-t^2)^n\,dt\).</p><ol><li>Établir une relation de récurrence entre \(I_n\) et \(I_{n+1}\).</li><li>Montrer que la suite \((I_n)\) est décroissante et minorée. Que peut-on en déduire ?</li><li>Calculer \(I_n\).</li><li>En déduire la somme \(S_n=\displaystyle\sum_{k=0}^n\frac{(-1)^k}{2k+1}\binom nk\) en fonction de n.</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Intégration par parties : <a href="techniques.html#c1">fiche C1</a>.</li><li>Suite décroissante et minorée ⇒ convergente.</li><li>Binôme de Newton : \((1+x)^n=\sum\binom nkx^k\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Pour une récurrence sur une suite d’intégrales, presque toujours : <b>une IPP</b>, puis on fait réapparaître \(I_n\) et \(I_{n+1}\). Ici, avec l’astuce \(t^2=1-(1-t^2)\).</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Question 1 : IPP sur \(I_{n+1}\), avec \(u'=1\) et \(v=(1-t^2)^{n+1}\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Question 3 : \(I_n=\frac{2n}{2n+1}I_{n-1}\), on déroule jusqu’à \(I_0=1\).</div></details><details class="hint"><summary>💡 Indice 3</summary><div>Question 4 : développe \((1-t^2)^n\) avec le binôme, et intègre terme par terme.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><h4>1. Récurrence</h4><ol class="steps"><li>\(u'=1\), \(u=t\) ; \(v=(1-t^2)^{n+1}\), \(v'=-2(n+1)t(1-t^2)^n\).</li>
+<li>\(I_{n+1}=\Big[t(1-t^2)^{n+1}\Big]_0^1+2(n+1)\displaystyle\int _0^1t^2(1-t^2)^n\,dt\). Le crochet vaut \(0-0=0\).</li>
+<li>On écrit \(t^2=1-(1-t^2)\) : \(\displaystyle\int _0^1t^2(1-t^2)^ndt=I_n-I_{n+1}\).</li>
+<li>\(I_{n+1}=2(n+1)(I_n-I_{n+1})\), donc \((2n+3)I_{n+1}=2(n+1)I_n\) : \[I_{n+1}=\frac{2n+2}{2n+3}\,I_n.\]</li></ol><h4>2. Décroissante et minorée</h4><ol class="steps"><li>Pour \(t\in[0\,;1]\), \(0\leqslant1-t^2\leqslant1\).</li>
+<li>Donc \((1-t^2)^n\geqslant0\), et on intègre : \(I_n\geqslant0\). La suite est <b>minorée par 0</b>.</li>
+<li>Et \((1-t^2)^{n+1}=(1-t^2)\times(1-t^2)^n\leqslant(1-t^2)^n\). On intègre : \(I_{n+1}\leqslant I_n\). La suite est <b>décroissante</b>.</li>
+<li>On en déduit que \((I_n)\) <b>converge</b>. (On ne sait pas encore vers quoi : le théorème ne le dit pas.)</li></ol><h4>3. Calcul</h4><ol class="steps"><li>\(I_0=\displaystyle\int _0^11\,dt=1\).</li>
+<li>On déroule : \(I_n=\frac{2n}{2n+1}\times\frac{2n-2}{2n-1}\times\cdots\times\frac23\times I_0=\frac{2\times4\times\cdots\times(2n)}{3\times5\times\cdots\times(2n+1)}\).</li>
+<li><b>En haut :</b> n facteurs pairs, \(2\times4\times\cdots\times2n=2^n\,n!\).</li>
+<li><b>En bas :</b> on multiplie et on divise par les pairs : \(3\times5\times\cdots\times(2n+1)=\frac{(2n+1)!}{2^n\,n!}\).</li>
+<li>\[I_n=\frac{(2^n\,n!)^2}{(2n+1)!}=\frac{4^n(n!)^2}{(2n+1)!}\]</li></ol><h4>4. La somme</h4><ol class="steps"><li>Binôme : \((1-t^2)^n=\displaystyle\sum_{k=0}^n\binom nk(-1)^kt^{2k}\).</li>
+<li>On intègre de 0 à 1, par linéarité (la somme est finie) : \(I_n=\displaystyle\sum_{k=0}^n\binom nk(-1)^k\displaystyle\int _0^1t^{2k}dt=\sum_{k=0}^n\binom nk\frac{(-1)^k}{2k+1}\).</li>
+<li>C’est exactement \(S_n\). Donc \(S_n=I_n=\dfrac{4^n(n!)^2}{(2n+1)!}\).</li></ol><p class="verif">🔎 \(n=1\) : \(I_1=1-\frac13=\frac23\), et \(\frac{4\times1}{3!}=\frac23\) ✔. \(n=2\) : \(1-\frac23+\frac15=\frac8{15}\), et \(\frac{16\times4}{120}=\frac8{15}\) ✔.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>« Décroissante et minorée » donne la convergence, <b>pas</b> la limite.</li><li>Pour la question 1, partir de Iₙ₊₁ donne la relation demandée tout de suite.</li><li>Une somme avec des coefficients binomiaux et des 1/(2k+1) : pense à intégrer un binôme de Newton.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> \(J_n=\displaystyle\int _0^1t^ne^{-t}\,dt\). Trouve une relation entre \(J_{n+1}\) et \(J_n\), et montre que \(J_n\to0\).
+<details><summary>Corrigé</summary><div>IPP (\(v=t^{n+1}\), \(u'=e^{-t}\)) : \(J_{n+1}=-\frac1e+(n+1)J_n\). Pour \(t\in[0\,;1]\) : \(0\leqslant t^ne^{-t}\leqslant t^n\), donc \(0\leqslant J_n\leqslant\frac1{n+1}\to0\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>Encadrer dans l’intégrale, puis intégrer avec a ≤ b.</li><li>\(m(b-a)\leqslant\int f\leqslant M(b-a)\).</li><li>Suite d’intégrales : comparer les fonctions, puis IPP pour la récurrence.</li></ul></div>
+<div class="quiz" id="qd1" data-label="Maths 15 · D1 Inégalités"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="D1 moyenne">Sur \([2\,;5]\), \(1\leqslant f\leqslant4\). Alors \(\displaystyle\int _2^5f\) est entre :<ul><li>1 et 4</li><li>3 et 12</li><li>2 et 20</li><li>5 et 20</li></ul><p class="e">On multiplie par la longueur 5 − 2 = 3.</p></div>
+<div data-a="4" data-part="D1 valeur absolue">Laquelle est toujours vraie (a ≤ b, f continue) ?<ul><li>\(\left|\int f\right|=\int|f|\)</li><li>\(\left|\int f\right|\geqslant\int|f|\)</li><li>\(\int f\geqslant0\Rightarrow f\geqslant0\)</li><li>\(\left|\int f\right|\leqslant\int|f|\)</li></ul><p class="e">Des aires de signes contraires se compensent dans l’intégrale de f, pas dans celle de |f|.</p></div>
+<div data-a="1" data-part="D1 suites">\(I_n=\displaystyle\int _0^1x^n\sqrt{1+x}\,dx\). La suite est :<ul><li>décroissante</li><li>croissante</li><li>constante</li><li>ni l’un ni l’autre</li></ul><p class="e">Sur \([0\,;1]\), \(x^{n+1}\leqslant x^n\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== D2 ===================== -->
+<section class="notion" id="d2"><h2><span class="num">D2</span> Aire et sommes de Riemann</h2><p class="poly">Poly : proposition 20, définition 21, théorème 22, page 9</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>On remplit la surface avec des <b>rectangles</b> de plus en plus fins. La somme de leurs aires tend vers l’intégrale.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Une photo faite de 10 gros pixels est moche. Avec 10 millions de petits pixels, on ne voit plus la différence avec la réalité. Les rectangles sont des pixels.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox"><b>Théorème 22.</b> f continue sur \([a\,;b]\) : \[\frac{b-a}n\sum_{k=0}^{n-1}f\left(a+k\,\frac{b-a}n\right)\xrightarrow[n\to+\infty]{}\displaystyle\int _a^bf(t)\,dt\]</div><div class="defbox"><b>Le cas utile, sur \([0\,;1]\) :</b> \[\frac1n\sum_{k=1}^nf\left(\frac kn\right)\longrightarrow\displaystyle\int _0^1f(t)\,dt\]</div><div class="trad"><div>\(\frac{b-a}n\)</div><div>la largeur d’un rectangle</div><div>\(f\left(a+k\frac{b-a}n\right)\)</div><div>sa hauteur</div><div>k de 0 à n−1, ou de 1 à n</div><div>hauteur prise à gauche ou à droite : la limite est la même</div></div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Limite de \(u_n=\displaystyle\sum_{k=1}^n\frac1{n+k}\).</p><ol class="steps"><li><b>Je sors \(\frac1n\) :</b> \(\frac1{n+k}=\frac1n\times\frac1{1+\frac kn}\).</li>
+<li><b>Je reconnais \(f\left(\frac kn\right)\)</b> avec \(f(x)=\frac1{1+x}\), continue sur \([0\,;1]\).</li>
+<li>\(u_n=\frac1n\sum_{k=1}^nf\left(\frac kn\right)\to\displaystyle\int _0^1\frac{dx}{1+x}=\ln2\).</li></ol></div>
+<div class="act" data-widget="riemann"><h3>🎯 Activité : des rectangles de plus en plus fins</h3><p class="consigne">Augmente n et regarde l’écart. Compare les hauteurs prises à gauche et à droite.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Il faut <b>\(\frac1n\) devant</b> et <b>uniquement \(\frac kn\) dedans</b>. S’il reste un n ou un k tout seul, ce n’est pas fini.</li><li>Écris que f est continue sur [0 ; 1] : c’est l’hypothèse du théorème.</li><li>Pour un produit, prends d’abord le ln : il devient une somme.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Limite de \(\frac1n\displaystyle\sum_{k=1}^n\left(\frac kn\right)^2\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(f(x)=x^2\).</div></details><details><summary>Corrigé</summary><div>\(\displaystyle\int _0^1x^2dx=\frac13\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Limite de \(\displaystyle\sum_{k=1}^n\frac n{n^2+k^2}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Factorise \(n^2\) en bas.</div></details><details><summary>Corrigé</summary><div>\(\frac n{n^2+k^2}=\frac1n\times\frac1{1+(k/n)^2}\) : limite \(\displaystyle\int _0^1\frac{dx}{1+x^2}=\frac\pi4\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Limite de \(P_n=\displaystyle\prod_{k=1}^n\left(1+\frac kn\right)^{1/n}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Prends le ln.</div></details><details><summary>Corrigé</summary><div>\(\ln P_n=\frac1n\sum\ln\left(1+\frac kn\right)\to\displaystyle\int _0^1\ln(1+x)dx=2\ln2-1\). Donc \(P_n\to e^{2\ln2-1}=\frac4e\).</div></details></div>
+</div>
+<div class="card"><p>Le TD 15 n’a pas d’exercice sur les sommes de Riemann, et le scan du poly s’arrête à la page 9 (il est numéroté « sur 10 »). S’il y a une page 10, vérifie qu’il n’y manque pas un exemple.</p></div><div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\(\frac1n\sum f\left(\frac kn\right)\to\int_0^1f\).</li><li>Méthode : sortir \(\frac1n\), ne garder que \(\frac kn\), dire « f continue ».</li><li>f positive : l’intégrale est l’aire sous la courbe.</li></ul></div>
+<div class="quiz" id="qd2" data-label="Maths 15 · D2 Riemann"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="D2 Riemann">\(\frac1n\displaystyle\sum_{k=1}^ne^{k/n}\) tend vers :<ul><li>e</li><li>1</li><li>\(e-1\)</li><li>+∞</li></ul><p class="e">\(\int_0^1e^xdx\).</p></div>
+<div data-a="1" data-part="D2 Riemann">Pour \(\displaystyle\sum_{k=1}^n\frac k{n^2}\), la fonction est :<ul><li>\(f(x)=x\)</li><li>\(f(x)=\frac1{x^2}\)</li><li>\(f(x)=x^2\)</li><li>\(f(x)=\frac1x\)</li></ul><p class="e">\(\frac k{n^2}=\frac1n\times\frac kn\). Limite \(\frac12\).</p></div>
+</div></div>
+</section>
+<div class="next"><a href="techniques.html">← C · Techniques</a><a href="essentiel.html">L’essentiel →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 15 · Intégration sur un segment ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>

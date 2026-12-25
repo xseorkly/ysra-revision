@@ -1,0 +1,160 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A · Primitives — Maths 15</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app15.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<style>:root{--c:var(--cA)}</style>
+</head><body>
+<header class="top"><div class="k">Partie A</div><h1>Primitives</h1><p>Dériver à l’envers : le tableau à connaître, les formes à reconnaître, et les fractions à couper en morceaux. Le TD y pose trois exercices directs, et le CC2 de rattrapage 2025-2026 aussi.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="../chapitre-8/">Chapitre 8</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="primitives.html" aria-current="page">A · Primitives</a><a href="integrale.html">B · Intégrale</a><a href="techniques.html">C · Techniques</a><a href="inegalites-riemann.html">D · Inégalités, Riemann</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="toc"><h2>Dans cette partie (poly : § 15.1, pages 1 à 3)</h2><ol><li><a href="#a1">Qu’est-ce qu’une primitive ?</a></li><li><a href="#a2">Primitives à savoir et formes à reconnaître</a></li><li><a href="#a3">Couper une fraction en morceaux</a></li></ol></div>
+
+<!-- ===================== A1 ===================== -->
+<section class="notion" id="a1"><h2><span class="num">A1</span> Qu’est-ce qu’une primitive ?</h2><p class="poly">Poly : définition 1, proposition 2, théorème 3, pages 1 et 2</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Primitiver, c’est <b>dériver à l’envers</b> : on te donne f, tu cherches une fonction F dont la dérivée est f.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Le compteur d’une voiture affiche la vitesse à chaque instant. Avec la vitesse, tu peux retrouver la <b>distance parcourue</b> : c’est la primitive. Mais il manque une information : d’où es-tu parti ? Deux voitures qui roulent toujours à la même vitesse, l’une partie du km 0 et l’autre du km 10, restent toujours à 10 km l’une de l’autre. C’est la fameuse <b>constante</b>.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox"><b>Définition 1.</b> F est une primitive de f sur l’intervalle I si F est dérivable sur I et si \[\forall x\in I,\quad F'(x)=f(x).\]</div><div class="trad"><div>\(\{F+c\,,\ c\in\mathbb R\}\)</div><div>proposition 2 : dès que tu as <b>une</b> primitive F, tu les as toutes. Tu ajoutes une constante, et il n’y en a pas d’autre</div><div>\(F(x_0)=0\)</div><div>si on impose la valeur en un point, il ne reste qu’<b>une seule</b> primitive</div><div>f continue sur I \(\Rightarrow\) f admet une primitive</div><div>théorème 3, le théorème <b>fondamental</b> : pour justifier qu’une primitive existe, il suffit de dire « f est continue sur I »</div></div><p><b>Pourquoi il n’y a que la constante ?</b> Si F et G sont deux primitives de f, alors \((G-F)'=f-f=0\) sur un intervalle. Une fonction de dérivée nulle sur un <b>intervalle</b> est constante, donc \(G=F+c\).</p></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Trouver la primitive F de \(f(x)=2x+1\) qui vaut 5 en \(x=1\).</p><ol class="steps"><li>Une primitive : \(x^2+x\), car sa dérivée est \(2x+1\).</li>
+<li>Toutes les primitives : \(F(x)=x^2+x+c\).</li>
+<li>On impose \(F(1)=5\) : \(1+1+c=5\), donc \(c=3\).</li>
+<li>\(F(x)=x^2+x+3\).</li></ol></div>
+<div class="act" data-widget="famille"><h3>🎯 Activité : toutes les primitives ont la même pente</h3><p class="consigne">Change k : la courbe monte ou descend d’un bloc, sans se déformer. Les petites tangentes rouges restent parallèles.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Une primitive, <b>des</b> primitives : n’oublie pas « + c » quand on te demande <b>les</b> primitives.</li><li>Le mot <b>intervalle</b> est important. Sur \(\mathbb R^*\), qui est en deux morceaux, la constante peut être différente à gauche et à droite de 0.</li><li>Pour vérifier une primitive, <b>dérive-la</b>. C’est rapide, et c’est toujours possible : fais-le à chaque fois.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Vérifie que \(F(x)=x\ln x-x\) est une primitive de ln sur \(]0\,;+\infty[\).
+<details class="hint"><summary>💡 Un indice</summary><div>Dérive F : il y a un produit.</div></details><details><summary>Corrigé</summary><div>\(F'(x)=1\times\ln x+x\times\frac1x-1=\ln x+1-1=\ln x\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Trouve la primitive de \(\cos x\) qui s’annule en \(\frac\pi2\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(F(x)=\sin x+c\).</div></details><details><summary>Corrigé</summary><div>\(\sin\frac\pi2+c=0\iff c=-1\) : \(F(x)=\sin x-1\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Trouve a et b pour que \(F(x)=(ax+b)e^x\) soit une primitive de \(xe^x\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(F'(x)=(ax+a+b)e^x\).</div></details><details><summary>Corrigé</summary><div>Il faut \(ax+a+b=x\) pour tout x : \(a=1\) et \(a+b=0\), donc \(b=-1\). \(F(x)=(x-1)e^x\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex15-2"><div class="pxhead"><span class="pxnum">Exercice 15.2</span> du prof · vérifier une primitive</div>
+<div class="enonce"><p>On considère la fonction F définie sur \(\mathbb R\) par \(F(x)=\ln\left(x+\sqrt{1+x^2}\right)\). Montrer que F est une primitive de \(x\mapsto\frac1{\sqrt{1+x^2}}\) sur \(\mathbb R\).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Dérivée de \(\ln u\) : \(\frac{u'}u\), avec \(u>0\).</li><li>Dérivée de \(\sqrt v\) : \(\frac{v'}{2\sqrt v}\).</li><li>Montrer que F est une primitive de f, c’est montrer que F est dérivable et que F′ = f.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On ne cherche rien : on <b>dérive F</b> et on simplifie. Avant, il faut vérifier que le ln a le droit d’exister.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(\sqrt{1+x^2}>\sqrt{x^2}=|x|\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Mets \(1+\frac x{\sqrt{1+x^2}}\) au même dénominateur : tu vas voir apparaître u.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><div class="coquille"><b>Énoncé du TD :</b> il annonce « la fonction F » puis écrit « f(x) = … ». C’est la même fonction : lire F(x).</div><ol class="steps"><li><b>F est bien définie.</b> Posons \(u(x)=x+\sqrt{1+x^2}\). Comme \(\sqrt{1+x^2}>\sqrt{x^2}=|x|\geqslant-x\), on a \(u(x)>0\) pour tout réel x.</li>
+<li><b>F est dérivable</b> sur \(\mathbb R\) comme composée : \(1+x^2>0\), donc la racine est dérivable, et \(u>0\), donc ln u l’est aussi.</li>
+<li>\(u'(x)=1+\frac{2x}{2\sqrt{1+x^2}}=1+\frac x{\sqrt{1+x^2}}=\frac{\sqrt{1+x^2}+x}{\sqrt{1+x^2}}=\frac{u(x)}{\sqrt{1+x^2}}\).</li>
+<li>\(F'(x)=\frac{u'(x)}{u(x)}=\frac1{\sqrt{1+x^2}}\). F est donc une primitive de cette fonction sur \(\mathbb R\). ∎</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Le même calcul a déjà servi au <a href="../chapitre-8/reciproques.html#ex08-8">08.8</a> : dans u′, on retrouve u et tout se simplifie.</li><li>Ne pas oublier le domaine : u > 0 se démontre, ça ne se suppose pas.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Montre que \(G(x)=\ln\left(x+\sqrt{x^2-1}\right)\) est une primitive de \(\frac1{\sqrt{x^2-1}}\) sur \(]1\,;+\infty[\).
+<details><summary>Corrigé</summary><div>Pour \(x>1\), \(u=x+\sqrt{x^2-1}>0\) et \(x^2-1>0\). \(u'=1+\frac x{\sqrt{x^2-1}}=\frac u{\sqrt{x^2-1}}\), donc \(G'=\frac{u'}u=\frac1{\sqrt{x^2-1}}\).</div></details></div>
+</div>
+<div class="profex" id="ex15-3"><div class="pxhead"><span class="pxnum">Exercice 15.3</span> du prof · deviner la forme de la primitive</div>
+<div class="enonce"><p>On considère \(f(x)=e^x\cos(x)\), \(x\in\mathbb R\). Déterminer deux réels a et b tels que \(F(x)=e^x(a\cos(x)+b\sin(x))\) soit une primitive de f.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Dérivée d’un produit.</li><li>\(\cos'=-\sin\) et \(\sin'=\cos\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>L’énoncé donne la <b>forme</b> de la réponse. On dérive, puis on choisit a et b pour tomber sur f.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Factorise \(F'(x)\) par \(e^x\), et regroupe les cos d’un côté, les sin de l’autre.</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Il suffit d’avoir \(a+b=1\) et \(b-a=0\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>\(F'(x)=e^x(a\cos x+b\sin x)+e^x(-a\sin x+b\cos x)\).</li>
+<li>On regroupe : \(F'(x)=e^x\big[(a+b)\cos x+(b-a)\sin x\big]\).</li>
+<li>Pour que ce soit \(e^x\cos x\), il suffit que \(\begin{cases}a+b=1\\b-a=0\end{cases}\), donc \(a=b=\frac12\).</li>
+<li><b>Conclusion :</b> \(F(x)=\frac12e^x(\cos x+\sin x)\).</li></ol><p class="verif">🔎 \(F'(x)=\frac12e^x(\cos x+\sin x-\sin x+\cos x)=e^x\cos x\) ✔.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Quand on te donne la forme, dériver suffit : aucune technique d’intégration.</li><li>Le 15.9 redemande la même primitive, mais cette fois par parties : <a href="techniques.html#ex15-9">voir la fiche C1</a>.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Trouve a et b pour que \(e^x(a\cos x+b\sin x)\) soit une primitive de \(e^x\sin x\).
+<details><summary>Corrigé</summary><div>Il faut \(a+b=0\) et \(b-a=1\) : \(b=\frac12\), \(a=-\frac12\). \(F(x)=\frac12e^x(\sin x-\cos x)\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>F primitive de f sur I : F dérivable et \(F'=f\).</li><li>Toutes les primitives sur un intervalle : F + c.</li><li>f continue ⇒ f a des primitives.</li></ul></div>
+<div class="quiz" id="qa1" data-label="Maths 15 · A1 Définition"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="A1 définition">\(F(x)=x^3\) est une primitive de :<ul><li>\(\frac{x^4}4\)</li><li>\(3x^2\)</li><li>\(x^2\)</li><li>\(3x^3\)</li></ul><p class="e">\(F'(x)=3x^2\). \(\frac{x^4}4\) est une primitive <b>de</b> F : c’est l’autre sens.</p></div>
+<div data-a="4" data-part="A1 constante">F et G sont deux primitives de f sur un intervalle. Alors :<ul><li>F = G</li><li>F + G est constante</li><li>F/G est constante</li><li>F − G est constante</li></ul><p class="e">(F − G)′ = f − f = 0 sur un intervalle.</p></div>
+<div data-a="1" data-part="A1 existence">Pour justifier que f admet des primitives sur I, on dit :<ul><li>f est continue sur I</li><li>f est positive sur I</li><li>f est croissante sur I</li><li>f est majorée sur I</li></ul><p class="e">Théorème 3, le théorème fondamental.</p></div>
+</div></div>
+</section>
+
+<!-- ===================== A2 ===================== -->
+<section class="notion" id="a2"><h2><span class="num">A2</span> Primitives à savoir et formes à reconnaître</h2><p class="poly">Poly : tableau page 3</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Le tableau du poly se lit <b>à l’envers</b> de celui des dérivées. Et une fonction compliquée cache souvent un \(u'\) à côté d’un u : c’est ce qu’il faut <b>repérer</b>.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Tu trouves un gant sur une table. Tu cherches tout de suite l’autre main. Quand tu vois u quelque part, cherche si sa dérivée \(u'\) est à côté : si la paire est complète, la primitive est immédiate.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><p><b>1. Le tableau, à savoir par cœur</b></p><div class="scroll"><table><tr><th>f(x)</th><th>F(x)</th><th>Sur</th></tr><tr><td>\(x^n\) (\(n\neq-1\))</td><td>\(\frac{x^{n+1}}{n+1}\)</td><td>\(\mathbb R\) si \(n\geqslant0\), un intervalle sans 0 si \(n\lt-1\)</td></tr><tr><td>\(\frac1x\)</td><td>\(\ln|x|\)</td><td>\(]{-\infty}\,;0[\) ou \(]0\,;+\infty[\)</td></tr><tr><td>\(\frac1{x^2}\)</td><td>\(-\frac1x\)</td><td>\(]{-\infty}\,;0[\) ou \(]0\,;+\infty[\)</td></tr><tr><td>\(\frac1{2\sqrt x}\)</td><td>\(\sqrt x\)</td><td>\(]0\,;+\infty[\)</td></tr><tr><td>\(\ln x\)</td><td>\(x\ln x-x\)</td><td>\(]0\,;+\infty[\)</td></tr><tr><td>\(e^{ax}\) (\(a\neq0\))</td><td>\(\frac1ae^{ax}\)</td><td>ℝ</td></tr><tr><td>\(\sin x\)</td><td>\(-\cos x\)</td><td>ℝ</td></tr><tr><td>\(\cos x\)</td><td>\(\sin x\)</td><td>ℝ</td></tr><tr><td>\(1+\tan^2x=\frac1{\cos^2x}\)</td><td>\(\tan x\)</td><td>\(]{-\frac\pi2}\,;\frac\pi2[\)</td></tr><tr><td>\(\frac1{1+x^2}\)</td><td>\(\text{Arctan}\,x\)</td><td>ℝ</td></tr><tr><td>\(\frac1{\sqrt{1-x^2}}\)</td><td>\(\text{Arcsin}\,x\)</td><td>\(]{-1}\,;1[\)</td></tr></table></div><p><b>2. Les formes à reconnaître</b></p><div class="scroll"><table><tr><th>Si tu vois</th><th>La primitive est</th><th>Exemple</th></tr><tr><td>\(u'u^n\) (\(n\neq-1\))</td><td>\(\frac{u^{n+1}}{n+1}\)</td><td>\(\cos x\sin^2x\to\frac{\sin^3x}3\)</td></tr><tr><td>\(\frac{u'}u\)</td><td>\(\ln|u|\)</td><td>\(\frac{2x}{x^2+1}\to\ln(x^2+1)\)</td></tr><tr><td>\(u'e^u\)</td><td>\(e^u\)</td><td>\(2xe^{x^2}\to e^{x^2}\)</td></tr><tr><td>\(\frac{u'}{2\sqrt u}\)</td><td>\(\sqrt u\)</td><td>\(\frac x{\sqrt{x^2+1}}\to\sqrt{x^2+1}\)</td></tr><tr><td>\(\frac{u'}{1+u^2}\)</td><td>\(\text{Arctan}\,u\)</td><td>\(\frac{e^x}{1+e^{2x}}\to\text{Arctan}(e^x)\)</td></tr><tr><td>\(f(ax+b)\)</td><td>\(\frac1aF(ax+b)\)</td><td>\(\cos(2x)\to\frac12\sin(2x)\)</td></tr></table></div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Donner une primitive de \(f(x)=\dfrac x{x^2+3}\) sur \(\mathbb R\).</p><ol class="steps"><li>Je repère \(u=x^2+3\). Sa dérivée est \(u'=2x\).</li>
+<li>J’ai x, il me faut \(2x\). J’écris \(\frac x{x^2+3}=\frac12\times\frac{2x}{x^2+3}=\frac12\times\frac{u'}u\).</li>
+<li>\(F(x)=\frac12\ln(x^2+3)\). Pas besoin de valeur absolue : \(x^2+3>0\).</li>
+<li>Je dérive pour vérifier : \(\frac12\times\frac{2x}{x^2+3}=\frac x{x^2+3}\) ✔.</li></ol></div>
+<div class="act" data-widget="prims"><h3>🎯 Activité : 12 primitives à la chaîne</h3><p class="consigne">Choisis la bonne primitive. En cas de doute, dérive les réponses proposées.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>On peut corriger une <b>constante</b> qui manque (le 2 de \(2x\)), jamais un x. \(e^{x^2}\) tout seul n’a pas de primitive avec les fonctions usuelles.</li><li>\(\frac1x\) donne \(\ln|x|\), avec la <b>valeur absolue</b> si x peut être négatif.</li><li>\(\frac1{x^2}\) n’est pas de la forme \(\frac{u'}u\) : \(u=x^2\) aurait pour dérivée \(2x\). C’est une puissance : \(x^{-2}\to-\frac1x\).</li><li>Les signes de sin et cos : dériver sin donne +cos, mais <b>primitiver</b> sin donne −cos.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Primitives de \(x^3-4x+2\) et de \(e^{5x}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Terme par terme.</div></details><details><summary>Corrigé</summary><div>\(\frac{x^4}4-2x^2+2x+c\) et \(\frac15e^{5x}+c\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Une primitive de \(\frac{(\ln x)^3}x\) sur \(]0\,;+\infty[\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(u=\ln x\).</div></details><details><summary>Corrigé</summary><div>Forme \(u'u^3\) : \(\frac{(\ln x)^4}4\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Une primitive de \(\frac1{4+x^2}\) sur \(\mathbb R\).
+<details class="hint"><summary>💡 Un indice</summary><div>Factorise par 4 : \(4+x^2=4\left(1+\left(\frac x2\right)^2\right)\).</div></details><details><summary>Corrigé</summary><div>\(\frac14\times\frac1{1+(x/2)^2}=\frac12\times\frac{1/2}{1+(x/2)^2}\) : forme \(\frac{u'}{1+u^2}\) avec \(u=\frac x2\). Primitive : \(\frac12\text{Arctan}\frac x2\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex15-1"><div class="pxhead"><span class="pxnum">Exercice 15.1</span> du prof · deux primitives directes</div>
+<div class="enonce"><ol><li>Déterminer une primitive de \(x\mapsto e^{-3x+5}\) sur \(\mathbb R\).</li><li>Déterminer une primitive de tan sur \(\left]{-\frac\pi2}\,;\frac\pi2\right[\), et sur \(\left]\frac\pi2\,;\frac{3\pi}2\right[\).</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Forme \(u'e^u\), avec une constante à corriger.</li><li>\(\tan x=\frac{\sin x}{\cos x}\) et \(\cos'=-\sin\) : forme \(\frac{u'}u\).</li><li>Signe de cos selon l’intervalle.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On cherche le couple \((u,u')\). Pour tan, il faut penser à l’écrire \(\frac{\sin}{\cos}\).</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(u=-3x+5\), donc \(u'=-3\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>\(\tan x=-\frac{(\cos x)'}{\cos x}\). Attention au signe de cos sur le second intervalle.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><h4>1.</h4><ol class="steps"><li>\(u=-3x+5\), \(u'=-3\) : \(e^{-3x+5}=-\frac13\times(-3)e^{-3x+5}=-\frac13u'e^u\).</li>
+<li>Une primitive : \(F(x)=-\frac13e^{-3x+5}\).</li></ol><h4>2.</h4><ol class="steps"><li>\(u=\cos\), \(u'=-\sin\) : \(\tan x=\frac{\sin x}{\cos x}=-\frac{u'}u\). Une primitive est \(-\ln|\cos x|\).</li>
+<li>Sur \(\left]{-\frac\pi2}\,;\frac\pi2\right[\), \(\cos x>0\) : \(F(x)=-\ln(\cos x)\).</li>
+<li>Sur \(\left]\frac\pi2\,;\frac{3\pi}2\right[\), \(\cos x\lt0\), donc \(|\cos x|=-\cos x\) : \(F(x)=-\ln(-\cos x)\).</li></ol><p class="verif">🔎 Second cas : \(\big(-\ln(-\cos x)\big)'=-\frac{\sin x}{-\cos x}=\tan x\) ✔.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>La question 2 pose deux fois la même question pour te faire penser à la <b>valeur absolue</b>.</li><li>tan n’est pas définie en π/2 : on travaille sur un intervalle à la fois.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Donne une primitive de \(\frac{\cos x}{\sin x}\) sur \(]0\,;\pi[\), puis sur \(]\pi\,;2\pi[\).
+<details><summary>Corrigé</summary><div>Forme \(\frac{u'}u\) avec \(u=\sin\) : \(\ln|\sin x|\). Sur \(]0\,;\pi[\) : \(\ln(\sin x)\). Sur \(]\pi\,;2\pi[\) : \(\ln(-\sin x)\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>Réflexe : repérer u, chercher \(u'\) à côté, corriger la constante.</li><li>\(u'u^n\), \(\frac{u'}u\), \(u'e^u\), \(\frac{u'}{2\sqrt u}\), \(\frac{u'}{1+u^2}\).</li><li>Vérifier en dérivant.</li></ul></div>
+<div class="quiz" id="qa2" data-label="Maths 15 · A2 Primitives usuelles"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="A2 usuelles">Une primitive de \(\sin x\) est :<ul><li>\(\cos x\)</li><li>\(-\sin x\)</li><li>\(-\cos x\)</li><li>\(\frac{\sin^2x}2\)</li></ul><p class="e">\((-\cos x)'=\sin x\).</p></div>
+<div data-a="1" data-part="A2 formes">Une primitive de \(\frac{e^x}{1+e^x}\) est :<ul><li>\(\ln(1+e^x)\)</li><li>\(\text{Arctan}(e^x)\)</li><li>\(\frac{e^x}{x+e^x}\)</li><li>\(-\frac1{(1+e^x)^2}\)</li></ul><p class="e">Forme \(\frac{u'}u\) avec \(u=1+e^x\).</p></div>
+<div data-a="2" data-part="A2 formes">Une primitive de \(xe^{-x^2}\) est :<ul><li>\(e^{-x^2}\)</li><li>\(-\frac12e^{-x^2}\)</li><li>\(-2e^{-x^2}\)</li><li>\(\frac{x^2}2e^{-x^2}\)</li></ul><p class="e">\(u=-x^2\), \(u'=-2x\) : il faut multiplier par \(-\frac12\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== A3 ===================== -->
+<section class="notion" id="a3"><h2><span class="num">A3</span> Couper une fraction en morceaux</h2><p class="poly">Pas dans le poly, mais dans le TD (15.4) et au CC2</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>\(\frac1{(x-1)(x+2)}\) ne se primitive pas d’un coup. On l’écrit comme une <b>somme de fractions simples</b> \(\frac a{x-1}+\frac b{x+2}\), et chaque morceau donne un ln.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Un meuble ne passe pas par la porte. Tu le démontes, tu passes chaque planche, et tu remontes de l’autre côté. Ici, on démonte la fraction, on primitive chaque morceau, on additionne.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><p>L’énoncé donne presque toujours la forme : « déterminer a et b tels que… ». Il y a deux façons de les trouver.</p><div class="trad"><div>Méthode 1 : identifier</div><div>on remet au même dénominateur, on développe, et on dit que les deux numérateurs ont les <b>mêmes coefficients</b></div><div>Méthode 2 : multiplier et remplacer</div><div>on multiplie tout par \((x-1)\), on simplifie, puis on prend \(x=1\) : un seul coefficient survit</div></div><p>Ensuite : \(\frac a{x-x_0}\) se primitive en \(a\ln|x-x_0|\).</p></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Primitives de \(f(x)=\dfrac1{(x-1)(x+2)}\) sur \(]1\,;+\infty[\).</p><ol class="steps"><li>On cherche \(\frac1{(x-1)(x+2)}=\frac a{x-1}+\frac b{x+2}\).</li>
+<li>Pour a : on multiplie par \(x-1\) : \(\frac1{x+2}=a+\frac{b(x-1)}{x+2}\). Avec \(x=1\) : \(a=\frac13\).</li>
+<li>Pour b : on multiplie par \(x+2\) : \(\frac1{x-1}=\frac{a(x+2)}{x-1}+b\). Avec \(x=-2\) : \(b=-\frac13\).</li>
+<li>Sur \(]1\,;+\infty[\), \(x-1>0\) et \(x+2>0\) : \(F(x)=\frac13\ln(x-1)-\frac13\ln(x+2)+c=\frac13\ln\frac{x-1}{x+2}+c\).</li></ol></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>\(\int\frac1{1-x}\) donne \(-\ln|1-x|\) : il y a un signe − caché, car \((1-x)'=-1\).</li><li>Regarde l’intervalle avant d’enlever les valeurs absolues.</li><li>Si le degré du haut est au moins celui du bas, on fait d’abord apparaître un morceau entier : \(\frac{x}{x+1}=1-\frac1{x+1}\).</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Primitives de \(\frac x{x+1}\) sur \(]{-1}\,;+\infty[\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(x=(x+1)-1\).</div></details><details><summary>Corrigé</summary><div>\(\frac x{x+1}=1-\frac1{x+1}\), donc \(x-\ln(x+1)+c\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Trouve a et b tels que \(\frac1{x(x+1)}=\frac ax+\frac b{x+1}\), puis une primitive sur \(]0\,;+\infty[\).
+<details class="hint"><summary>💡 Un indice</summary><div>Même dénominateur : \(a(x+1)+bx=1\).</div></details><details><summary>Corrigé</summary><div>\(a+b=0\) et \(a=1\), donc \(b=-1\). Primitive : \(\ln x-\ln(x+1)=\ln\frac x{x+1}\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Une primitive de \(\frac{2x+3}{x^2+1}\) sur \(\mathbb R\).
+<details class="hint"><summary>💡 Un indice</summary><div>Sépare en deux fractions : \(\frac{2x}{x^2+1}+\frac3{x^2+1}\).</div></details><details><summary>Corrigé</summary><div>\(\ln(x^2+1)+3\text{Arctan}\,x\). Ici \(x^2+1\) ne se factorise pas : on ne cherche pas de a et b.</div></details></div>
+</div>
+<h3 class="pxsec">📝 Les exercices du prof sur cette notion</h3>
+<div class="profex" id="ex15-5"><div class="pxhead"><span class="pxnum">Exercice 15.5</span> du prof · une primitive avec une condition</div>
+<div class="enonce"><p>Déterminer la primitive de \(f:x\mapsto\dfrac1{2(x-1)}\) sur \(]1\,;+\infty[\) qui s’annule en 3.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Primitive de \(\frac1{x-1}\) : \(\ln|x-1|\).</li><li>Une condition en un point fixe la constante.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On donne d’abord toutes les primitives, puis on choisit la constante.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Sur \(]1\,;+\infty[\), \(x-1>0\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>\(F(3)=\frac12\ln2+c\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>f est continue sur \(]1\,;+\infty[\) et \(x-1>0\) : ses primitives sont \(F(x)=\frac12\ln(x-1)+c\).</li>
+<li>\(F(3)=0\iff\frac12\ln2+c=0\iff c=-\frac12\ln2\).</li>
+<li><b>Conclusion :</b> \(F(x)=\frac12\ln(x-1)-\frac12\ln2=\frac12\ln\left(\frac{x-1}2\right)\).</li></ol><p class="verif">🔎 \(F(3)=\frac12\ln1=0\) ✔.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Le facteur ½ reste devant : ce n’est pas ln(2(x − 1)) sans ½.</li><li>« Primitive qui s’annule en 3 » s’écrit aussi avec une intégrale de 3 à x : c’est la <a href="integrale.html#b3">fiche B3</a>.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Trouve la primitive de \(\frac3{x+1}\) sur \(]{-1}\,;+\infty[\) qui vaut 2 en 0.
+<details><summary>Corrigé</summary><div>\(F(x)=3\ln(x+1)+c\), \(F(0)=c=2\) : \(F(x)=3\ln(x+1)+2\).</div></details></div>
+</div>
+<h3 class="pxsec">🎓 Tombé au CC2</h3><p>Sujet complet et corrigé : <a href="../annales/">Annales CC2</a>.</p>
+<div class="profex" id="excc2-25-5"><div class="pxhead"><span class="pxnum">CC2 rattrapage 2025-2026, exercice 5</span> Décomposition en éléments simples</div>
+<div class="enonce"><ol><li>Montrer qu’il existe un unique triplet \((a,b,c)\in\mathbb R^3\) tel que \[\forall x\in\mathbb R\setminus\{-2,0,1\},\quad\frac{x^2}{(x-1)x(x+2)}=\frac a{x-1}+\frac bx+\frac c{x+2}.\]</li><li>Résoudre le système associé et déterminer a, b et c.</li><li>En déduire une primitive de \(x\mapsto\frac{x^2}{(x-1)x(x+2)}\) sur \(]1\,;+\infty[\).</li></ol></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Deux polynômes égaux pour une infinité de valeurs de x ont les mêmes coefficients.</li><li>Une primitive de \(\frac1{x-a}\) est \(\ln|x-a|\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Même dénominateur, on développe, on identifie les coefficients, puis on primitive chaque morceau avec ln.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Après réduction, les deux numérateurs sont des polynômes égaux : compare les coefficients de x², de x et la constante.</div></details><details class="hint"><summary>💡 Indice 2</summary><div>La constante donne b tout de suite.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>1.</b> On met tout au même dénominateur : l’égalité équivaut à \(x^2=a\,x(x+2)+b(x-1)(x+2)+c\,x(x-1)\) pour tout x de l’ensemble.</li>
+<li>On développe : \(x^2=(a+b+c)x^2+(2a+b-c)x-2b\). On identifie les coefficients : \[\begin{cases}a+b+c=1\\2a+b-c=0\\-2b=0\end{cases}\]</li>
+<li><b>2.</b> \(b=0\), puis \(c=2a\) et \(a+2a=1\) : \(a=\frac13,\ b=0,\ c=\frac23\). Le système a une seule solution : le triplet existe et il est unique.</li>
+<li><b>3.</b> Sur \(]1\,;+\infty[\), \(x-1>0\) et \(x+2>0\) : une primitive est \(x\mapsto\frac13\ln(x-1)+\frac23\ln(x+2)\).</li></ol><p class="verif">🔎 \(b=0\) n’a rien d’étonnant : \(\frac{x^2}{(x-1)x(x+2)}\) se simplifie en \(\frac x{(x-1)(x+2)}\).</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Une fraction compliquée devient une somme de morceaux en 1/(x − a), qui se primitivent en ln.</li><li>Sur ]1 ; +∞[, x − 1 et x + 2 sont positifs : pas besoin de valeur absolue.</li></ul></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\(\frac{\dots}{(x-\alpha)(x-\beta)}=\frac a{x-\alpha}+\frac b{x-\beta}\), puis des ln.</li><li>Pour trouver a : multiplier par (x − α), puis prendre x = α.</li></ul></div>
+<div class="quiz" id="qa3" data-label="Maths 15 · A3 Fractions"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="A3 fractions">\(\frac1{x(x-1)}=\frac ax+\frac b{x-1}\) avec :<ul><li>\(a=1,\ b=-1\)</li><li>\(a=-1,\ b=1\)</li><li>\(a=b=1\)</li><li>\(a=b=\frac12\)</li></ul><p class="e">On multiplie par x et on prend 0 : \(a=\frac1{-1}=-1\). Par \(x-1\) et on prend 1 : \(b=1\).</p></div>
+<div data-a="4" data-part="A3 fractions">Une primitive de \(\frac1{1-x}\) sur \(]{-\infty}\,;1[\) est :<ul><li>\(\ln(1-x)\)</li><li>\(\ln(x-1)\)</li><li>\(\frac1{(1-x)^2}\)</li><li>\(-\ln(1-x)\)</li></ul><p class="e">\(u=1-x\), \(u'=-1\) : il faut compenser le signe.</p></div>
+</div></div>
+</section>
+<div class="next"><a href="synthese.html">← Le chapitre expliqué simplement</a><a href="integrale.html">B · Intégrale →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 15 · Intégration sur un segment ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>
