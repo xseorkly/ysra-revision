@@ -4,6 +4,7 @@ import sys, io, json, types, copy
 sys.path.insert(0, sys.argv[1] if len(sys.argv) > 1 else '.')
 from exos_data import EXOS
 from blanc_data import BLANC, copie_initiale
+from seance_data import SEANCE
 
 # ------------------------------------------------------------------ traceur
 def tracer(code, filename, appel=None, prelude=None):
@@ -205,9 +206,20 @@ for e in BLANC:
     for t in e['tests']:
         assert e['fn'] in t[0]
 
+# partie « S'entraîner » (feuille des séances du 1er et du 15 décembre)
+nb_seance = 0
+for page in SEANCE:
+    for q in page['qcm']:
+        assert 0 <= q['ok'] < len(q['options'])
+    for e in page['exos']:
+        verifier(e['solution'], e['tests'], e.get('prelude'))
+        assert echoue_squelette(e['squelette'], e['tests']) > 0, e['titre']
+        nb_seance += 1
+
 js = "/* Fichier généré par build.py : ne pas modifier à la main. */\n"
 js += "window.EXOS = " + json.dumps(exos, ensure_ascii=False) + ";\n"
 js += "window.BLANC = " + json.dumps({'exos': BLANC, 'copie': copie_initiale()}, ensure_ascii=False) + ";\n"
+js += "window.SEANCE = " + json.dumps(SEANCE, ensure_ascii=False) + ";\n"
 js += "window.TRACES = " + json.dumps(traces, ensure_ascii=False) + ";\n"
 open(sys.argv[2] if len(sys.argv) > 2 else 'data.js', 'w', encoding='utf-8').write(js)
-print('OK', len(exos), 'exercices,', sum(len(e['entrainements']) for e in exos), 'entraînements,', len(traces), 'traces')
+print('OK', len(exos), 'exercices,', sum(len(e['entrainements']) for e in exos), 'entraînements,', len(traces), 'traces,', nb_seance, 'exercices séance 14')

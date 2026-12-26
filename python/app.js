@@ -109,6 +109,41 @@ function construireExos() {
   ici.remove();
 }
 
+/* ------------------------------------------------------------ partie « S'entraîner » (séance 14) */
+function seanceHTML(pg, num, total) {
+  let h = '<div class="eyebrow">S\'entraîner · Séances du 1er et du 15 décembre · Partie ' + num + " sur " + total + "</div><h1>" + pg.titre + "</h1>";
+  h += '<p class="lead">' + pg.intro + "</p>";
+  if (pg.exos.length) h += '<div class="badges"><span class="badge">' + pg.exos.length + " exercice(s)</span><span class=\"badge fait\" data-fait=\"" + pg.id + '" hidden>✓ Tout réussi</span></div>';
+  if (pg.qcm.length) {
+    h += '<div class="etape-titre"><span class="n">?</span><h2>' + (pg.exos.length ? "Pour commencer" : "Les questions") + "</h2></div>";
+    pg.qcm.forEach((q, i) => { h += qcmHTML(q, "Question " + (i + 1)); });
+  }
+  pg.exos.forEach((t, j) => {
+    const k = pg.id + "-e" + j;
+    TESTS[k] = t.tests;
+    h += '<div class="entrainement"><h3>' + (j + 1) + " · " + t.titre + ' <span class="badge">' + etoiles(t.etoiles) + '</span> <span class="badge">' + t.ref + '</span> <span class="badge fait" data-fait="' + k + '" hidden>✓ Réussi</span></h3><p>' + t.enonce + "</p>";
+    h += editeurHTML(k, t.squelette, "Exercice " + (j + 1) + " · " + t.titre);
+    h += '<div class="echelle">' + rung("Aide", "Un indice", "<p>" + t.indice + "</p>") + rung("Solution", "La correction", pre(t.solution) + "<p>" + t.explication + "</p>") + "</div></div>";
+  });
+  return h;
+}
+function construireSeance() {
+  const avant = $("#blanc");
+  const S = window.SEANCE || [];
+  S.forEach((pg, i) => {
+    const s = document.createElement("section");
+    s.className = "page";
+    s.id = pg.id;
+    s.dataset.titre = pg.titre;
+    s.dataset.nav = pg.nav;
+    s.dataset.num = String.fromCharCode(65 + i);
+    s.dataset.groupe = "seance";
+    s.dataset.keys = pg.exos.map((t, j) => pg.id + "-e" + j).join(" ");
+    s.innerHTML = seanceHTML(pg, i + 1, S.length);
+    avant.before(s);
+  });
+}
+
 /* ------------------------------------------------------------ QCM */
 function initQcm(root) {
   $$(".qcm", root).forEach(b => {
@@ -458,6 +493,10 @@ function initEditeurs(root) {
 
 /* ------------------------------------------------------------ navigation */
 let PAGES = [];
+function seanceFini(p) {
+  const ks = (p.dataset.keys || "").split(" ").filter(Boolean);
+  return ks.length ? ks.every(k => store.get("ok_" + k) === "1") : store.get("vu_" + p.id) === "1";
+}
 function majProgres() {
   const lecons = PAGES.filter(p => p.dataset.groupe === "base" || p.dataset.groupe === "methode");
   const exos = PAGES.filter(p => p.dataset.groupe === "cc2");
@@ -466,17 +505,27 @@ function majProgres() {
   $$(".navlink").forEach(a => {
     const p = document.getElementById(a.dataset.id);
     if (!p) return;
-    const fait = p.dataset.groupe === "cc2" ? ok(p) : (p.dataset.groupe === "base" || p.dataset.groupe === "methode") && vu(p);
+    const fait = p.dataset.groupe === "cc2" ? ok(p) : p.dataset.groupe === "seance" ? seanceFini(p) : (p.dataset.groupe === "base" || p.dataset.groupe === "methode") && vu(p);
     a.classList.toggle("done", !!fait);
   });
-  $$("[data-fait]").forEach(b => b.hidden = store.get("ok_" + b.dataset.fait) !== "1");
+  $$("[data-fait]").forEach(b => {
+    const pg = document.getElementById(b.dataset.fait);
+    b.hidden = pg && pg.dataset.groupe === "seance" ? !seanceFini(pg) : store.get("ok_" + b.dataset.fait) !== "1";
+  });
   const nL = lecons.filter(vu).length, nE = exos.filter(ok).length;
   const tot = lecons.length + exos.length, pct = tot ? Math.round(100 * (nL + nE) / tot) : 0;
   $("#progTxt").innerHTML = "<b>" + nL + "/" + lecons.length + "</b> chapitres lus · <b>" + nE + "/" + exos.length + "</b> exercices réussis";
   $("#progBar").style.width = pct + "%";
   const groupes = { base: [], methode: [], cc2: [] };
   PAGES.forEach(p => groupes[p.dataset.groupe] && groupes[p.dataset.groupe].push(p));
+  const cles = PAGES.filter(p => p.dataset.groupe === "seance").flatMap(p => (p.dataset.keys || "").split(" ").filter(Boolean));
   $$("[data-prog]").forEach(el => {
+    if (el.dataset.prog === "seance") {
+      const n = cles.filter(k => store.get("ok_" + k) === "1").length;
+      $(".bar div", el).style.width = (cles.length ? 100 * n / cles.length : 0) + "%";
+      $(".cnt", el).textContent = n + " / " + cles.length;
+      return;
+    }
     const g = groupes[el.dataset.prog] || [];
     const n = g.filter(p => el.dataset.prog === "cc2" ? ok(p) : vu(p)).length;
     $(".bar div", el).style.width = (g.length ? 100 * n / g.length : 0) + "%";
@@ -484,7 +533,7 @@ function majProgres() {
   });
 }
 function construireNav() {
-  const groupes = [["accueil", "Commencer"], ["base", "Les bases"], ["methode", "La méthode"], ["cc2", "Le contrôle CC2 corrigé"], ["blanc", "En conditions réelles"], ["bilan", "Pour réviser"]];
+  const groupes = [["accueil", "Commencer"], ["base", "Les bases"], ["methode", "La méthode"], ["cc2", "Le contrôle CC2 corrigé"], ["seance", "S'entraîner : séances de décembre"], ["blanc", "En conditions réelles"], ["bilan", "Pour réviser"]];
   let h = "";
   groupes.forEach(([g, t]) => {
     const ps = PAGES.filter(p => (p.dataset.groupe || "bilan") === g);
@@ -513,7 +562,7 @@ function afficher() {
       (next ? '<a class="next" href="#/' + next.id + '"><small>Suivant →</small>' + next.dataset.titre + "</a>" : "");
     page.appendChild(nav);
   }
-  if (page.dataset.groupe === "base" || page.dataset.groupe === "methode") store.set("vu_" + id, "1");
+  if (page.dataset.groupe === "base" || page.dataset.groupe === "methode" || page.dataset.groupe === "seance") store.set("vu_" + id, "1");
   majProgres();
   window.scrollTo(0, 0);
   fermerMenu();
@@ -633,6 +682,7 @@ function initBlanc() {
 
 document.addEventListener("DOMContentLoaded", () => {
   construireExos();
+  construireSeance();
   PAGES = $$("section.page");
   construireNav();
   initQuizFinal();
