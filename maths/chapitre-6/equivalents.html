@@ -1,0 +1,151 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C · Fonctions équivalentes — Maths 6</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app6.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<style>:root{--c:var(--cC)}</style>
+</head><body>
+<header class="top"><div class="k">Partie C</div><h1>Fonctions équivalentes</h1><p>L’outil le plus rapide pour calculer une limite, à condition de connaître les cinq formules et les deux interdits. C’est ce qui est tombé dans les deux CC2.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="../chapitre-8/">Chapitre 8</a><a href="../chapitre-15/">Chapitre 15</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="limites.html">A · Limites</a><a href="calculer.html">B · Calculer</a><a href="equivalents.html" aria-current="page">C · Équivalents</a><a href="branches-infinies.html">D · Branches infinies</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="toc"><h2>Dans cette partie (poly : § 6.3, pages 9 à 13)</h2><ol><li><a href="#c1">Que veut dire « équivalent » ?</a></li><li><a href="#c2">Les équivalents usuels</a></li><li><a href="#c3">Ce qu’on a le droit de faire</a></li></ol></div>
+
+<!-- ===================== C1 ===================== -->
+<section class="notion" id="c1"><h2><span class="num">C1</span> Que veut dire « équivalent » ?</h2><p class="poly">Poly : définition 21, théorèmes 22, 25 et 26, propositions 23 et 24, pages 9 à 11</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>f ∼ g en x₀ veut dire : près de x₀, f et g sont <b>presque pareilles</b>, au sens où leur <b>quotient tend vers 1</b>. On peut alors remplacer une fonction compliquée par une simple.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Ton compte contient 1 000 003 €. Tu dis « un million ». L’erreur est de 3 €, ridicule par rapport au total. Mais si ton compte contient 4 € et que tu dis « 1 € », l’erreur est aussi de 3 €, et cette fois c’est énorme. Ce qui compte, c’est l’erreur <b>par rapport à</b> la quantité : le quotient.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox"><b>Théorème 22.</b> Si g ne s’annule pas près de x₀ (sauf peut-être en x₀) : \[f(x)\underset{x\to x_0}{\sim}g(x)\iff\lim_{x\to x_0}\frac{f(x)}{g(x)}=1\]</div><div class="trad"><div>\(f(x)=g(x)(1+\varepsilon(x))\), \(\varepsilon\to0\)</div><div>définition 21 : « f vaut g, à un petit pourcentage près, et ce pourcentage tend vers 0 »</div><div>Proposition 23</div><div>f ∼ g ⇒ même limite (ou aucune des deux n’en a). <b>La réciproque est fausse.</b></div><div>Proposition 24</div><div>f ∼ g ⇒ même signe près de x₀</div><div>Théorème 25</div><div>\(f\to\ell\neq0\) ⇒ \(f\sim\ell\)</div><div>Théorème 26</div><div>en ±∞, un polynôme est équivalent à son terme de <b>plus haut</b> degré</div></div><p><b>Bon à savoir :</b> en <b>0</b>, c’est l’inverse, un polynôme est équivalent à son terme de plus <b>bas</b> degré. \(3x^2-5x\underset{0}{\sim}-5x\).</p><div class="coquille"><b>Coquille du poly :</b> page 10, à la fin de l’exemple, « \(x^2-x\ln(x)cx^2\) » se lit \(x^2-x\ln x\underset{+\infty}{\sim}x^2\). Page 9, dans la démonstration du théorème 22, la limite de h est prise en \(x_0\), pas en +∞. Page 10, proposition 23 : lire « f <b>et</b> g ».</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Équivalent en +∞ de \(f(x)=\dfrac{x^3+2x^2+x-2}{x^4+2x^2+1}\) (exemple du poly).</p><ol class="steps"><li>En haut : \(x^3+2x^2+x-2\underset{+\infty}{\sim}x^3\). En bas : \(x^4+2x^2+1\underset{+\infty}{\sim}x^4\).</li>
+<li>Par quotient : \(f(x)\underset{+\infty}{\sim}\frac{x^3}{x^4}=\frac1x\).</li>
+<li>Donc \(f(x)\to0\), et on sait même <b>à quelle vitesse</b> : comme \(\frac1x\).</li></ol></div>
+<div class="card"><h3><span class="ic">✍️</span> Deuxième exemple : passer par le quotient</h3><p>Montrer que \(x^2-x\ln x\underset{+\infty}{\sim}x^2\) (exemple du poly).</p><ol class="steps"><li>Je calcule le quotient : \(\frac{x^2-x\ln x}{x^2}=1-\frac{\ln x}x\).</li>
+<li>\(\frac{\ln x}x\to0\) (croissances comparées), donc le quotient tend vers 1. ∎</li></ol></div>
+<div class="act" data-widget="zoomeq"><h3>🎯 Activité : zoome jusqu’à les confondre</h3><p class="consigne">Zoome sur 0. Quatre paires sont équivalentes. La cinquième a la même limite, mais n’est pas équivalente.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li><b>On n’écrit jamais f(x) ∼ 0.</b> Cela voudrait dire que f est nulle près du point.</li><li>Même limite ne veut pas dire équivalent : \(x^2\) et \(x\) tendent vers 0 en 0, mais \(\frac{x^2}x\to0\), pas 1.</li><li>Écris <b>toujours</b> sous le ∼ où tu te places : 0, 1, +∞… Un équivalent en 0 est faux en +∞.</li><li>f ∼ g ne veut pas dire f − g → 0 : x² + x ∼ x² en +∞, et la différence tend vers +∞.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Équivalents en +∞ de \(5x^2-x+3\) et \(\frac{2x+1}{x^3-4}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Plus haut degré.</div></details><details><summary>Corrigé</summary><div>\(5x^2\) et \(\frac2{x^2}\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Équivalent en 0 de \(x^3-4x^2\) ? En +∞ ?
+<details class="hint"><summary>💡 Un indice</summary><div>En 0, le plus petit degré.</div></details><details><summary>Corrigé</summary><div>En 0 : \(-4x^2\). En +∞ : \(x^3\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Montre que \(\ln(2x)\underset{+\infty}{\sim}\ln x\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(\ln(2x)=\ln2+\ln x\).</div></details><details><summary>Corrigé</summary><div>\(\frac{\ln(2x)}{\ln x}=1+\frac{\ln2}{\ln x}\to1\). ∎ (Pourtant la différence vaut toujours \(\ln2\).)</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext11"><div class="pxhead"><span class="pxnum">Exercice type 11</span> trouver un équivalent simple en +∞</div>
+<div class="enonce"><p>Trouver un équivalent simple en +∞ de : a) \(x-e^x\) ; b) \(\ln x+x^2\) ; c) \(2x^3+x\ln x\) ; d) \(\ln(1+x^2)\).</p><p class="poly">Source : ECG2 Lycée de Kerichen, TD sur les compléments de fonctions, exercice 2 (quatre des fonctions).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Pour une <b>somme</b>, on ne remplace pas chaque terme : on met en facteur le terme <b>dominant</b>.</li><li>Croissances comparées.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On trouve le plus fort, on le met en facteur, et on montre que la parenthèse tend vers 1.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>a) Le plus fort est \(-e^x\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>d) \(1+x^2=x^2\left(1+\frac1{x^2}\right)\), puis \(\ln(ab)=\ln a+\ln b\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>a)</b> \(x-e^x=-e^x\left(1-\frac x{e^x}\right)\), et \(\frac x{e^x}\to0\). Donc <b>\(x-e^x\underset{+\infty}{\sim}-e^x\)</b>.</li>
+<li><b>b)</b> \(\ln x+x^2=x^2\left(1+\frac{\ln x}{x^2}\right)\) : <b>\(\sim x^2\)</b>.</li>
+<li><b>c)</b> \(2x^3\left(1+\frac{\ln x}{2x^2}\right)\) : <b>\(\sim2x^3\)</b>.</li>
+<li><b>d)</b> \(\ln(1+x^2)=2\ln x+\ln\left(1+\frac1{x^2}\right)=2\ln x\left(1+\frac{\ln\left(1+\frac1{x^2}\right)}{2\ln x}\right)\). La fraction tend vers 0 : <b>\(\sim2\ln x\)</b>.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>La rédaction « terme dominant × (1 + ce qui tend vers 0) » est exactement la définition 21.</li><li>Pour d), la proposition 31 (fiche C3) donne le résultat en une ligne.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Équivalents en +∞ de \(x+\sqrt x\) et de \(e^x+x^5\).
+<details><summary>Corrigé</summary><div>\(x\left(1+\frac1{\sqrt x}\right)\sim x\) et \(e^x\left(1+\frac{x^5}{e^x}\right)\sim e^x\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\(f\sim g\iff\frac fg\to1\).</li><li>Somme : factoriser le terme dominant.</li><li>Jamais « ∼ 0 ».</li></ul></div>
+<div class="quiz" id="qc1" data-label="Maths 6 · C1 Équivalents"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="C1 polynômes">En +∞, \(4x^3-x^5+2\) est équivalent à :<ul><li>\(4x^3\)</li><li>\(x^5\)</li><li>\(-x^5\)</li><li>2</li></ul><p class="e">Plus haut degré, avec son signe.</p></div>
+<div data-a="1" data-part="C1 limite">f(x) → 3 en 0. Alors, en 0 :<ul><li>f(x) ∼ 3</li><li>f(x) ∼ 3x</li><li>f(x) ∼ 0</li><li>on ne peut rien dire</li></ul><p class="e">Théorème 25, limite finie non nulle.</p></div>
+<div data-a="4" data-part="C1 définition">Laquelle est vraie en 0 ?<ul><li>\(x^2+x\sim x^2\)</li><li>\(x\sim0\)</li><li>\(x^2\sim x\)</li><li>\(x^2+x\sim x\)</li></ul><p class="e">\(\frac{x^2+x}x=x+1\to1\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== C2 ===================== -->
+<section class="notion" id="c2"><h2><span class="num">C2</span> Les équivalents usuels</h2><p class="poly">Poly : théorème 27 et conséquences 28, page 11</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Cinq équivalents à savoir par cœur. Ils viennent tous de la même idée : près de a, une courbe se confond avec sa <b>tangente</b>.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>La Terre est ronde, mais ton jardin a l’air plat. De très près, toute courbe lisse ressemble à une droite. Près de 0, eˣ − 1 « ressemble » donc à la droite y = x.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox">\[e^x-1\underset{0}{\sim}x\qquad\ln(1+x)\underset{0}{\sim}x\qquad\ln x\underset{1}{\sim}x-1\] \[(1+x)^\alpha-1\underset{0}{\sim}\alpha x\ \ (\alpha\neq0)\qquad\sqrt{1+x}-1\underset{0}{\sim}\frac x2\]</div><p><b>D’où viennent-ils ?</b> Du théorème 27 : si f est dérivable en a, \(f(x)-f(a)\underset{a}{\sim}f'(a)(x-a)\). Par exemple \(f(x)=e^x\), \(a=0\) : \(e^x-1\sim1\times x\).</p><div class="trad"><div>x peut être remplacé par un <b>u(x) qui tend vers 0</b></div><div>\(e^{3x}-1\underset{0}{\sim}3x\), \(\ln\left(1+\frac1x\right)\underset{+\infty}{\sim}\frac1x\), \(\sqrt{1+x^2}-1\underset{0}{\sim}\frac{x^2}2\)</div><div>Au chapitre 8</div><div>on ajoute \(\sin x\underset{0}{\sim}x\), \(\tan x\underset{0}{\sim}x\), \(1-\cos x\underset{0}{\sim}\frac{x^2}2\)</div></div><div class='coquille'><b>Hypothèse oubliée, théorème 27, page 11 :</b> il faut \(f'(a)\neq0\). Sinon on écrirait « ∼ 0 », ce que le poly interdit lui-même page 10. Exemple : \(f(x)=x^2\) en 0.</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>\(\displaystyle\lim_{x\to0}\dfrac{e^{2x}-1}{\ln(1+5x)}\).</p><ol class="steps"><li>0/0. Quand \(x\to0\) : \(2x\to0\), donc \(e^{2x}-1\underset{0}{\sim}2x\).</li>
+<li>\(5x\to0\), donc \(\ln(1+5x)\underset{0}{\sim}5x\).</li>
+<li>Par quotient : \(\sim\frac{2x}{5x}=\frac25\). La limite est <b>\(\frac25\)</b>.</li></ol></div>
+<div class="card"><h3><span class="ic">✍️</span> Deuxième exemple : u = 1/x</h3><p>\(\displaystyle\lim_{x\to+\infty}x\left(e^{1/x}-1\right)\).</p><ol class="steps"><li>∞ × 0. \(u=\frac1x\to0\), donc \(e^{1/x}-1\underset{+\infty}{\sim}\frac1x\).</li>
+<li>\(x\times\frac1x=1\). La limite est <b>1</b>.</li></ol></div>
+<div class="act" data-widget="equiv"><h3>🎯 Activité : 12 équivalents à la chaîne</h3><p class="consigne">Choisis le bon équivalent. Regarde bien où on se place : 0, 1 ou +∞.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li><b>Vérifie que u tend vers 0.</b> \(\ln(1+x)\sim x\) est faux en +∞ : là, c’est \(\ln x\).</li><li>\(e^x\sim x\) en 0 est faux : \(e^x\to1\), donc \(e^x\underset{0}{\sim}1\). C’est \(e^x-1\) qui est équivalent à x.</li><li>\(\ln x\) en 0 n’a rien à voir avec ces formules : \(\ln x\to-\infty\).</li><li>Si la limite est en \(a\neq0\) : pose \(x=a+h\) avec \(h\to0\).</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> \(\displaystyle\lim_{x\to0}\frac{\ln(1+4x)}x\) et \(\displaystyle\lim_{x\to0}\frac{\sqrt{1+x}-1}{3x}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Directement les formules.</div></details><details><summary>Corrigé</summary><div>4 et \(\frac16\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> \(\displaystyle\lim_{x\to1}\frac{\ln x}{x^2-1}\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(\ln x\underset{1}{\sim}x-1\).</div></details><details><summary>Corrigé</summary><div>\(\frac{x-1}{(x-1)(x+1)}=\frac1{x+1}\to\frac12\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> \(\displaystyle\lim_{x\to+\infty}x^2\ln\left(1+\frac3{x^2}\right)\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(u=\frac3{x^2}\).</div></details><details><summary>Corrigé</summary><div>\(\sim x^2\times\frac3{x^2}=3\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext12"><div class="pxhead"><span class="pxnum">Exercice type 12</span> équivalent puis limite</div>
+<div class="enonce"><p>Donner un équivalent, puis la limite : a) \((e^h-1)\ln(1+h)\) en 0 ; b) \(\dfrac{1-e^{-x}}x\) en 0 ; c) \(e^x-x\) en +∞ et en −∞ ; d) \(x+\ln x+\dfrac1x\) en \(0^+\).</p><p class="poly">Source : ECG2 Lycée Fauriel, TD Comparaison des fonctions, exercice 1 (question 2) et exercice 3 (extraits).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Les équivalents usuels, avec changement de variable.</li><li>Produit et quotient d’équivalents : permis.</li><li>Somme : terme dominant en facteur.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>a) et b) sont des produits et quotients : on remplace. c) et d) sont des sommes : on factorise le plus fort.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>b) \(1-e^{-x}=-(e^{-x}-1)\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>d) En \(0^+\), compare \(\frac1x\) et \(\ln x\) : \(x\ln x\to0\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>a)</b> \(e^h-1\underset{0}{\sim}h\) et \(\ln(1+h)\underset{0}{\sim}h\), donc le produit est \(\sim h^2\). Limite <b>0</b>.</li>
+<li><b>b)</b> \(e^{-x}-1\underset{0}{\sim}-x\), donc \(1-e^{-x}\underset{0}{\sim}x\). Le quotient est \(\sim1\) : limite <b>1</b>.</li>
+<li><b>c)</b> En +∞ : \(e^x-x=e^x\left(1-\frac x{e^x}\right)\underset{+\infty}{\sim}e^x\), limite <b>+∞</b>. En −∞ : \(e^x-x=-x\left(1-\frac{e^x}x\right)\underset{-\infty}{\sim}-x\), car \(\frac{e^x}x\to0\). Limite <b>+∞</b>.</li>
+<li><b>d)</b> En \(0^+\) : \(\frac1x\left(x^2+x\ln x+1\right)\), et la parenthèse tend vers 1. Donc \(\sim\frac1x\), limite <b>+∞</b>.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Le terme dominant change selon l’endroit : en c), eˣ gagne en +∞, −x gagne en −∞.</li><li>Un équivalent en dit plus que la limite : il donne la vitesse.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Équivalent et limite de \(\frac{\ln(1+x^2)}x\) en 0 (même feuille).
+<details><summary>Corrigé</summary><div>\(\ln(1+x^2)\underset{0}{\sim}x^2\), donc \(\sim x\). Limite 0.</div></details></div>
+</div>
+<h3 class="pxsec">🎓 Tombé au CC2</h3><p>Sujet complet et corrigé : <a href="../annales/">Annales CC2</a>.</p>
+<div class="profex" id="excc2-23-2"><div class="pxhead"><span class="pxnum">CC2 2023-2024, exercice 2</span> Limites</div>
+<div class="enonce"><p>Calculer les limites suivantes : a) \(\dfrac{\ln(1+x^3)}x\) en 0 ; b) \(\dfrac1x\ln\left(\dfrac{1+2x}{1-2x}\right)\) en 0 ; c) \(\dfrac{e^{x-1}-1}{\ln x}\) en 1.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Quand \(u\to0\) : \(\ln(1+u)\sim u\), c’est-à-dire \(\frac{\ln(1+u)}u\to1\).</li><li>Quand \(u\to0\) : \(e^u-1\sim u\), c’est-à-dire \(\frac{e^u-1}u\to1\).</li><li>On n’additionne pas des équivalents : on sépare en deux limites.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On repère qui tend vers 0, on remplace par un équivalent, et on sépare les sommes en deux limites.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(x^3\to0\), donc \(\ln(1+x^3)\sim x^3\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Pour c), pose \(x=1+h\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>a)</b> \(x^3\to0\), donc \(\ln(1+x^3)\sim x^3\) et \(\frac{\ln(1+x^3)}x\sim x^2\). La limite est <b>0</b>.</li>
+<li><b>b)</b> On sépare : \(\frac{\ln(1+2x)}x-\frac{\ln(1-2x)}x\). Le premier terme tend vers 2, le second \(\frac{\ln(1-2x)}x\) tend vers −2. La limite est \(2-(-2)=\) <b>4</b>.</li>
+<li><b>c)</b> On pose \(x=1+h\), avec \(h\to0\) : \(\frac{e^h-1}{\ln(1+h)}\sim\frac hh=1\). La limite est <b>1</b>.</li></ol><p class="verif">🔎 Au crayon sur le sujet, il est noté « → 0 » à côté de la limite b). C’est faux : elle vaut 4, comme dans le corrigé du prof.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Toujours se ramener à quelque chose qui tend vers 0.</li><li>On n’additionne pas les équivalents.</li></ul></div>
+</div>
+<p>Le rattrapage 2025-2026 a posé un exercice du même genre, avec sin et tan en plus : <a href="../chapitre-8/trigonometrie.html#excc2-25-3">il est corrigé au chapitre 8, fiche C3</a>.</p><div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>\(e^u-1\sim u\), \(\ln(1+u)\sim u\), \((1+u)^\alpha-1\sim\alpha u\), quand \(u\to0\).</li><li>Vérifier u → 0 avant d’écrire.</li><li>En a ≠ 0 : x = a + h.</li></ul></div>
+<div class="quiz" id="qc2" data-label="Maths 6 · C2 Équivalents usuels"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="C2 usuels">\(\displaystyle\lim_{x\to0}\frac{e^{4x}-1}{2x}\) vaut :<ul><li>1</li><li>2</li><li>4</li><li>\(\frac12\)</li></ul><p class="e">\(\frac{4x}{2x}\).</p></div>
+<div data-a="4" data-part="C2 usuels">En 0, \((1+x)^7-1\) est équivalent à :<ul><li>\(x^7\)</li><li>x</li><li>1</li><li>7x</li></ul><p class="e">\((1+x)^\alpha-1\sim\alpha x\).</p></div>
+<div data-a="3" data-part="C2 pièges">En +∞, \(\ln(1+x)\) est équivalent à :<ul><li>x</li><li>1</li><li>\(\ln x\)</li><li>\(\frac1x\)</li></ul><p class="e">\(\ln(1+x)=\ln x+\ln(1+\frac1x)\). La formule « ∼ x » n’est vraie qu’en 0.</p></div>
+</div></div>
+</section>
+
+<!-- ===================== C3 ===================== -->
+<section class="notion" id="c3"><h2><span class="num">C3</span> Ce qu’on a le droit de faire</h2><p class="poly">Poly : remarques page 11, propositions 29 à 31, pages 12 et 13</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Avec les équivalents, on peut <b>multiplier, diviser et mettre à une puissance fixe</b>. On ne peut <b>ni additionner, ni passer à l’exponentielle</b>.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Deux immeubles de 100,2 m et 100 m : dire « 100 m » pour les deux est raisonnable. Mais si tu calcules la <b>différence</b> de hauteur avec tes valeurs arrondies, tu trouves 0 au lieu de 20 cm. L’arrondi a mangé exactement ce que tu cherchais. C’est pour ça que les sommes sont interdites.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="scroll"><table><tr><th>✅ Autorisé</th><th>❌ Interdit</th></tr><tr><td>produit : \(f_1f_2\sim g_1g_2\)</td><td><b>somme et différence</b> (proposition 29)</td></tr><tr><td>quotient : \(\frac{f_1}{f_2}\sim\frac{g_1}{g_2}\)</td><td><b>exponentielle</b> : \(e^f\sim e^g\) (proposition 30)</td></tr><tr><td>puissance fixe : \(f^\alpha\sim g^\alpha\)</td><td>puissance qui dépend de x : \(f^x\sim g^x\)</td></tr><tr><td>changement de variable : remplacer x par \(u(t)\)</td><td>composer par une fonction quelconque</td></tr><tr><td>ln, si la limite n’est <b>pas 1</b> (proposition 31)</td><td>ln, si la limite est 1</td></tr></table></div><p><b>Contre-exemples du poly :</b> \(x^2+x\sim x^2\) et \(-x^2+1\sim-x^2\) en +∞, mais la somme \(x+1\sim x\) (et on n’écrit pas « ∼ 0 »). Et \(x+1\sim x\), mais \(\frac{e^{x+1}}{e^x}=e\neq1\).</p><p><b>Comment faire avec une somme ?</b> Deux solutions : factoriser le terme dominant, ou couper en <b>plusieurs limites finies</b> et additionner les <b>limites</b>, pas les équivalents.</p><div class="coquille"><b>Coquille du poly :</b> page 11, « compatible avec le quotient » : il manque « \(f_2(x)\neq0\) au voisinage de x₀ ». Page 12, proposition 31 : la formule reste vraie si \(u\to+\infty\), et c’est même le cas le plus utile (\(\ln(1+x^2)\sim2\ln x\)). Dans sa démonstration, il manque une parenthèse à \(\ln(v(x))\).</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>\(\displaystyle\lim_{x\to0}\dfrac{e^{3x}-e^x}x\).</p><ol class="steps"><li>Tentation : \(e^{3x}\sim1\) et \(e^x\sim1\), donc « ∼ 0 ». <b>Interdit.</b></li>
+<li>Bonne méthode : \(\frac{e^{3x}-1}x-\frac{e^x-1}x\).</li>
+<li>Le premier tend vers 3, le second vers 1 : ce sont des <b>limites finies</b>, on peut les soustraire. Limite <b>2</b>.</li></ol></div>
+<div class="act" data-widget="droit"><h3>🎯 Activité : autorisé ou interdit ?</h3><p class="consigne">Dix manipulations. Pour chacune, décide si tu as le droit.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>La différence qui donne 0 doit t’alerter : c’est le signe que les équivalents ont mangé l’information.</li><li>Ne remplace pas un morceau <b>à l’intérieur</b> d’une exponentielle ou d’une somme.</li><li>\(\left(1+\frac1x\right)^x\) : \(1+\frac1x\sim1\), mais la limite n’est pas \(1^x=1\). C’est e.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Équivalent en 0 de \(x(e^x-1)\ln(1+2x)\).
+<details class="hint"><summary>💡 Un indice</summary><div>Produit.</div></details><details><summary>Corrigé</summary><div>\(x\times x\times2x=2x^3\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> \(\displaystyle\lim_{x\to0}\frac{\ln(1+5x)-\ln(1+2x)}x\).
+<details class="hint"><summary>💡 Un indice</summary><div>Coupe en deux limites.</div></details><details><summary>Corrigé</summary><div>\(5-2=3\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> \(\displaystyle\lim_{x\to+\infty}\frac{\ln(x^3+1)}{\ln(x^2+x)}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Proposition 31, ou factorise.</div></details><details><summary>Corrigé</summary><div>\(x^3+1\sim x^3\to+\infty\neq1\), donc \(\ln(x^3+1)\sim3\ln x\). De même, le bas est \(\sim2\ln x\). Limite \(\frac32\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext13"><div class="pxhead"><span class="pxnum">Exercice type 13</span> sommes, racines : ne pas tomber dans le piège</div>
+<div class="enonce"><p>Calculer : a) \(\displaystyle\lim_{x\to+\infty}x\left(e^{1/x}+e^{2/x}-2\right)\) ; b) \(\displaystyle\lim_{x\to+\infty}\sqrt x\left(\sqrt{x+1}-\sqrt{x-2}\right)\) ; c) \(\displaystyle\lim_{x\to0}\dfrac{\sqrt{x+3}-\sqrt{4x+3}}{\sqrt{x+4}-\sqrt{2x+4}}\) ; d) la même fraction en +∞.</p><p class="poly">Source : Lycées Champollion (feuille 16, exercice 1) et Fénelon (TD 18, limites en 0 et +∞).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>On n’additionne pas des équivalents : on additionne des <b>limites finies</b>.</li><li>Quantité conjuguée pour les différences de racines.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>a) On répartit le −2 en deux « −1 ». b) et c) On fait disparaître les différences avec la quantité conjuguée. d) On factorise √x partout.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>a) \(e^{1/x}+e^{2/x}-2=(e^{1/x}-1)+(e^{2/x}-1)\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>c) En haut : \(\frac{-3x}{\sqrt{x+3}+\sqrt{4x+3}}\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>a)</b> \(x(e^{1/x}-1)+x(e^{2/x}-1)\). Avec \(e^u-1\sim u\) : le premier tend vers 1, le second vers 2. Limite <b>3</b>.</li>
+<li><b>b)</b> \(\sqrt x\times\frac{(x+1)-(x-2)}{\sqrt{x+1}+\sqrt{x-2}}=\frac{3\sqrt x}{\sqrt{x+1}+\sqrt{x-2}}=\frac3{\sqrt{1+\frac1x}+\sqrt{1-\frac2x}}\to\) <b>\(\frac32\)</b>.</li>
+<li><b>c)</b> En haut : \(\frac{(x+3)-(4x+3)}{\sqrt{x+3}+\sqrt{4x+3}}=\frac{-3x}{\sqrt{x+3}+\sqrt{4x+3}}\underset{0}{\sim}\frac{-3x}{2\sqrt3}\). En bas : \(\frac{-x}{\sqrt{x+4}+\sqrt{2x+4}}\underset{0}{\sim}\frac{-x}4\).</li>
+<li>Quotient : \(\frac3{2\sqrt3}\times4=\frac6{\sqrt3}=\) <b>\(2\sqrt3\)</b>.</li>
+<li><b>d)</b> On divise en haut et en bas par \(\sqrt x\) : \(\frac{\sqrt{1+\frac3x}-\sqrt{4+\frac3x}}{\sqrt{1+\frac4x}-\sqrt{2+\frac4x}}\to\frac{1-2}{1-\sqrt2}=\frac1{\sqrt2-1}=\) <b>\(\sqrt2+1\)</b>.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Quand une somme de « −1 » apparaît, répartis-les pour voir eᵘ − 1.</li><li>La même fraction demande deux méthodes différentes en 0 et en +∞.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> \(\displaystyle\lim_{x\to0}\frac{e^{2x}+e^{3x}-2}{\ln(1+x)}\).
+<details><summary>Corrigé</summary><div>\(\frac{x}{\ln(1+x)}\left(\frac{e^{2x}-1}x+\frac{e^{3x}-1}x\right)\to1\times(2+3)=5\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>✅ × , ÷ , puissance fixe, changement de variable, ln (limite ≠ 1).</li><li>❌ + , − , exp, puissance variable.</li><li>Somme : couper en limites finies.</li></ul></div>
+<div class="quiz" id="qc3" data-label="Maths 6 · C3 Droits et interdits"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="C3 somme">\(\displaystyle\lim_{x\to0}\frac{\ln(1+x)-\ln(1-x)}x\) vaut :<ul><li>0</li><li>1</li><li>2</li><li>+∞</li></ul><p class="e">\(1-(-1)=2\).</p></div>
+<div data-a="1" data-part="C3 exponentielle">\(f(x)=x+\ln x\) et \(g(x)=x\) en +∞. Alors :<ul><li>f ∼ g mais e^f n’est pas équivalent à e^g</li><li>f ∼ g et e^f ∼ e^g</li><li>f et g ne sont pas équivalentes</li><li>f − g → 0</li></ul><p class="e">\(\frac{e^{x+\ln x}}{e^x}=x\to+\infty\).</p></div>
+<div data-a="2" data-part="C3 ln">En +∞, \(\ln(x^4+x)\) est équivalent à :<ul><li>\(\ln x\)</li><li>\(4\ln x\)</li><li>\(x^4\)</li><li>\(\ln x+4\)</li></ul><p class="e">\(x^4+x\sim x^4\to+\infty\) : proposition 31.</p></div>
+</div></div>
+</section>
+<div class="next"><a href="calculer.html">← B · Calculer</a><a href="branches-infinies.html">D · Branches infinies →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 6 · Limites et comparaison de fonctions ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>

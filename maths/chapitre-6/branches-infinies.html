@@ -1,0 +1,115 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D · Branches infinies — Maths 6</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app6.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<style>:root{--c:var(--cD)}</style>
+</head><body>
+<header class="top"><div class="k">Partie D</div><h1>Branches infinies</h1><p>Que fait la courbe quand elle s’en va très loin ? Une méthode en deux calculs pour répondre à tous les coups.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="../chapitre-8/">Chapitre 8</a><a href="../chapitre-15/">Chapitre 15</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="limites.html">A · Limites</a><a href="calculer.html">B · Calculer</a><a href="equivalents.html">C · Équivalents</a><a href="branches-infinies.html" aria-current="page">D · Branches infinies</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="toc"><h2>Dans cette partie (poly : § 6.4, pages 13 et 14)</h2><ol><li><a href="#d1">Asymptotes verticales et horizontales</a></li><li><a href="#d2">Asymptotes obliques et branches paraboliques</a></li></ol></div>
+
+<!-- ===================== D1 ===================== -->
+<section class="notion" id="d1"><h2><span class="num">D1</span> Asymptotes verticales et horizontales</h2><p class="poly">Poly : définitions 32 et 33, page 13</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Une asymptote est une droite dont la courbe s’approche autant qu’on veut. <b>Verticale</b> quand f explose en un point, <b>horizontale</b> quand f se stabilise à l’infini.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Une voiture longe un mur de plus en plus près sans jamais le toucher. Le mur est l’asymptote. Mur vertical : la voiture part vers le ciel. Mur horizontal : elle roule vers l’horizon.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="scroll"><table><tr><th>Limite</th><th>Asymptote</th><th>Équation</th></tr><tr><td>\(\displaystyle\lim_{x\to x_0^\pm}f(x)=\pm\infty\) (un seul côté suffit)</td><td>verticale</td><td>\(x=x_0\)</td></tr><tr><td>\(\displaystyle\lim_{x\to\pm\infty}f(x)=b\in\mathbb R\)</td><td>horizontale</td><td>\(y=b\)</td></tr></table></div><p><b>Position :</b> on étudie le signe de f(x) − b. Positif : la courbe est au-dessus. Négatif : en dessous.</p><div class="coquille"><b>Coquille du poly :</b> définition 32, page 13 : les deux limites sont écrites en \(x_0^+\). La seconde est celle en \(x_0^-\).</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Asymptotes de \(f(x)=\dfrac{2x+1}{x-1}\).</p><ol class="steps"><li>\(D=\mathbb R\setminus\{1\}\). En 1 : le haut tend vers 3, le bas vers 0 : limites −∞ à gauche, +∞ à droite. <b>Verticale \(x=1\)</b>.</li>
+<li>En ±∞ : \(f(x)\sim\frac{2x}x=2\). <b>Horizontale \(y=2\)</b>.</li>
+<li>Position : \(f(x)-2=\frac{2x+1-2x+2}{x-1}=\frac3{x-1}\). Au-dessus pour \(x>1\), en dessous pour \(x\lt1\).</li></ol></div>
+<div class="act" data-widget="asym"><h3>🎯 Activité : devine les asymptotes</h3><p class="consigne">Regarde la courbe, donne les équations dans ta tête, puis vérifie.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Un dénominateur nul ne garantit <b>pas</b> une asymptote verticale : \(\frac{x^2-1}{x-1}\) se simplifie. Calcule la limite.</li><li>Une équation de droite : « x = 1 » ou « y = 2 ». Écrire « asymptote en 2 » ne veut rien dire.</li><li>Regarde +∞ <b>et</b> −∞ : les limites peuvent être différentes.</li><li>La courbe a le droit de couper une asymptote horizontale.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Asymptotes de \(\frac1{x+4}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Verticale et horizontale.</div></details><details><summary>Corrigé</summary><div>\(x=-4\) et \(y=0\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Asymptotes de \(\frac{x^2-4}{x^2-3x+2}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Factorise.</div></details><details><summary>Corrigé</summary><div>\(\frac{(x-2)(x+2)}{(x-1)(x-2)}=\frac{x+2}{x-1}\). Verticale \(x=1\) seulement (en 2, limite 4). Horizontale \(y=1\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Asymptotes de \(f(x)=xe^{-x}\).
+<details class="hint"><summary>💡 Un indice</summary><div>En +∞, puis en −∞.</div></details><details><summary>Corrigé</summary><div>En +∞ : 0 (croissances comparées), horizontale \(y=0\), courbe au-dessus. En −∞ : \(xe^{-x}\to-\infty\), pas d’horizontale. Pas de verticale : f est continue sur ℝ.</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext14"><div class="pxhead"><span class="pxnum">Exercice type 14</span> deux fonctions à étudier</div>
+<div class="enonce"><p>Déterminer l’ensemble de définition et les asymptotes de \(f(x)=\dfrac{e^x+e^{-x}}{e^x-e^{-x}}\) et de \(g(x)=\sqrt{\dfrac{2x+1}{x-1}}\).</p><p class="poly">Source : ECE3 Lycée Carnot, feuille n° 10 (2012), exercice 2 (fonctions f₂ et f₇).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Mettre en facteur le terme dominant.</li><li>Tableau de signes pour l’ensemble de définition d’une racine.</li><li>Fonction impaire : asymptotes symétriques.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Le domaine donne la liste des endroits à étudier : chaque trou, chaque borne, et ±∞.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(f\) est impaire : \(f(-x)=-f(x)\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Pour g, il faut \(\frac{2x+1}{x-1}\geqslant0\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><h4>Fonction f</h4><ol class="steps"><li>\(e^x-e^{-x}=0\iff e^{2x}=1\iff x=0\) : \(D=\mathbb R^*\). f est impaire.</li>
+<li><b>En 0 :</b> haut → 2. Bas \(\to0^+\) si \(x\to0^+\) : limite +∞ ; par imparité, −∞ en \(0^-\). <b>Verticale \(x=0\).</b></li>
+<li><b>En +∞ :</b> \(f(x)=\frac{1+e^{-2x}}{1-e^{-2x}}\to1\). <b>Horizontale \(y=1\) en +∞</b>, et par imparité <b>\(y=-1\) en −∞</b>.</li>
+<li>Position en +∞ : \(f(x)-1=\frac{2e^{-x}}{e^x-e^{-x}}>0\), au-dessus.</li></ol><h4>Fonction g</h4><ol class="steps"><li>\(\frac{2x+1}{x-1}\geqslant0\iff x\leqslant-\frac12\) ou \(x>1\). \(D=\left]{-\infty}\,;-\frac12\right]\cup\,]1\,;+\infty[\).</li>
+<li><b>En −½ :</b> \(g(-\frac12)=0\), valeur finie : pas d’asymptote.</li>
+<li><b>En \(1^+\) :</b> \(\frac3{0^+}=+\infty\), donc \(g\to+\infty\). <b>Verticale \(x=1\).</b></li>
+<li><b>En ±∞ :</b> \(\frac{2x+1}{x-1}\to2\), donc \(g\to\sqrt2\). <b>Horizontale \(y=\sqrt2\)</b> des deux côtés.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Une seule fonction peut avoir deux asymptotes horizontales différentes.</li><li>Une borne du domaine n’est pas forcément une asymptote : tout dépend de la limite.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Asymptotes de \(\frac{e^x}{e^x-1}\).
+<details><summary>Corrigé</summary><div>\(D=\mathbb R^*\). Verticale \(x=0\). En +∞ : \(\frac1{1-e^{-x}}\to1\), horizontale \(y=1\). En −∞ : \(\frac0{-1}=0\), horizontale \(y=0\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>f → ±∞ en x₀ : verticale x = x₀.</li><li>f → b en ±∞ : horizontale y = b.</li><li>Position : signe de f(x) − b.</li></ul></div>
+<div class="quiz" id="qd1" data-label="Maths 6 · D1 Asymptotes"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="D1 horizontale">\(\frac{3x-1}{2x+5}\) a pour asymptote horizontale :<ul><li>\(y=3\)</li><li>\(y=\frac32\)</li><li>\(y=0\)</li><li>\(x=\frac32\)</li></ul><p class="e">\(\sim\frac{3x}{2x}\).</p></div>
+<div data-a="4" data-part="D1 verticale">\(\frac{x^2-x}{x-1}\) en 1 :<ul><li>asymptote x = 1</li><li>asymptote y = 1</li><li>limite +∞</li><li>pas d’asymptote, limite 1</li></ul><p class="e">\(=x\) pour \(x\neq1\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== D2 ===================== -->
+<section class="notion" id="d2"><h2><span class="num">D2</span> Asymptotes obliques et branches paraboliques</h2><p class="poly">Poly : définitions 34 à 36, page 14</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Quand f part à l’infini, on se demande <b>comment</b>. Deux calculs suffisent, toujours dans le même ordre : f(x)/x, puis f(x) − ax.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Tu regardes une fusée très loin. Première question : monte-t-elle avec quelle <b>pente</b> ? (f(x)/x). Seconde question, si la pente se stabilise : suit-elle une <b>vraie ligne droite</b>, ou s’en écarte-t-elle peu à peu ? (f(x) − ax).</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><p>On suppose que f(x) → ±∞ quand x → +∞.</p><div class="scroll"><table><tr><th>Étape 1 : \(\displaystyle\lim_{}\frac{f(x)}x\)</th><th>Étape 2</th><th>Conclusion</th><th>Exemple</th></tr><tr><td>±∞</td><td>—</td><td>branche parabolique de direction <b>(Oy)</b></td><td>x², eˣ</td></tr><tr><td>0</td><td>—</td><td>branche parabolique de direction <b>(Ox)</b></td><td>√x, ln x</td></tr><tr><td>a ≠ 0</td><td>\(f(x)-ax\to b\) finie</td><td><b>asymptote oblique \(y=ax+b\)</b></td><td>\(x+1+\frac1x\)</td></tr><tr><td>a ≠ 0</td><td>\(f(x)-ax\to\pm\infty\)</td><td>branche parabolique de direction \(y=ax\)</td><td>\(x+\ln x\)</td></tr></table></div><p><b>Raccourci :</b> si tu arrives à écrire \(f(x)=ax+b+\varepsilon(x)\) avec \(\varepsilon(x)\to0\), tu as l’asymptote d’un coup. Et le <b>signe de ε(x)</b> donne la position. En −∞, on refait exactement la même chose.</p><div class="coquille"><b>Précisions, page 14 :</b> définition 34, le cas −∞ se traite pareil. Définition 36, la parenthèse après « b ∈ ℝ » est en trop. Il reste un cas que le poly ne nomme pas : f(x) − ax peut n’avoir <b>aucune</b> limite, par exemple x + cos x.</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Branche infinie en +∞ de \(f(x)=\dfrac{x^2+1}{x-1}\).</p><ol class="steps"><li>\(f(x)\sim\frac{x^2}x=x\to+\infty\).</li>
+<li><b>Étape 1 :</b> \(\frac{f(x)}x=\frac{x^2+1}{x^2-x}\to1\) : \(a=1\).</li>
+<li><b>Étape 2 :</b> \(f(x)-x=\frac{x^2+1-x^2+x}{x-1}=\frac{x+1}{x-1}\to1\) : \(b=1\).</li>
+<li><b>Asymptote oblique \(y=x+1\).</b> Position : \(f(x)-(x+1)=\frac{2}{x-1}>0\) pour \(x>1\), courbe au-dessus.</li></ol></div>
+<div class="act" data-widget="branches"><h3>🎯 Activité : prends du recul</h3><p class="consigne">Recule jusqu’à x = 100 000. Les deux calculs s’affichent en direct.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Vérifie d’abord que f(x) → ±∞. Si la limite est finie, c’est une asymptote <b>horizontale</b>.</li><li>\(\frac{f(x)}x\to a\) ne suffit <b>pas</b> pour une asymptote oblique : \(x+\ln x\). L’étape 2 est obligatoire.</li><li>b est la limite de \(f(x)-ax\), pas de \(f(x)\).</li><li>En −∞, attention à √(x²) = −x.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Nature de la branche en +∞ de \(x^3\), \(\ln x\) et \(3x-1+\frac2x\).
+<details class="hint"><summary>💡 Un indice</summary><div>Étape 1.</div></details><details><summary>Corrigé</summary><div>(Oy) ; (Ox) ; asymptote oblique \(y=3x-1\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Asymptote oblique de \(\frac{2x^2+x}{x+1}\) en +∞.
+<details class="hint"><summary>💡 Un indice</summary><div>Écris \(2x^2+x=(x+1)(2x-1)+1\).</div></details><details><summary>Corrigé</summary><div>\(f(x)=2x-1+\frac1{x+1}\) : \(y=2x-1\), courbe au-dessus.</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Branche infinie de \(\sqrt{x^2+4x}\) en +∞.
+<details class="hint"><summary>💡 Un indice</summary><div>Étape 2 avec la conjuguée.</div></details><details><summary>Corrigé</summary><div>\(\frac{f(x)}x=\sqrt{1+\frac4x}\to1\). \(f(x)-x=\frac{4x}{\sqrt{x^2+4x}+x}\to2\). Asymptote \(y=x+2\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext15"><div class="pxhead"><span class="pxnum">Exercice type 15</span> une racine et deux asymptotes</div>
+<div class="enonce"><p>Soit \(f(x)=x+\sqrt{x^2-1}\). a) Montrer que la droite \(y=2x\) est asymptote à la courbe en +∞, et étudier la position. b) Déterminer l’asymptote en −∞.</p><p class="poly">Source : Outils mathématiques 1, TD 5 « Branches infinies » (Moodle de l’Université de Montpellier), exercice 1.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>y = ax + b est asymptote ⟺ f(x) − (ax + b) → 0.</li><li>Quantité conjuguée.</li><li>\(\sqrt{x^2-1}\geqslant0\), même quand x est négatif.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>L’équation est donnée : inutile de faire les deux étapes, on montre directement que la <b>différence</b> tend vers 0.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>a) \(f(x)-2x=\sqrt{x^2-1}-x\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>b) En −∞, \(x\) et \(\sqrt{x^2-1}\) ont des signes opposés : que devient la somme ?</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>\(D=\,]{-\infty}\,;-1]\cup[1\,;+\infty[\).</li>
+<li><b>a)</b> \(f(x)-2x=\sqrt{x^2-1}-x=\frac{(x^2-1)-x^2}{\sqrt{x^2-1}+x}=\frac{-1}{\sqrt{x^2-1}+x}\).</li>
+<li>En +∞, le bas tend vers +∞ : la différence tend vers 0. <b>\(y=2x\) est asymptote en +∞.</b></li>
+<li>Pour \(x\geqslant1\), le bas est positif, donc \(f(x)-2x\lt0\) : la courbe est <b>en dessous</b>.</li>
+<li><b>b)</b> En −∞ : F.I. −∞ + ∞. Conjuguée : \(f(x)=\frac{x^2-(x^2-1)}{x-\sqrt{x^2-1}}=\frac1{x-\sqrt{x^2-1}}\).</li>
+<li>Le bas tend vers −∞ − ∞ = −∞, donc \(f(x)\to0\) : <b>asymptote horizontale \(y=0\) en −∞</b>, courbe en dessous.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>La même formule donne une oblique d’un côté et une horizontale de l’autre.</li><li>La conjuguée fait le travail dans les deux cas.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> \(f(x)=\sqrt{x^2+1}-x\) : asymptotes en +∞ et en −∞.
+<details><summary>Corrigé</summary><div>En +∞ : \(\frac1{\sqrt{x^2+1}+x}\to0\), \(y=0\). En −∞ : \(f(x)+2x=\sqrt{x^2+1}+x=\frac1{\sqrt{x^2+1}-x}\to0\), donc \(y=-2x\).</div></details></div>
+</div>
+<div class="profex" id="ext16"><div class="pxhead"><span class="pxnum">Exercice type 16</span> quatre branches, quatre conclusions</div>
+<div class="enonce"><p>Étudier toutes les asymptotes et branches infinies de : a) \(\ln(e^x+e^{-x})\) ; b) \(\dfrac{x(x-1)^2}{x^2-1}\) ; c) \(\ln x-3x\) ; d) \(\sqrt x+\ln x\).</p><p class="poly">Source : ECE3 Lycée Carnot, feuille n° 10 (2012), exercice 2 (fonctions f₃ à f₆).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Les deux étapes f(x)/x puis f(x) − ax.</li><li>Fonction paire : symétrie par rapport à (Oy).</li><li>ln(ab) = ln a + ln b.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Domaine, limites aux bornes, puis les deux étapes quand la limite est infinie en ±∞.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>a) \(e^x+e^{-x}=e^x(1+e^{-2x})\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>b) Simplifie par \(x-1\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>a)</b> \(D=\mathbb R\), fonction paire. \(f(x)=\ln\big(e^x(1+e^{-2x})\big)=x+\ln(1+e^{-2x})\). Le dernier terme tend vers 0 en +∞ : <b>asymptote \(y=x\) en +∞</b>, courbe au-dessus. Par parité, <b>\(y=-x\) en −∞</b>.</li>
+<li><b>b)</b> \(D=\mathbb R\setminus\{-1,1\}\), et \(f(x)=\frac{x(x-1)}{x+1}\). En 1 : limite 0, pas d’asymptote (prolongeable). En −1 : le haut tend vers 2, limites −∞ à gauche et +∞ à droite, <b>verticale \(x=-1\)</b>.</li>
+<li>En ±∞ : \(\frac{f(x)}x=\frac{x-1}{x+1}\to1\), puis \(f(x)-x=\frac{-2x}{x+1}\to-2\). <b>Oblique \(y=x-2\)</b> des deux côtés. \(f(x)-(x-2)=\frac2{x+1}\) : au-dessus si \(x>-1\), en dessous si \(x\lt-1\).</li>
+<li><b>c)</b> \(D=\,]0\,;+\infty[\). En \(0^+\) : −∞, <b>verticale \(x=0\)</b>. En +∞ : \(f(x)=x\left(\frac{\ln x}x-3\right)\to-\infty\), \(\frac{f(x)}x\to-3\), puis \(f(x)+3x=\ln x\to+\infty\) : <b>branche parabolique de direction \(y=-3x\)</b>.</li>
+<li><b>d)</b> \(D=\,]0\,;+\infty[\). En \(0^+\) : −∞, <b>verticale \(x=0\)</b>. En +∞ : +∞, et \(\frac{f(x)}x=\frac1{\sqrt x}+\frac{\ln x}x\to0\) : <b>branche parabolique de direction (Ox)</b>.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>En a), factoriser dans le ln donne l’asymptote sans aucune étape.</li><li>c) et le cas x + ln x montrent pourquoi l’étape 2 est obligatoire.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Branche en +∞ de \(x-\sqrt{2x}\) (feuille de Montpellier, exercice 2).
+<details><summary>Corrigé</summary><div>\(\frac{f(x)}x=1-\sqrt{\frac2x}\to1\) ; \(f(x)-x=-\sqrt{2x}\to-\infty\) : branche parabolique de direction \(y=x\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>Étape 1 : f(x)/x → a. Étape 2 : f(x) − ax → b.</li><li>∞ → (Oy) ; 0 → (Ox) ; a et b finis → y = ax + b.</li><li>Position : signe de f(x) − (ax + b).</li></ul></div>
+<div class="quiz" id="qd2" data-label="Maths 6 · D2 Branches infinies"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="1" data-part="D2 oblique">\(f(x)=2x+3-\frac5x\). L’asymptote en +∞ est :<ul><li>\(y=2x+3\)</li><li>\(y=2x\)</li><li>\(y=3\)</li><li>\(y=2x-5\)</li></ul><p class="e">\(-\frac5x\to0\). La courbe est en dessous.</p></div>
+<div data-a="3" data-part="D2 parabolique">\(\frac{f(x)}x\to0\) et \(f(x)\to+\infty\). C’est une branche parabolique de direction :<ul><li>(Oy)</li><li>y = x</li><li>(Ox)</li><li>aucune</li></ul><p class="e">Comme √x ou ln x.</p></div>
+<div data-a="2" data-part="D2 étape 2">\(f(x)=x+\sqrt x\) en +∞ :<ul><li>asymptote y = x</li><li>branche parabolique de direction y = x</li><li>branche de direction (Ox)</li><li>asymptote y = x + 1</li></ul><p class="e">\(\frac{f(x)}x\to1\) mais \(f(x)-x=\sqrt x\to+\infty\).</p></div>
+</div></div>
+</section>
+<div class="next"><a href="equivalents.html">← C · Équivalents</a><a href="essentiel.html">L’essentiel →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 6 · Limites et comparaison de fonctions ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>

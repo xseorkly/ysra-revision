@@ -14,6 +14,7 @@ Le site est accessible via GitHub Pages : https://xseorkly.github.io/ysra-revisi
   - Les exercices de la feuille du prof (05.1 à 05.11) sont corrigés dans les fiches B et C (blocs `.profex`, ancres `#ex05-…`), avec un tableau récapitulatif dans `maths/index.html#exos-prof`.
   - `maths/app.js` : QCM, graphes et activités interactives ; formules affichées avec KaTeX (jsDelivr) ; `maths/suivi.js` : même suivi Apps Script que les autres pages (site « Maths chap 5 »).
   - Format des questions dans les pages : `<div data-a="2" data-part="A4">énoncé<ul><li>choix…</li></ul><p class="e">explication</p></div>` (`data-a` = numéro(s) des bonnes réponses, à partir de 1).
+- `maths/chapitre-6/` : **Limites et comparaison de fonctions** (CPES L1, chapitre 6), même modèle : `synthese.html`, `limites.html` (A1-A3), `calculer.html` (B1-B4), `equivalents.html` (C1-C3), `branches-infinies.html` (D1-D2), `essentiel.html`, `qcm.html` (banque de 60), `devoir.html`. Pas de TD fourni : 16 exercices types sourcés (ancres `#ext1` à `#ext16`), activités et réglages dans `app6.js`.
 - `maths/chapitre-7/` : **Bijections et continuité** (CPES L1, chapitre 7), même modèle que le chapitre 5.
   - `bijections.html` (partie A, fiches A1-A5), `continuite.html` (partie B, B1-B4), `theoreme-bijection.html` (partie C, C1-C2), `essentiel.html`, `qcm.html` (25 questions tirées dans une banque de 63), `devoir.html` (7 exercices sourcés).
   - Exercices du prof 07.1 à 07.11 dans les fiches (ancres `#ex07-…`), récapitulatif dans `index.html#exos-prof`.

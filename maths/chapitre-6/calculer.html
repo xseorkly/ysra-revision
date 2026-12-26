@@ -1,0 +1,207 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B · Calculer une limite — Maths 6</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app6.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<style>:root{--c:var(--cB)}</style>
+</head><body>
+<header class="top"><div class="k">Partie B</div><h1>Calculer une limite</h1><p>Les règles d’opérations, les quatre formes indéterminées et comment s’en sortir, les gendarmes, et les fonctions monotones.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="../chapitre-8/">Chapitre 8</a><a href="../chapitre-15/">Chapitre 15</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="limites.html">A · Limites</a><a href="calculer.html" aria-current="page">B · Calculer</a><a href="equivalents.html">C · Équivalents</a><a href="branches-infinies.html">D · Branches infinies</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="toc"><h2>Dans cette partie (poly : § 6.2, pages 5 à 8)</h2><ol><li><a href="#b1">Opérations et formes indéterminées</a></li><li><a href="#b2">Lever une forme indéterminée</a></li><li><a href="#b3">Inégalités et gendarmes</a></li><li><a href="#b4">Fonctions monotones</a></li></ol></div>
+
+<!-- ===================== B1 ===================== -->
+<section class="notion" id="b1"><h2><span class="num">B1</span> Opérations et formes indéterminées</h2><p class="poly">Poly : tableaux page 5, théorème 11 page 6</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>On calcule la limite de chaque morceau, puis on assemble. Ça marche <b>sauf dans quatre cas</b>, où les morceaux se battent et où le résultat dépend de qui est le plus fort.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Tir à la corde. +∞ + ∞ : les deux tirent du même côté, on sait qui gagne. +∞ − ∞ : ils tirent l’un contre l’autre. On ne peut pas savoir sans connaître leur force. C’est une <b>forme indéterminée</b>.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><p><b>Les quatre formes indéterminées :</b></p><div class="defbox">\[\infty-\infty\qquad\quad0\times\infty\qquad\quad\frac\infty\infty\qquad\quad\frac00\]</div><div class="scroll"><table><tr><th>Pas indéterminé</th><th>Résultat</th></tr><tr><td>ℓ + ∞</td><td>∞</td></tr><tr><td>ℓ × ∞ avec ℓ ≠ 0</td><td>∞ (règle des signes)</td></tr><tr><td>ℓ / ∞</td><td>0</td></tr><tr><td>\(\frac{\ell}{0^+}\) ou \(\frac{\ell}{0^-}\) avec ℓ ≠ 0</td><td>∞ (règle des signes)</td></tr><tr><td>\(\frac0\infty\)</td><td>0</td></tr><tr><td>\(\frac\infty{0^\pm}\)</td><td>∞</td></tr></table></div><p><b>Composée</b> (théorème 11) : si \(f(x)\to b\) quand \(x\to a\), et \(g(u)\to c\) quand \(u\to b\), alors \(g(f(x))\to c\). On remplace l’intérieur par u.</p><p><b>Et les puissances ?</b> Quand l’exposant dépend de x, on écrit \(a^b=e^{b\ln a}\) (la note manuscrite de la page 9). On voit alors que \(1^\infty\), \(0^0\) et \(\infty^0\) cachent un \(0\times\infty\) : ce sont aussi des formes indéterminées.</p><div class="coquille"><b>Précisions sur les tableaux de la page 5 :</b> dans « limite de l’inverse », si f tend vers 0 <b>en changeant de signe</b>, il n’y a pas de limite. Si tu connais le signe, lis les colonnes 0⁺ ou 0⁻. Dans « limite du quotient », la case « ∞ » se lit ±∞ : le signe vient de la règle des signes.</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Limites de \(f(x)=\ln(e^{-2x}+1)\) en +∞ et −∞ (exemple du poly).</p><ol class="steps"><li>Je pose \(u=e^{-2x}+1\).</li>
+<li>En +∞ : \(e^{-2x}\to0\), donc \(u\to1\) et \(\ln u\to\ln1=\) <b>0</b>.</li>
+<li>En −∞ : \(-2x\to+\infty\), donc \(u\to+\infty\) et \(\ln u\to\) <b>+∞</b>.</li></ol></div>
+<div class="act" data-widget="fi"><h3>🎯 Activité : indéterminée ou pas ?</h3><p class="consigne">Pour chaque fonction, décide si les règles donnent la réponse, ou s’il faut travailler.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Écrire « ∞ − ∞ = 0 » ou « ∞/∞ = 1 » : <b>interdit</b>. Écris « F.I. », puis transforme.</li><li>\(\frac10\) ne veut rien dire tant que tu n’as pas dit \(0^+\) ou \(0^-\).</li><li>\(\frac0\infty\) et \(\frac\infty0\) ne sont <b>pas</b> indéterminées.</li><li>\(1^\infty\) n’est pas 1 : \(\left(1+\frac1x\right)^x\to e\).</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Limites en +∞ de \(x^2+e^x\), \(\frac3{x+1}\) et \(-2\sqrt x\).
+<details class="hint"><summary>💡 Un indice</summary><div>Rien d’indéterminé.</div></details><details><summary>Corrigé</summary><div>+∞, 0 et −∞.</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Limites de \(\frac{x+2}{x-3}\) en \(3^-\) et \(3^+\).
+<details class="hint"><summary>💡 Un indice</summary><div>Signe du bas.</div></details><details><summary>Corrigé</summary><div>Le haut tend vers 5. En \(3^-\), \(x-3\to0^-\) : −∞. En \(3^+\) : +∞.</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Limite de \(e^{-1/x^2}\) en 0.
+<details class="hint"><summary>💡 Un indice</summary><div>\(u=-\frac1{x^2}\).</div></details><details><summary>Corrigé</summary><div>\(-\frac1{x^2}\to-\infty\) (des deux côtés), et \(e^u\to0\) quand \(u\to-\infty\). Limite 0.</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext5"><div class="pxhead"><span class="pxnum">Exercice type 5</span> une fonction, cinq limites</div>
+<div class="enonce"><p>Soit \(f(x)=\dfrac{x^2+|x|}{x^2-|x|}\). Étudier les limites de f en −∞, −1, 0, 1 et +∞.</p><p class="poly">Source : BCPST1 Lycée Fénelon, TD n° 18 (2021-2022), exercice sur les limites en des points précis.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>\(|x|^2=x^2\).</li><li>Signe d’un dénominateur qui s’annule.</li><li>Une fonction paire a les mêmes limites en a et −a (gauche et droite échangées).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Avant de calculer, on <b>simplifie</b>. Avec \(x^2=|x|^2\), on peut factoriser |x|.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(x^2+|x|=|x|(|x|+1)\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>f est paire : il suffit d’étudier 0, 1 et +∞.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>\(D=\mathbb R\setminus\{-1,0,1\}\). Pour \(x\in D\) : \(f(x)=\frac{|x|(|x|+1)}{|x|(|x|-1)}=\frac{|x|+1}{|x|-1}\).</li>
+<li><b>En 0 :</b> \(\frac{0+1}{0-1}=\) <b>−1</b>. (F.I. 0/0 au départ, levée par la simplification. f est prolongeable en 0.)</li>
+<li><b>En 1 :</b> le haut tend vers 2. \(|x|-1\to0^-\) à gauche, \(0^+\) à droite. Limites <b>−∞ à gauche, +∞ à droite</b>.</li>
+<li><b>En −1 :</b> f est paire. \(x\to(-1)^-\) correspond à \(|x|\to1^+\) : <b>+∞ à gauche, −∞ à droite</b>.</li>
+<li><b>En +∞ :</b> \(f(x)=\frac{1+\frac1{|x|}}{1-\frac1{|x|}}\to\) <b>1</b>. Par parité, <b>1</b> aussi en −∞.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Simplifier d’abord : la moitié des F.I. disparaissent.</li><li>La parité divise le travail par deux, mais elle échange gauche et droite.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Mêmes questions pour \(\dfrac{x^2-|x|}{x^2+2|x|}\) en 0 et en ±∞.
+<details><summary>Corrigé</summary><div>\(=\frac{|x|-1}{|x|+2}\) pour \(x\neq0\). En 0 : \(-\frac12\). En ±∞ : 1.</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>Quatre F.I. : \(\infty-\infty\), \(0\times\infty\), \(\frac\infty\infty\), \(\frac00\).</li><li>Exposant variable : \(a^b=e^{b\ln a}\).</li><li>\(\frac\ell0\) : chercher le signe du zéro.</li></ul></div>
+<div class="quiz" id="qb1" data-label="Maths 6 · B1 Opérations"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="B1 formes indéterminées">Laquelle n’est pas une forme indéterminée ?<ul><li>∞ − ∞</li><li>0 × ∞</li><li>\(\frac0\infty\)</li><li>\(\frac00\)</li></ul><p class="e">\(0\times\frac1\infty=0\times0=0\).</p></div>
+<div data-a="1" data-part="B1 quotient">\(\displaystyle\lim_{x\to0^-}\frac{x-4}x\) vaut :<ul><li>+∞</li><li>−∞</li><li>1</li><li>−4</li></ul><p class="e">\(\frac{-4}{0^-}=+\infty\).</p></div>
+<div data-a="2" data-part="B1 composée">\(\displaystyle\lim_{x\to+\infty}\ln\left(1+\frac3x\right)\) vaut :<ul><li>ln 3</li><li>0</li><li>1</li><li>+∞</li></ul><p class="e">\(u=1+\frac3x\to1\) et \(\ln1=0\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== B2 ===================== -->
+<section class="notion" id="b2"><h2><span class="num">B2</span> Lever une forme indéterminée</h2><p class="poly">Méthodes utilisées dans tout le chapitre (croissances comparées : poly page 10)</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Une F.I. n’est pas une réponse : c’est un ordre, « <b>transforme</b> l’expression ». Il y a trois transformations de base, puis les équivalents (partie C).</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Dans une course à l’infini, tout le monde va à l’infini, mais pas à la même vitesse. ln x va à pied, les puissances de x en voiture, et eˣ en fusée. Quand deux infinis s’affrontent, le plus rapide décide.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="scroll"><table><tr><th>Je vois</th><th>Je fais</th><th>Exemple</th></tr><tr><td>polynôme ou fraction en ±∞</td><td>je factorise par le plus haut degré</td><td>\(x^3-x=x^3\left(1-\frac1{x^2}\right)\)</td></tr><tr><td>0/0 avec des polynômes en a</td><td>je factorise par (x − a) et je simplifie</td><td>\(\frac{x^2-4}{x-2}=x+2\)</td></tr><tr><td>√… − √…</td><td>je multiplie par la quantité <b>conjuguée</b></td><td>\(\sqrt A-\sqrt B=\frac{A-B}{\sqrt A+\sqrt B}\)</td></tr><tr><td>ln, puissance et exponentielle</td><td><b>croissances comparées</b></td><td>\(\frac{\ln x}x\to0\)</td></tr><tr><td>exposant variable</td><td>\(a^b=e^{b\ln a}\)</td><td>\(x^{1/x}=e^{\frac{\ln x}x}\)</td></tr></table></div><p><b>Croissances comparées</b> (pour a > 0 et b > 0) :</p><div class="defbox">\[\frac{(\ln x)^b}{x^a}\xrightarrow[+\infty]{}0\qquad\frac{x^b}{e^{ax}}\xrightarrow[+\infty]{}0\qquad x^a|\ln x|^b\xrightarrow[0^+]{}0\qquad|x|^be^{ax}\xrightarrow[-\infty]{}0\]</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>\(\displaystyle\lim_{x\to+\infty}\left(\sqrt{x+1}-\sqrt x\right)\).</p><ol class="steps"><li>∞ − ∞ : F.I. avec des racines, donc quantité conjuguée.</li>
+<li>\(\sqrt{x+1}-\sqrt x=\frac{(x+1)-x}{\sqrt{x+1}+\sqrt x}=\frac1{\sqrt{x+1}+\sqrt x}\).</li>
+<li>Le bas tend vers +∞ : la limite est <b>0</b>.</li></ol></div>
+<div class="card"><h3><span class="ic">✍️</span> Deuxième exemple : factoriser par le plus fort</h3><p>\(\displaystyle\lim_{x\to+\infty}(x-e^x)\).</p><ol class="steps"><li>∞ − ∞. Qui est le plus fort ? \(e^x\). Je le mets en facteur : \(x-e^x=e^x\left(\frac x{e^x}-1\right)\).</li>
+<li>\(\frac x{e^x}\to0\) (croissances comparées), donc la parenthèse tend vers −1.</li>
+<li>\(+\infty\times(-1)\) : la limite est <b>−∞</b>.</li></ol></div>
+<div class="act" data-widget="course"><h3>🎯 Activité : la course à l’infini</h3><p class="consigne">Choisis deux coureurs et fais grandir x (il va jusqu’à 631). Regarde le quotient.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Les croissances comparées en 0 concernent <b>x ln x</b>, pas \(\frac{\ln x}x\), qui n’est pas indéterminée en 0⁺.</li><li>Quantité conjuguée : on multiplie en haut <b>et</b> en bas.</li><li>\(\sqrt{x^2}=|x|\) : en −∞, c’est \(-x\) !</li><li>Écris le nom de la F.I. avant de transformer : ça montre au correcteur que tu l’as vue.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> \(\displaystyle\lim_{x\to+\infty}\frac{3x^2-x}{x^2+5}\) et \(\displaystyle\lim_{x\to3}\frac{x^2-9}{x^2-3x}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Factorise par \(x^2\), puis par \(x-3\).</div></details><details><summary>Corrigé</summary><div>\(\frac{3-\frac1x}{1+\frac5{x^2}}\to3\). \(\frac{(x-3)(x+3)}{x(x-3)}=\frac{x+3}x\to2\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> \(\displaystyle\lim_{x\to+\infty}\left(\sqrt{x^2+x}-x\right)\).
+<details class="hint"><summary>💡 Un indice</summary><div>Conjuguée, puis factorise x.</div></details><details><summary>Corrigé</summary><div>\(\frac x{\sqrt{x^2+x}+x}=\frac1{\sqrt{1+\frac1x}+1}\to\frac12\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> \(\displaystyle\lim_{x\to0^+}x^x\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(x^x=e^{x\ln x}\).</div></details><details><summary>Corrigé</summary><div>\(x\ln x\to0\) (croissances comparées), donc \(x^x\to e^0=1\).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext6"><div class="pxhead"><span class="pxnum">Exercice type 6</span> sept formes indéterminées</div>
+<div class="enonce"><p>Calculer : a) \(\displaystyle\lim_{x\to2}\dfrac{2x^3-4x^2+x-2}{x^2-4}\) ; b) \(\displaystyle\lim_{x\to-1}\dfrac{x^3+x^2-x-1}{x^3-3x-2}\) ; c) \(\displaystyle\lim_{x\to+\infty}\left(\sqrt{x+5}-\sqrt{x-3}\right)\) ; d) \(\displaystyle\lim_{x\to+\infty}\left(\ln(x^2+1)-2\ln x\right)\) ; e) \(\displaystyle\lim_{x\to+\infty}\left(\sqrt{x^2+2}-3x\right)\) ; f) \(\displaystyle\lim_{x\to+\infty}x^4e^{-\sqrt x}\) ; g) \(\displaystyle\lim_{x\to+\infty}\dfrac{e^{3x+1}}{(\ln x)^4}\).</p><p class="poly">Source : Lycées Eiffel (feuille 10, exercice 1), Carnot (feuille 10, exercice 1) et Fénelon (TD 18, exercice 2).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Si un polynôme s’annule en a, il se factorise par (x − a).</li><li>Quantité conjuguée.</li><li>Croissances comparées et changement de variable.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On nomme la F.I., et le tableau de la fiche dit quelle transformation faire.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>a) \(2x^3-4x^2=2x^2(x-2)\). b) −1 est racine <b>double</b> en bas.</div></details><details class="hint"><summary>💡 Indice 2</summary><div>d) \(2\ln x=\ln(x^2)\). f) Pose \(u=\sqrt x\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>a)</b> 0/0. \(\frac{2x^2(x-2)+(x-2)}{(x-2)(x+2)}=\frac{2x^2+1}{x+2}\to\) <b>\(\frac94\)</b>.</li>
+<li><b>b)</b> 0/0. En haut : \(x^2(x+1)-(x+1)=(x+1)(x^2-1)=(x+1)^2(x-1)\). En bas : \(x^3-3x-2=(x+1)^2(x-2)\). Reste \(\frac{x-1}{x-2}\to\frac{-2}{-3}=\) <b>\(\frac23\)</b>.</li>
+<li><b>c)</b> ∞ − ∞. \(\frac{(x+5)-(x-3)}{\sqrt{x+5}+\sqrt{x-3}}=\frac8{\sqrt{x+5}+\sqrt{x-3}}\to\) <b>0</b>.</li>
+<li><b>d)</b> ∞ − ∞. \(\ln(x^2+1)-\ln(x^2)=\ln\left(1+\frac1{x^2}\right)\to\ln1=\) <b>0</b>.</li>
+<li><b>e)</b> ∞ − ∞. Pour \(x>0\) : \(x\left(\sqrt{1+\frac2{x^2}}-3\right)\). La parenthèse tend vers \(1-3=-2\) : <b>−∞</b>. (Pas besoin de conjuguée : les deux termes n’ont pas la même force.)</li>
+<li><b>f)</b> ∞ × 0. Avec \(u=\sqrt x\to+\infty\) : \(x^4=u^8\), donc \(\frac{u^8}{e^u}\to\) <b>0</b>.</li>
+<li><b>g)</b> ∞/∞. L’exponentielle bat le logarithme : \(e\times\frac{e^{3x}}{x}\times\frac x{(\ln x)^4}\to\) <b>+∞</b>.</li></ol><p class="verif">🔎 b) \((x+1)^2(x-2)=(x^2+2x+1)(x-2)=x^3-3x-2\) ✔.</p></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Une racine double en bas demande de factoriser deux fois.</li><li>La conjuguée ne sert que si les deux racines ont la <b>même force</b> (c), sinon on factorise (e).</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> \(\displaystyle\lim_{x\to+\infty}\left(\sqrt{x^2+2x+1}-x\right)\), puis la même en −∞.
+<details><summary>Corrigé</summary><div>\(\sqrt{(x+1)^2}=|x+1|\). En +∞ : \(x+1-x=1\). En −∞ : \(-x-1-x=-2x-1\to+\infty\).</div></details></div>
+</div>
+<div class="profex" id="ext7"><div class="pxhead"><span class="pxnum">Exercice type 7</span> quand l’exposant dépend de x</div>
+<div class="enonce"><p>Calculer : a) \(\displaystyle\lim_{x\to+\infty}\left(1+\dfrac1x\right)^x\) ; b) \(\displaystyle\lim_{x\to0^+}\left(1+\dfrac1x\right)^x\) ; c) \(\displaystyle\lim_{x\to+\infty}x^{1/x}\) ; d) \(\displaystyle\lim_{x\to0}(1+x)^{1/x}\).</p><p class="poly">Source : Lycées Carnot (exercice 4, fonction h), Eiffel (exercice 1) et Fénelon (exercice 1).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>\(u^v=e^{v\ln u}\) pour \(u>0\).</li><li>\(\frac{\ln(1+u)}u\to1\) quand \(u\to0\).</li><li>exp est continue : on passe à la limite dans l’exposant.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On écrit <b>toujours</b> la forme exponentielle, puis on calcule la limite de l’exposant tout seul.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>a) \(x\ln\left(1+\frac1x\right)\) : pose \(u=\frac1x\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>b) \(\ln\left(1+\frac1x\right)=\ln(x+1)-\ln x\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>a)</b> F.I. \(1^\infty\). \(x\ln\left(1+\frac1x\right)=\frac{\ln(1+u)}u\) avec \(u=\frac1x\to0^+\) : tend vers 1. Limite \(e^1=\) <b>e</b>.</li>
+<li><b>b)</b> F.I. \(\infty^0\). \(x\ln\left(1+\frac1x\right)=x\ln(x+1)-x\ln x\to0-0=0\). Limite \(e^0=\) <b>1</b>.</li>
+<li><b>c)</b> F.I. \(\infty^0\). \(\frac{\ln x}x\to0\). Limite <b>1</b>.</li>
+<li><b>d)</b> F.I. \(1^\infty\). \(\frac1x\ln(1+x)\to1\). Limite <b>e</b>. C’est a), avec x à la place de 1/x.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>\(1^\infty\) ne vaut pas 1. a) et d) donnent e, c’est une définition possible du nombre e.</li><li>La base doit être strictement positive pour prendre son ln.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> \(\displaystyle\lim_{x\to+\infty}\left(1+\frac3x\right)^x\).
+<details><summary>Corrigé</summary><div>\(x\ln\left(1+\frac3x\right)=3\times\frac{\ln(1+u)}u\) avec \(u=\frac3x\). Tend vers 3 : limite \(e^3\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>Factoriser par le plus fort, conjuguée, croissances comparées, a^b = e^(b ln a).</li><li>En +∞ : ln x ≪ puissances ≪ eˣ.</li><li>x ln x → 0 en 0⁺.</li></ul></div>
+<div class="quiz" id="qb2" data-label="Maths 6 · B2 Lever une F.I."><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="1" data-part="B2 croissances comparées">\(\displaystyle\lim_{x\to+\infty}\frac{x^{100}}{e^x}\) vaut :<ul><li>0</li><li>+∞</li><li>100</li><li>1</li></ul><p class="e">L’exponentielle finit toujours par gagner.</p></div>
+<div data-a="4" data-part="B2 conjuguée">\(\displaystyle\lim_{x\to+\infty}(\sqrt{x+2}-\sqrt x)\) vaut :<ul><li>+∞</li><li>2</li><li>1</li><li>0</li></ul><p class="e">\(\frac2{\sqrt{x+2}+\sqrt x}\).</p></div>
+<div data-a="3" data-part="B2 factoriser">\(\displaystyle\lim_{x\to1}\frac{x^3-1}{x-1}\) vaut :<ul><li>0</li><li>1</li><li>3</li><li>+∞</li></ul><p class="e">\(x^3-1=(x-1)(x^2+x+1)\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== B3 ===================== -->
+<section class="notion" id="b3"><h2><span class="num">B3</span> Inégalités et gendarmes</h2><p class="poly">Poly : théorèmes 12 à 19, pages 6 à 8</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Quand on ne sait pas calculer une limite, on <b>coince</b> la fonction entre deux autres qui ont la même limite.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Deux gendarmes encadrent un suspect et marchent tous les deux vers le commissariat. Le suspect n’a pas le choix : il va au commissariat. C’est vraiment le nom du théorème.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="scroll"><table><tr><th>Théorème</th><th>Ce qu’il dit</th></tr><tr><td><b>Gendarmes</b> (17)</td><td>\(f\leqslant g\leqslant h\), et f et h tendent vers le même \(\ell\) : alors \(g\to\ell\)</td></tr><tr><td><b>Avec valeur absolue</b> (17)</td><td>\(|f(x)-\ell|\leqslant g(x)\) et \(g\to0\) : alors \(f\to\ell\)</td></tr><tr><td><b>Borné × 0</b> (18)</td><td>f bornée et g → 0 : alors f × g → 0</td></tr><tr><td><b>Comparaison</b> (19)</td><td>\(f\leqslant g\) : si \(f\to+\infty\), alors \(g\to+\infty\). Si \(g\to-\infty\), alors \(f\to-\infty\)</td></tr><tr><td><b>Passage à la limite</b> (14 à 16)</td><td>\(f\lt g\) et les limites existent : alors \(\lim f\leqslant\lim g\), avec un <b>≤</b></td></tr><tr><td><b>Bornes et signe</b> (13)</td><td>si \(f\to\ell>0\), alors \(f(x)>0\) tout près de x₀</td></tr></table></div><div class="coquille"><b>Coquille du poly :</b> proposition 13, page 6, deuxième point : si \(\ell>m\), alors \(f(x)>m\) près de x₀ (le poly écrit \(f(x)>M\)). Et le théorème 19, page 8, est titré « limites <b>finies</b> par comparaison » alors qu’il parle de limites <b>infinies</b>.</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>\(\displaystyle\lim_{x\to0}x\sin\frac1x\).</p><ol class="steps"><li>\(\sin\frac1x\) n’a pas de limite en 0 : impossible de faire « produit des limites ».</li>
+<li>Mais \(\left|\sin\frac1x\right|\leqslant1\), donc \(\left|x\sin\frac1x\right|\leqslant|x|\).</li>
+<li>\(|x|\to0\) : d’après les gendarmes, la limite est <b>0</b>.</li></ol></div>
+<div class="act" data-widget="gendarmes"><h3>🎯 Activité : coincée !</h3><p class="consigne">Quatre fonctions difficiles, quatre paires de gendarmes.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Les deux gendarmes doivent avoir la <b>même</b> limite. Sinon, on ne peut rien dire.</li><li>Un seul gendarme suffit pour une limite <b>infinie</b>, jamais pour une limite finie.</li><li>Le « &lt; » devient « ≤ » : \(\frac1x>0\) pour tout \(x>0\), mais sa limite est 0, pas > 0.</li><li>On ne peut passer à la limite dans une inégalité que si les limites <b>existent</b>. Les gendarmes, eux, prouvent l’existence.</li><li>Quand on divise par x, attention au signe de x : l’inégalité se retourne si x &lt; 0.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> \(\displaystyle\lim_{x\to+\infty}\frac{\cos x}{x^2}\).
+<details class="hint"><summary>💡 Un indice</summary><div>Borné × 0.</div></details><details><summary>Corrigé</summary><div>\(\left|\frac{\cos x}{x^2}\right|\leqslant\frac1{x^2}\to0\) : limite 0.</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> \(\displaystyle\lim_{x\to+\infty}(x+\sin x)\).
+<details class="hint"><summary>💡 Un indice</summary><div>Comparaison.</div></details><details><summary>Corrigé</summary><div>\(x+\sin x\geqslant x-1\to+\infty\) : limite +∞.</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> \(\displaystyle\lim_{x\to+\infty}\frac{E(x)}x\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(x-1\lt E(x)\leqslant x\).</div></details><details><summary>Corrigé</summary><div>Pour \(x>0\) : \(1-\frac1x\lt\frac{E(x)}x\leqslant1\). Limite 1.</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext8"><div class="pxhead"><span class="pxnum">Exercice type 8</span> deux encadrements, deux limites fondamentales</div>
+<div class="enonce"><p>a) Montrer que \(\forall x\in\mathbb R\), \(1+x\leqslant e^x\leqslant1+xe^x\). b) Montrer que \(\forall x>-1\), \(\dfrac x{1+x}\leqslant\ln(1+x)\leqslant x\). c) En déduire les limites en 0 de \(\dfrac{e^x-1}x\) et \(\dfrac{\ln(1+x)}x\).</p><p class="poly">Source : ECE3 Lycée Carnot, feuille n° 10 (2012), exercice 3.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Pour prouver une inégalité : étudier la différence, ou réutiliser une inégalité connue.</li><li>Gendarmes.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>La première inégalité est la mère de toutes les autres : on remplace x par \(-x\), puis on passe au ln.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(e^x\leqslant1+xe^x\) : multiplie \(1-x\leqslant e^{-x}\) par \(e^x\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>c) Quand tu divises par x, sépare \(x>0\) et \(x\lt0\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><h4>a)</h4><ol class="steps"><li>\(g(x)=e^x-1-x\). \(g'(x)=e^x-1\), négatif sur \(\mathbb R^-\), positif sur \(\mathbb R^+\). Minimum en 0 : \(g(0)=0\). Donc \(g\geqslant0\), et <b>\(1+x\leqslant e^x\)</b>.</li>
+<li>On remplace x par \(-x\) : \(1-x\leqslant e^{-x}\). On multiplie par \(e^x>0\) : \(e^x-xe^x\leqslant1\), donc <b>\(e^x\leqslant1+xe^x\)</b>.</li></ol><h4>b)</h4><ol class="steps"><li>Soit \(x>-1\). Comme \(1+x\leqslant e^x\) et que ln est croissante : <b>\(\ln(1+x)\leqslant x\)</b>.</li>
+<li>On applique ce résultat à \(\frac1{1+x}=1+\frac{-x}{1+x}\) : \(\ln\frac1{1+x}\leqslant\frac{-x}{1+x}\), donc <b>\(\ln(1+x)\geqslant\frac x{1+x}\)</b>.</li></ol><h4>c)</h4><ol class="steps"><li>\(x\leqslant e^x-1\leqslant xe^x\). Pour \(x>0\) : \(1\leqslant\frac{e^x-1}x\leqslant e^x\). Pour \(x\lt0\), on divise par un négatif : \(e^x\leqslant\frac{e^x-1}x\leqslant1\).</li>
+<li>Dans les deux cas, \(e^x\to1\) : gendarmes, <b>\(\frac{e^x-1}x\to1\)</b>.</li>
+<li>De même, \(\frac{\ln(1+x)}x\) est toujours entre \(\frac1{1+x}\) et 1, qui tendent vers 1 : <b>\(\frac{\ln(1+x)}x\to1\)</b>. ∎</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Ces deux limites donnent les deux équivalents les plus utiles du chapitre (fiche C2).</li><li>\(1+x\leqslant e^x\) et \(\ln(1+x)\leqslant x\) sont à connaître par cœur.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Déduis-en que \(\displaystyle\lim_{x\to+\infty}e^x=+\infty\).
+<details><summary>Corrigé</summary><div>\(e^x\geqslant1+x\to+\infty\) : par comparaison, \(e^x\to+\infty\).</div></details></div>
+</div>
+<div class="profex" id="ext9"><div class="pxhead"><span class="pxnum">Exercice type 9</span> quatre limites par encadrement</div>
+<div class="enonce"><p>Calculer : a) \(\displaystyle\lim_{x\to0}x\,E\left(\dfrac1x\right)\) ; b) \(\displaystyle\lim_{x\to0}x\cos\dfrac1x\) ; c) \(\displaystyle\lim_{x\to+\infty}\dfrac{e^{\cos x}}x\) ; d) \(\displaystyle\lim_{x\to+\infty}\dfrac{\cos(x^2+x-1)}x\).</p><p class="poly">Source : Lycées Eiffel (exercice 1), Champollion (exercice 1) et Fénelon (exercice 4).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>\(u-1\lt E(u)\leqslant u\).</li><li>cos est entre −1 et 1.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On repère le morceau qui oscille ou qui saute, on l’encadre par des <b>constantes</b> ou des fonctions simples, puis on multiplie.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>a) Applique l’encadrement avec \(u=\frac1x\), puis multiplie par x : attention au signe.</div></details><details class="hint"><summary>💡 Indice 2</summary><div>c) \(e^{-1}\leqslant e^{\cos x}\leqslant e\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>a)</b> \(\frac1x-1\lt E\left(\frac1x\right)\leqslant\frac1x\). Si \(x>0\) : \(1-x\lt xE\left(\frac1x\right)\leqslant1\). Si \(x\lt0\) : \(1\leqslant xE\left(\frac1x\right)\lt1-x\). Les bornes tendent vers 1 des deux côtés : <b>1</b>.</li>
+<li><b>b)</b> \(\left|x\cos\frac1x\right|\leqslant|x|\to0\) : <b>0</b>.</li>
+<li><b>c)</b> \(\frac{e^{-1}}x\leqslant\frac{e^{\cos x}}x\leqslant\frac ex\) pour \(x>0\) : <b>0</b>.</li>
+<li><b>d)</b> \(\left|\frac{\cos(\dots)}x\right|\leqslant\frac1x\) pour \(x>0\) : <b>0</b>. Ce qu’il y a dans le cos n’a aucune importance.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>« Bornée × tend vers 0 » règle b), c) et d) en une ligne.</li><li>En a), oublier le cas x &lt; 0 ferait perdre la moitié des points.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> \(\displaystyle\lim_{x\to0}x^2E\left(\frac1x\right)\).
+<details><summary>Corrigé</summary><div>\(x^2E\left(\frac1x\right)=x\times xE\left(\frac1x\right)\to0\times1=0\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>Même limite des deux côtés ⇒ gendarmes.</li><li>Borné × 0 = 0.</li><li>Limite infinie : un seul côté suffit.</li><li>&lt; devient ≤ à la limite.</li></ul></div>
+<div class="quiz" id="qb3" data-label="Maths 6 · B3 Encadrement"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="B3 gendarmes">Pour \(x>0\), \(2-\frac1x\leqslant f(x)\leqslant2+\frac1x\). En +∞, f :<ul><li>tend vers 0</li><li>tend vers 2</li><li>n’a peut-être pas de limite</li><li>tend vers +∞</li></ul><p class="e">Les deux gendarmes tendent vers 2.</p></div>
+<div data-a="1" data-part="B3 borné">\(\displaystyle\lim_{x\to+\infty}e^{-x}\sin(x^3)\) vaut :<ul><li>0</li><li>1</li><li>elle n’existe pas</li><li>+∞</li></ul><p class="e">Bornée × 0.</p></div>
+<div data-a="4" data-part="B3 inégalités">\(f(x)>1\) pour tout x, et \(f(x)\to\ell\). Alors :<ul><li>\(\ell>1\)</li><li>\(\ell=1\)</li><li>\(\ell\lt1\)</li><li>\(\ell\geqslant1\)</li></ul><p class="e">Exemple : \(1+\frac1x\to1\).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== B4 ===================== -->
+<section class="notion" id="b4"><h2><span class="num">B4</span> Fonctions monotones</h2><p class="poly">Poly : théorème 20 et remarques, page 8</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>Une fonction qui ne fait que <b>monter</b> n’a que deux destins : buter contre un plafond, ou partir à +∞. Dans les deux cas, elle a une limite.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Tu montes un escalier sans jamais redescendre. Soit il y a un plafond, et tu t’en approches de plus en plus. Soit il n’y en a pas, et tu montes sans fin. Mais tu ne peux pas hésiter éternellement.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox"><b>Théorème 20.</b> Si f est monotone sur ]a ; b[, alors f a toujours une limite en a et en b (finie ou infinie).</div><p>Les huit remarques de la page 8 se résument à ce tableau. Inutile de les apprendre une par une : fais un petit dessin.</p><div class="scroll"><table><tr><th>f sur ]a ; b[</th><th>en b (à droite)</th><th>en a (à gauche)</th></tr><tr><td>croissante</td><td>majorée → limite finie = sup f ; sinon +∞</td><td>minorée → limite finie = inf f ; sinon −∞</td></tr><tr><td>décroissante</td><td>minorée → limite finie = inf f ; sinon −∞</td><td>majorée → limite finie = sup f ; sinon +∞</td></tr></table></div><p><b>sup f</b> : le plus petit des plafonds. <b>inf f</b> : le plus grand des planchers.</p></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Sur \([1\,;+\infty[\), \(f(x)=\frac x{x+1}\). Montrer que f a une limite finie en +∞ sans la calculer.</p><ol class="steps"><li>\(f'(x)=\frac1{(x+1)^2}>0\) : f est croissante.</li>
+<li>\(x\lt x+1\), donc \(f(x)\lt1\) : f est majorée par 1.</li>
+<li>Croissante et majorée : f a une <b>limite finie</b> en +∞, et cette limite est \(\leqslant1\).</li>
+<li>(En calculant, on trouve 1. Mais le théorème seul ne le dit pas.)</li></ol></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>« Croissante et majorée par 5 » ne donne <b>pas</b> « limite 5 ». Seulement « limite finie ≤ 5 ».</li><li>Le théorème donne l’existence, jamais la valeur.</li><li>f bornée ne suffit pas : cos est bornée et n’a pas de limite en +∞. C’est la monotonie qui fait tout.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> f est décroissante sur \([0\,;+\infty[\) et \(f\geqslant0\). Que dire en +∞ ?
+<details class="hint"><summary>💡 Un indice</summary><div>Décroissante et minorée.</div></details><details><summary>Corrigé</summary><div>f a une limite finie ℓ ≥ 0.</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> f est croissante sur ℝ et non majorée. Limite en +∞ ?
+<details class="hint"><summary>💡 Un indice</summary><div>Pas de plafond.</div></details><details><summary>Corrigé</summary><div>+∞ (remarque R5).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> f est croissante sur ℝ et \(f(x)\to2\) en +∞. Montre que \(f(x)\leqslant2\) pour tout x.
+<details class="hint"><summary>💡 Un indice</summary><div>Fixe x, et prends \(y\geqslant x\).</div></details><details><summary>Corrigé</summary><div>Pour tout \(y\geqslant x\), \(f(x)\leqslant f(y)\). On fait tendre y vers +∞ (x est fixé) : \(f(x)\leqslant2\). ∎</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext10"><div class="pxhead"><span class="pxnum">Exercice type 10</span> une suite suffit parfois</div>
+<div class="enonce"><p>Soit \(f:\mathbb R\to\mathbb R\) une fonction croissante telle que la suite \((f(n))\) tende vers +∞. Montrer que \(f(x)\to+\infty\) quand \(x\to+\infty\).</p><p class="poly">Source : L. Garcin, Lycée Dumont d’Urville, TD Limites et continuité, exercice 7.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Définition 10 : limite +∞ en +∞.</li><li>f croissante : \(x\geqslant n\Rightarrow f(x)\geqslant f(n)\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>La suite donne un entier n où f(n) dépasse M. La croissance fait le reste : après n, f ne redescend plus.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Soit \(M>0\). Que dit l’hypothèse sur la suite ?</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Pose A = n.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>Soit \(M>0\). Comme \(f(n)\to+\infty\), il existe un entier N tel que \(f(N)\geqslant M\).</li>
+<li>On pose \(A=N\). Soit \(x\geqslant A\).</li>
+<li>f est croissante, donc \(f(x)\geqslant f(N)\geqslant M\).</li>
+<li>On a montré : \(\forall M>0,\ \exists A,\ \forall x\geqslant A,\ f(x)\geqslant M\). Donc \(f(x)\to+\infty\). ∎</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Sans la croissance, c’est <b>faux</b> : \(f(x)=x\cos(2\pi x)\) vérifie \(f(n)=n\to+\infty\), mais f repasse par 0 sans arrêt.</li><li>Autre preuve : f est croissante et non majorée, donc sa limite est +∞ (R5).</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> f est croissante et \(f(n)\to3\). Montre que \(f(x)\to3\) en +∞.
+<details><summary>Corrigé</summary><div>f croissante : elle a une limite ℓ en +∞ (théorème 20). La suite \(f(n)\) a la même limite, donc \(\ell=3\).</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>Monotone ⇒ une limite existe toujours.</li><li>Croissante + majorée ⇒ limite finie ≤ majorant.</li><li>Croissante + non majorée ⇒ +∞.</li></ul></div>
+<div class="quiz" id="qb4" data-label="Maths 6 · B4 Monotones"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="B4 monotone">f est croissante sur ℝ et \(f(x)\leqslant10\) pour tout x. En +∞, f :<ul><li>tend vers 10</li><li>tend vers +∞</li><li>a une limite finie ≤ 10</li><li>n’a peut-être pas de limite</li></ul><p class="e">Le majorant 10 n’est pas forcément le meilleur.</p></div>
+<div data-a="2" data-part="B4 monotone">f est décroissante et non minorée sur ]0 ; +∞[. En +∞ :<ul><li>f tend vers 0</li><li>f tend vers −∞</li><li>f a une limite finie</li><li>on ne sait pas</li></ul><p class="e">Remarque R7.</p></div>
+</div></div>
+</section>
+<div class="next"><a href="limites.html">← A · Limites</a><a href="equivalents.html">C · Équivalents →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 6 · Limites et comparaison de fonctions ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>

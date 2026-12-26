@@ -1,0 +1,156 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A · Limites — Maths 6</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="app6.js"></script><script defer src="../suivi.js"></script><script defer src="../app.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="09bb50e4-e5cd-47d4-b231-1551e99b2df5" data-domains="xseorkly.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+<style>:root{--c:var(--cA)}</style>
+</head><body>
+<header class="top"><div class="k">Partie A</div><h1>Qu’est-ce qu’une limite ?</h1><p>La définition avec ε, traduite en français. Puis les limites à gauche et à droite, le prolongement par continuité, et ce qui se passe à l’infini.</p></header>
+<nav class="site"><a href="../../">Accueil</a><a href="../">Chapitre 5</a><a href="../chapitre-7/">Chapitre 7</a><a href="../chapitre-8/">Chapitre 8</a><a href="../chapitre-15/">Chapitre 15</a><a href="./">Sommaire</a><a href="synthese.html">Tout comprendre</a><a href="limites.html" aria-current="page">A · Limites</a><a href="calculer.html">B · Calculer</a><a href="equivalents.html">C · Équivalents</a><a href="branches-infinies.html">D · Branches infinies</a><a href="essentiel.html">L’essentiel</a><a href="qcm.html">QCM final</a><a href="devoir.html">Devoir type</a><a href="../annales/">Annales CC2</a></nav>
+<main>
+<div class="toc"><h2>Dans cette partie (poly : § 6.1, pages 1 à 4)</h2><ol><li><a href="#a1">Limite en un point</a></li><li><a href="#a2">À gauche, à droite, continuité et prolongement</a></li><li><a href="#a3">Limite en l’infini</a></li></ol></div>
+
+<!-- ===================== A1 ===================== -->
+<section class="notion" id="a1"><h2><span class="num">A1</span> Limite en un point</h2><p class="poly">Poly : définitions 1, 3, 4 et 5, pages 1 et 2</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>La limite, c’est la valeur vers laquelle f(x) <b>se dirige</b> quand x s’approche de x₀. Elle ne dit pas ce qui se passe <b>en</b> x₀ : f peut même ne pas y être définie.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Tu marches vers une porte. Tu peux t’approcher à 1 m, à 10 cm, à 1 mm. On sait très bien <b>où</b> tu vas, même si la porte est fermée et que tu n’arrives jamais dessus. La porte, c’est la limite.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox"><b>Définition 3.</b> \(\displaystyle\lim_{x\to x_0}f(x)=\ell\) si : \[\forall\varepsilon>0,\ \exists\alpha>0\ /\ \forall x\in D_f,\quad|x-x_0|\leqslant\alpha\Longrightarrow|f(x)-\ell|\leqslant\varepsilon\]</div><div class="trad"><div>\(\forall\varepsilon>0\)</div><div>« quelle que soit la précision que tu exiges »</div><div>\(\exists\alpha>0\)</div><div>« je trouve une distance »</div><div>\(|x-x_0|\leqslant\alpha\)</div><div>« telle que, si x est à moins de α de x₀ »</div><div>\(|f(x)-\ell|\leqslant\varepsilon\)</div><div>« alors f(x) est à moins de ε de ℓ »</div></div><p><b>L’ordre compte :</b> ε est choisi en premier (par l’adversaire), α en second (par toi). α dépend donc de ε.</p><div class="scroll"><table><tr><th>Limite</th><th>On remplace la fin par</th></tr><tr><td>\(+\infty\)</td><td>\(\forall A>0\,,\ \dots\ f(x)\geqslant A\) : aussi grand que l’on veut</td></tr><tr><td>\(-\infty\)</td><td>\(\forall B\lt0\,,\ \dots\ f(x)\leqslant B\) : aussi bas que l’on veut</td></tr></table></div><p><b>« Au voisinage de x₀ »</b> (définitions 1 et 2) veut dire : tout près de x₀. f doit être définie autour de x₀, sauf peut-être en x₀. Exemple du poly : \(\frac1{x-1}\) est définie au voisinage de 1, mais pas en 1. \(\ln(x-8)\) est définie au voisinage de +∞, pas de −∞.</p><p><b>Continue en x₀</b> (définition 5) : \(\displaystyle\lim_{x\to x_0}f(x)=f(x_0)\). La limite est exactement la valeur.</p></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Montrer avec la définition que \(\displaystyle\lim_{x\to1}(2x+1)=3\).</p><ol class="steps"><li>Je pars de ce que je veux : \(|f(x)-3|=|2x-2|=2|x-1|\).</li>
+<li>Soit \(\varepsilon>0\). Je veux \(2|x-1|\leqslant\varepsilon\), c’est-à-dire \(|x-1|\leqslant\frac\varepsilon2\).</li>
+<li>Je pose donc \(\alpha=\frac\varepsilon2>0\).</li>
+<li>Si \(|x-1|\leqslant\alpha\), alors \(|f(x)-3|=2|x-1|\leqslant\varepsilon\). C’est la définition. ∎</li></ol></div>
+<div class="act" data-widget="epsilon"><h3>🎯 Activité : le jeu de l’exigence</h3><p class="consigne">Tu choisis ε, la page trouve α. Rends l’exigence de plus en plus sévère.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>α se choisit <b>après</b> ε. Écrire « ∃α, ∀ε » dit tout autre chose.</li><li>La limite n’est pas « la valeur qu’on obtient en remplaçant ». C’est vrai seulement si f est <b>continue</b> en x₀.</li><li>« f n’est pas définie en x₀ » n’empêche pas d’avoir une limite en x₀.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> \(f(x)=\frac{x^2-1}{x-1}\) est-elle définie en 1 ? A-t-elle une limite en 1 ?
+<details class="hint"><summary>💡 Un indice</summary><div>Pour \(x\neq1\), simplifie.</div></details><details><summary>Corrigé</summary><div>Non, pas définie en 1. Mais pour \(x\neq1\), \(f(x)=x+1\to2\). La limite est 2.</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Montre avec la définition que \(\displaystyle\lim_{x\to2}(5x-3)=7\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(|5x-10|=5|x-2|\).</div></details><details><summary>Corrigé</summary><div>Soit \(\varepsilon>0\). On pose \(\alpha=\frac\varepsilon5\). Si \(|x-2|\leqslant\alpha\), alors \(|f(x)-7|=5|x-2|\leqslant\varepsilon\). ∎</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Montre avec la définition que \(\displaystyle\lim_{x\to0}\frac1{x^2}=+\infty\).
+<details class="hint"><summary>💡 Un indice</summary><div>On veut \(\frac1{x^2}\geqslant A\).</div></details><details><summary>Corrigé</summary><div>Soit \(A>0\). \(\frac1{x^2}\geqslant A\iff x^2\leqslant\frac1A\iff|x|\leqslant\frac1{\sqrt A}\) (pour \(x\neq0\)). On pose \(\alpha=\frac1{\sqrt A}\). ∎</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext1"><div class="pxhead"><span class="pxnum">Exercice type 1</span> démontrer une limite avec ε</div>
+<div class="enonce"><p>Soit \(x_0\in\mathbb R\). Montrer, avec la définition, que \(x^2\to x_0^2\) quand \(x\to x_0\).</p><p class="poly">Source : Université de Toulouse, L1 Parcours spécial, TD n° 3 (2017-2018), exercice 3.1 (une des limites).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>La définition 3.</li><li>\(|x^2-x_0^2|=|x-x_0|\times|x+x_0|\).</li><li>Inégalité triangulaire : \(|a+b|\leqslant|a|+|b|\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>On écrit \(|f(x)-\ell|\) et on fait apparaître \(|x-x_0|\), qu’on contrôle. Le facteur qui reste, \(|x+x_0|\), doit être <b>borné</b>.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Décide d’abord que \(|x-x_0|\leqslant1\). Comment majorer \(|x+x_0|\) ?</div></details><details class="hint"><summary>💡 Indice 2</summary><div>\(x+x_0=(x-x_0)+2x_0\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>Soit \(\varepsilon>0\). On a \(|x^2-x_0^2|=|x-x_0|\,|x+x_0|\).</li>
+<li><b>On impose \(|x-x_0|\leqslant1\).</b> Alors \(|x+x_0|=|(x-x_0)+2x_0|\leqslant1+2|x_0|\).</li>
+<li>Donc \(|x^2-x_0^2|\leqslant(1+2|x_0|)\,|x-x_0|\).</li>
+<li>Pour que ce soit \(\leqslant\varepsilon\), il suffit que \(|x-x_0|\leqslant\frac\varepsilon{1+2|x_0|}\).</li>
+<li>On pose \(\alpha=\min\left(1\,,\ \frac\varepsilon{1+2|x_0|}\right)>0\) : les deux conditions sont vraies en même temps.</li>
+<li>Si \(|x-x_0|\leqslant\alpha\), alors \(|x^2-x_0^2|\leqslant\varepsilon\). ∎</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Le brouillon se fait à l’envers : on part de la fin pour trouver α.</li><li>« min(1, …) » sert à avoir deux conditions d’un coup. C’est l’astuce standard.</li><li>Au passage : x ↦ x² est continue en tout point.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Montre avec la définition que \(\sqrt x\to0\) quand \(x\to0^+\).
+<details><summary>Corrigé</summary><div>Soit \(\varepsilon>0\). \(\sqrt x\leqslant\varepsilon\iff0\leqslant x\leqslant\varepsilon^2\). On pose \(\alpha=\varepsilon^2\). ∎</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>ε d’abord, α ensuite.</li><li>Limite en x₀ : on s’approche, on ne regarde pas x₀.</li><li>Continue en x₀ : \(\lim f=f(x_0)\).</li></ul></div>
+<div class="quiz" id="qa1" data-label="Maths 6 · A1 Limite en un point"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="2" data-part="A1 définition">Dans la définition de la limite, qui est choisi en premier ?<ul><li>α</li><li>ε</li><li>x</li><li>peu importe</li></ul><p class="e">« ∀ε, ∃α » : α dépend de ε.</p></div>
+<div data-a="4" data-part="A1 voisinage">\(f(x)=\frac{x^2-9}{x-3}\) en 3 :<ul><li>n’a pas de limite</li><li>a pour limite 0</li><li>a pour limite +∞</li><li>a pour limite 6</li></ul><p class="e">\(f(x)=x+3\) pour \(x\neq3\).</p></div>
+<div data-a="1" data-part="A1 continuité">f est continue en a signifie :<ul><li>f(x) tend vers f(a) quand x tend vers a</li><li>f est définie en a</li><li>f a une limite finie en a</li><li>f est croissante près de a</li></ul><p class="e">Définition 5 : la limite existe et vaut la valeur f(a).</p></div>
+</div></div>
+</section>
+
+<!-- ===================== A2 ===================== -->
+<section class="notion" id="a2"><h2><span class="num">A2</span> À gauche, à droite, continuité et prolongement</h2><p class="poly">Poly : définition 6, propositions 7 et 8, pages 3 et 4</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>On peut arriver sur x₀ par la <b>gauche</b> ou par la <b>droite</b>. La limite existe si les deux chemins mènent au <b>même endroit</b>.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Deux équipes creusent un tunnel, chacune d’un côté de la montagne. Si elles se rejoignent, le tunnel est ouvert : la limite existe. S’il y a un petit trou au milieu, on le bouche : c’est le <b>prolongement par continuité</b>. Si elles arrivent à des hauteurs différentes, aucun bouchon ne marche.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="trad"><div>\(x\to x_0^-\)</div><div>x arrive par la gauche : x &lt; x₀</div><div>\(x\to x_0^+\)</div><div>x arrive par la droite : x > x₀</div><div>Proposition 7 (f définie en x₀)</div><div>limite à gauche = f(x₀) = limite à droite ⟺ f est <b>continue</b> en x₀</div><div>Proposition 8 (f pas définie en x₀)</div><div>limite à gauche = limite à droite = ℓ <b>finie</b> ⟺ f est <b>prolongeable par continuité</b>, en posant f(x₀) = ℓ</div></div><div class="coquille"><b>Coquille du poly :</b> dans la définition 6, page 3, les conditions « \(x\in[x_0-\alpha\,,x_0[\ \leqslant\alpha\) » et « \(x\in\,]x_0\,,x_0+\alpha]\ \leqslant\alpha\) » ont un « \(\leqslant\alpha\) » de trop. Lire simplement \(x\in[x_0-\alpha\,,x_0[\) et \(x\in\,]x_0\,,x_0+\alpha]\).</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>\(f(x)=1-x\) si \(x\lt1\), et \(f(x)=\ln x\) si \(x>1\) (exemple du poly). Prolongeable en 1 ?</p><ol class="steps"><li>À gauche : \(\displaystyle\lim_{x\to1^-}(1-x)=0\).</li>
+<li>À droite : \(\displaystyle\lim_{x\to1^+}\ln x=0\).</li>
+<li>Les deux limites sont finies et égales : f est <b>prolongeable par continuité</b> en 1, en posant \(f(1)=0\).</li></ol></div>
+<div class="card"><h3><span class="ic">✍️</span> Deuxième exemple : un saut</h3><p>La partie entière E en un entier k (exemple du poly).</p><ol class="steps"><li>Juste avant k, E vaut \(k-1\) : \(\displaystyle\lim_{x\to k^-}E(x)=k-1\).</li>
+<li>Juste après, elle vaut k : \(\displaystyle\lim_{x\to k^+}E(x)=k\).</li>
+<li>\(k-1\neq k\) : E n’a pas de limite en k, elle n’y est <b>pas continue</b>.</li></ol></div>
+<div class="act" data-widget="cotes"><h3>🎯 Activité : les deux équipes du tunnel</h3><p class="consigne">Fais diminuer h : les deux points se rapprochent de x₀, chacun de son côté. Se rejoignent-ils ?</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>« Prolongeable » demande une limite <b>finie</b>. Avec +∞, il n’y a rien à boucher.</li><li>Sépare gauche et droite dès que tu vois : une fonction définie par morceaux, |x|, une partie entière, ou un dénominateur qui change de signe.</li><li>« Continue en x₀ » n’a de sens que si f est <b>définie</b> en x₀. Sinon, on parle de prolongement.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> Limites de \(\frac{|x|}x\) en 0 ?
+<details class="hint"><summary>💡 Un indice</summary><div>Enlève la valeur absolue de chaque côté.</div></details><details><summary>Corrigé</summary><div>À gauche \(\frac{-x}x=-1\), à droite \(\frac xx=1\). Pas de limite en 0.</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> \(f(x)=x^2+a\) si \(x\leqslant1\), \(f(x)=3x\) si \(x>1\). Trouve a pour que f soit continue en 1.
+<details class="hint"><summary>💡 Un indice</summary><div>Égalise les deux limites.</div></details><details><summary>Corrigé</summary><div>À gauche (et en 1) : \(1+a\). À droite : 3. Donc \(a=2\).</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> \(f(x)=e^{1/x}\) est-elle prolongeable en 0 ?
+<details class="hint"><summary>💡 Un indice</summary><div>\(\frac1x\to-\infty\) à gauche et \(+\infty\) à droite.</div></details><details><summary>Corrigé</summary><div>À gauche \(e^{1/x}\to0\), à droite \(e^{1/x}\to+\infty\). Pas de limite commune : pas prolongeable en 0 (seulement à gauche, avec la valeur 0).</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext2"><div class="pxhead"><span class="pxnum">Exercice type 2</span> peut-on prolonger par continuité ?</div>
+<div class="enonce"><p>Étudier la continuité et les prolongements par continuité possibles de :</p><p>a) \(\dfrac{e^x-1}x\) ; b) \(\dfrac{1-x}{1-x^2}\) ; c) \(\dfrac1{x-1}-\dfrac3{(x-1)^2}\) ; d) \(e^{\frac1{1-x}}+2x-3\).</p><p class="poly">Source : PTSI Lycée Eiffel, feuille n° 10 (2014), exercice 2 (fonctions 1, 2, 5 et 6).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Domaine de définition d’abord : les points à étudier sont ceux qui manquent.</li><li>\(\frac{e^x-1}x\to1\) en 0.</li><li>Proposition 8.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Toujours le même plan : le domaine, puis la limite <b>à chaque trou</b>, et on conclut : finie et égale des deux côtés, ou non.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>b) Factorise le dénominateur.</div></details><details class="hint"><summary>💡 Indice 2</summary><div>d) Sépare la gauche et la droite de 1.</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li><b>a)</b> \(D=\mathbb R^*\), continue dessus. En 0 : \(\frac{e^x-1}x\to1\). Prolongeable en posant <b>\(f(0)=1\)</b>.</li>
+<li><b>b)</b> \(D=\mathbb R\setminus\{-1,1\}\). Pour \(x\in D\) : \(f(x)=\frac{1-x}{(1-x)(1+x)}=\frac1{1+x}\). En 1 : limite \(\frac12\), prolongeable avec <b>\(f(1)=\frac12\)</b>. En −1 : \(1+x\to0\), limites −∞ à gauche et +∞ à droite. <b>Pas prolongeable en −1</b>.</li>
+<li><b>c)</b> \(D=\mathbb R\setminus\{1\}\). Ne jamais conclure avec deux infinis : \(f(x)=\frac{(x-1)-3}{(x-1)^2}=\frac{x-4}{(x-1)^2}\). En 1, le haut tend vers −3 et le bas vers \(0^+\) : limite −∞. <b>Pas prolongeable.</b></li>
+<li><b>d)</b> \(D=\mathbb R\setminus\{1\}\). À droite, \(1-x\to0^-\), donc \(\frac1{1-x}\to-\infty\) et \(e^{\frac1{1-x}}\to0\) : limite \(0+2-3=-1\). À gauche, \(\frac1{1-x}\to+\infty\) : limite +∞. <b>Pas prolongeable en 1</b>, seulement à droite avec la valeur −1.</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Un dénominateur nul ne veut pas dire « limite infinie » : en b), une moitié du problème se simplifie.</li><li>En c), on met au même dénominateur pour se débarrasser de ∞ − ∞.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Même question pour \(\dfrac1{x-3}-\dfrac4{x^2-2x-3}\) (feuille du lycée Champollion, exercice 3).
+<details><summary>Corrigé</summary><div>\(x^2-2x-3=(x-3)(x+1)\). \(f(x)=\frac{(x+1)-4}{(x-3)(x+1)}=\frac1{x+1}\) sur \(\mathbb R\setminus\{-1,3\}\). Prolongeable en 3 avec \(f(3)=\frac14\), pas en −1.</div></details></div>
+</div>
+<div class="profex" id="ext3"><div class="pxhead"><span class="pxnum">Exercice type 3</span> une fonction avec partie entière</div>
+<div class="enonce"><p>Montrer que \(f(x)=E(x)+\sqrt{x-E(x)}\) est continue sur \(\mathbb R\), où E est la partie entière.</p><p class="poly">Source : PTSI Lycée Eiffel, feuille n° 10 (2014), exercice 2 (fonction 4) ; aussi au lycée Champollion, exercice 5.</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>\(E(x)\leqslant x\lt E(x)+1\), donc \(0\leqslant x-E(x)\lt1\).</li><li>E est constante entre deux entiers.</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Entre deux entiers, tout est continu. Le seul danger est <b>en un entier n</b>, où E fait un saut : on calcule les deux limites.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>Sur \([n\,;n+1[\), \(E(x)=n\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Juste à gauche de n, \(E(x)=n-1\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><ol class="steps"><li>f est définie sur \(\mathbb R\), car \(x-E(x)\geqslant0\).</li>
+<li>Sur chaque \(]n\,;n+1[\), \(f(x)=n+\sqrt{x-n}\) : continue.</li>
+<li><b>En un entier n, valeur :</b> \(f(n)=n+0=n\).</li>
+<li><b>À droite :</b> \(f(x)=n+\sqrt{x-n}\to n\).</li>
+<li><b>À gauche :</b> \(E(x)=n-1\), donc \(f(x)=n-1+\sqrt{x-(n-1)}\to n-1+\sqrt1=n\).</li>
+<li>Les deux limites valent \(f(n)\) : f est continue en n (proposition 7), donc sur \(\mathbb R\). ∎</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Le saut de 1 de E est exactement compensé par la racine, qui passe de 1 à 0.</li><li>Avec une partie entière : toujours étudier les entiers, à gauche puis à droite.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> \(g(x)=E(x)+(x-E(x))^2\) est-elle continue sur \(\mathbb R\) ?
+<details><summary>Corrigé</summary><div>En n : à droite \(n+(x-n)^2\to n\), à gauche \(n-1+(x-n+1)^2\to n-1+1=n\), et \(g(n)=n\). Oui.</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>Limite en x₀ ⟺ limites à gauche et à droite égales.</li><li>Trou + limite finie = prolongeable.</li><li>Définie par morceaux, |x|, E(x) : séparer les deux côtés.</li></ul></div>
+<div class="quiz" id="qa2" data-label="Maths 6 · A2 Gauche et droite"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="3" data-part="A2 prolongement">\(\frac{\sqrt{1+x}-1}x\) en 0 (limite \(\frac12\)) est :<ul><li>continue</li><li>non prolongeable</li><li>prolongeable par continuité</li><li>de limite infinie</li></ul><p class="e">Pas définie en 0, mais limite finie : on pose \(f(0)=\frac12\).</p></div>
+<div data-a="1" data-part="A2 gauche droite">\(\displaystyle\lim_{x\to2^-}\frac1{x-2}\) vaut :<ul><li>−∞</li><li>+∞</li><li>0</li><li>\(\frac12\)</li></ul><p class="e">\(x\lt2\) : \(x-2\to0^-\).</p></div>
+<div data-a="2" data-part="A2 partie entière">\(\displaystyle\lim_{x\to5^-}E(x)\) vaut :<ul><li>5</li><li>4</li><li>4,5</li><li>elle n’existe pas</li></ul><p class="e">Juste avant 5, par exemple en 4,99, E vaut 4.</p></div>
+</div></div>
+</section>
+
+<!-- ===================== A3 ===================== -->
+<section class="notion" id="a3"><h2><span class="num">A3</span> Limite en l’infini</h2><p class="poly">Poly : définitions 9 et 10, page 4</p>
+<div class="card idee"><h3><span class="ic">💡</span> L’idée en une phrase</h3><p>En +∞, on ne s’approche de rien : on demande que f(x) reste près de ℓ <b>à partir d’un certain moment</b>, et pour toujours.</p></div>
+<div class="card"><h3><span class="ic">🏠</span> Une image du quotidien</h3><p>Un café refroidit et tend vers la température de la pièce. Si tu exiges « à 1 °C près », il faut attendre 30 minutes. Si tu exiges « à 0,1 °C près », il faut attendre plus longtemps. Mais il y a toujours un moment à partir duquel c’est bon <b>définitivement</b>.</p></div>
+<div class="card"><h3><span class="ic">📘</span> Le poly, traduit</h3><div class="defbox"><b>Définition 9.</b> \(\displaystyle\lim_{x\to+\infty}f(x)=\ell\) si : \[\forall\varepsilon>0,\ \exists A\in\mathbb R\ /\ \forall x\in D_f,\quad x\geqslant A\Longrightarrow|f(x)-\ell|\leqslant\varepsilon\]</div><div class="trad"><div>\(x\geqslant A\)</div><div>« à partir du moment A »</div><div>limite \(+\infty\)</div><div>\(\forall M>0,\ \exists A\) : \(x\geqslant A\Rightarrow f(x)\geqslant M\)</div><div>limite \(-\infty\)</div><div>\(\forall m\lt0,\ \exists A\) : \(x\geqslant A\Rightarrow f(x)\leqslant m\)</div></div><p>La phrase est toujours construite pareil : « pour tout voisinage de la <b>limite</b>, il existe un voisinage du <b>point</b> tel que… ».</p><div class="coquille"><b>Coquille du poly :</b> dans la définition 10, page 4, les deux phrases « f(x) peut être aussi <b>proche que l’on veut de ℓ</b> » sont un copier-coller. Il faut lire « aussi <b>grand</b> que l’on veut » pour +∞, et « aussi <b>petit</b> (vers −∞) que l’on veut » pour −∞.</div></div>
+<div class="card"><h3><span class="ic">✍️</span> Exemple résolu</h3><p>Montrer avec la définition que \(\displaystyle\lim_{x\to+\infty}\frac1x=0\).</p><ol class="steps"><li>Soit \(\varepsilon>0\). Je veux \(\left|\frac1x\right|\leqslant\varepsilon\).</li>
+<li>Pour \(x>0\) : \(\frac1x\leqslant\varepsilon\iff x\geqslant\frac1\varepsilon\).</li>
+<li>Je pose \(A=\frac1\varepsilon\). Si \(x\geqslant A\), alors \(\left|\frac1x-0\right|\leqslant\varepsilon\). ∎</li></ol></div>
+<div class="act" data-widget="seuil"><h3>🎯 Activité : trouve le seuil A</h3><p class="consigne">Baisse ε : le seuil recule, mais il existe toujours. Essaie ensuite cos x : là, il n’y en a pas.</p></div>
+<div class="card piege"><h3><span class="ic">⚠️</span> Les pièges</h3><ul><li>Osciller sans se calmer (cos x, sin x) : <b>pas de limite</b>. Mais \(\frac{\cos x}x\) en a une : 0.</li><li>La courbe peut <b>couper</b> la droite y = ℓ, même une infinité de fois. Rien ne l’interdit.</li><li>« f(x) se rapproche de ℓ » ne suffit pas : 1 + 1/x se rapproche aussi de 0. Il faut s’en rapprocher <b>autant qu’on veut</b>.</li></ul></div>
+<div class="card"><h3><span class="ic">🏋️</span> Exercices</h3><div class="ex"><span class="lvl l1">★ facile</span> \(f(x)=2+\frac1x\). Trouve A tel que \(|f(x)-2|\leqslant0{,}01\) pour tout \(x\geqslant A\).
+<details class="hint"><summary>💡 Un indice</summary><div>\(\frac1x\leqslant0{,}01\).</div></details><details><summary>Corrigé</summary><div>\(A=100\).</div></details></div>
+<div class="ex"><span class="lvl l2">★★ moyen</span> Montre avec la définition que \(\sqrt x\to+\infty\) en +∞.
+<details class="hint"><summary>💡 Un indice</summary><div>On veut \(\sqrt x\geqslant M\).</div></details><details><summary>Corrigé</summary><div>Soit \(M>0\). \(\sqrt x\geqslant M\iff x\geqslant M^2\). On pose \(A=M^2\). ∎</div></details></div>
+<div class="ex"><span class="lvl l3">★★★ type examen</span> Si \(f(x)\to3\) en +∞, montre qu’il existe A tel que \(f(x)>2\) pour tout \(x\geqslant A\).
+<details class="hint"><summary>💡 Un indice</summary><div>Choisis toi-même ε.</div></details><details><summary>Corrigé</summary><div>On applique la définition avec \(\varepsilon=\frac12\) : il existe A tel que, pour \(x\geqslant A\), \(|f(x)-3|\leqslant\frac12\), donc \(f(x)\geqslant2{,}5>2\). ∎</div></details></div>
+</div>
+<h3 class="pxsec">📝 Exercices types sur cette notion</h3>
+<div class="profex" id="ext4"><div class="pxhead"><span class="pxnum">Exercice type 4</span> une limite, et une absence de limite</div>
+<div class="enonce"><p>a) Montrer avec la définition que \(1-\dfrac1x\to1\) en +∞. b) Montrer que cos n’a pas de limite en +∞.</p><p class="poly">Source : Université de Toulouse, L1 Parcours spécial, TD n° 3 (2017-2018), exercice 3.1 (deux des questions).</p></div>
+<div class="card"><h3><span class="ic">📚</span> Ce qu’il faut savoir avant de commencer</h3><ul><li>Définition 9.</li><li>Si f a une limite ℓ en +∞, alors f prend des valeurs proches de ℓ sur <b>toutes</b> les suites qui tendent vers +∞.</li><li>\(\cos(2n\pi)=1\) et \(\cos(\pi+2n\pi)=-1\).</li></ul></div>
+<div class="card astuce"><h3><span class="ic">🗺️</span> La stratégie</h3><p>Pour prouver une limite : la définition. Pour prouver qu’il n’y en a <b>pas</b> : trouver deux chemins vers +∞ qui donnent deux résultats différents.</p></div>
+<div class="ex"><details class="hint"><summary>💡 Indice 1</summary><div>\(\left|1-\frac1x-1\right|=\frac1{|x|}\).</div></details><details class="hint"><summary>💡 Indice 2</summary><div>Compare \(x_n=2n\pi\) et \(y_n=\pi+2n\pi\).</div></details></div>
+<details class="corr"><summary>✅ Afficher la correction détaillée</summary><div><h4>a)</h4><ol class="steps"><li>Soit \(\varepsilon>0\). Pour \(x>0\), \(\left|\left(1-\frac1x\right)-1\right|=\frac1x\).</li>
+<li>\(\frac1x\leqslant\varepsilon\iff x\geqslant\frac1\varepsilon\). On pose \(A=\frac1\varepsilon\). ∎</li></ol><h4>b)</h4><ol class="steps"><li>Supposons que \(\cos x\to\ell\) en +∞.</li>
+<li>\(x_n=2n\pi\to+\infty\), donc \(\cos(x_n)\to\ell\). Or \(\cos(x_n)=1\) : \(\ell=1\).</li>
+<li>\(y_n=\pi+2n\pi\to+\infty\), donc \(\cos(y_n)\to\ell\). Or \(\cos(y_n)=-1\) : \(\ell=-1\).</li>
+<li>La limite est unique (théorème 12) : c’est <b>impossible</b>. Le cas \(\ell=\pm\infty\) est exclu, car cos est bornée. Donc cos n’a pas de limite en +∞. ∎</li></ol></div></details>
+<div class="card retenir"><h3><span class="ic">📌</span> Ce que cet exercice t’apprend</h3><ul><li>Le raisonnement b) (deux suites, deux limites) marche pour sin, pour cos(1/x) en 0, etc.</li><li>L’unicité de la limite est ce qui fait marcher la preuve.</li></ul></div>
+<div class="ex"><span class="lvl l3">🎯 À toi : exercice semblable</span> Montre que \(\cos\left(\frac1x\right)\) n’a pas de limite en \(0^+\).
+<details><summary>Corrigé</summary><div>\(x_n=\frac1{2n\pi}\to0^+\) donne \(\cos=1\) ; \(y_n=\frac1{\pi+2n\pi}\to0^+\) donne \(\cos=-1\). Deux limites différentes : pas de limite.</div></details></div>
+</div>
+<div class="card retenir"><h3><span class="ic">📌</span> À retenir</h3><ul><li>« À partir d’un certain A, et pour toujours. »</li><li>Pas de limite : deux suites qui donnent deux valeurs.</li><li>cos et sin n’ont pas de limite en ±∞.</li></ul></div>
+<div class="quiz" id="qa3" data-label="Maths 6 · A3 Limite en l’infini"><h3>✅ Vérifie que tu as compris</h3><div class="qsrc">
+<div data-a="4" data-part="A3 définition">\(f(x)\to+\infty\) en +∞ signifie :<ul><li>f est croissante</li><li>f n’est pas bornée</li><li>f(x) ≥ x pour x grand</li><li>pour tout M, f(x) ≥ M à partir d’un certain A</li></ul><p class="e">x + 5·sin x tend vers +∞ sans être croissante. Et « non bornée » ne suffit pas : x·sin x.</p></div>
+<div data-a="2" data-part="A3 oscillation">\(\frac{\sin x}x\) en +∞ :<ul><li>n’a pas de limite</li><li>tend vers 0</li><li>tend vers 1</li><li>tend vers +∞</li></ul><p class="e">Borné divisé par +∞. (C’est en 0 que la limite vaut 1.)</p></div>
+</div></div>
+</section>
+<div class="next"><a href="synthese.html">← Le chapitre expliqué simplement</a><a href="calculer.html">B · Calculer →</a></div>
+</main>
+<footer>Révisions personnelles d’après le poly « Chapitre 6 · Limites et comparaison de fonctions ». En cas de doute, le cours de l’enseignant fait foi.</footer>
+</body></html>
